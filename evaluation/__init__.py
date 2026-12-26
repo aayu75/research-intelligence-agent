@@ -1,0 +1,1 @@
+"""Evaluation framework: golden set, retrieval metrics, experiment runner."""

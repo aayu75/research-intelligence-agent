@@ -1,0 +1,1449 @@
+{
+  "version": 2,
+  "relevance_rule": "a retrieved chunk is relevant to an evidence item if it comes from the same document, its page range overlaps 'pages', and its text contains every string in 'must_contain' (case-insensitive); a question is fully covered when every evidence item is covered",
+  "questions": [
+    {
+      "id": "dpr-01",
+      "type": "results",
+      "split": "dev",
+      "question": "By how much does the dense retriever beat BM25 in top-20 accuracy on Natural Questions?",
+      "reference_answer": "DPR reaches 78.4% top-20 accuracy on Natural Questions versus 59.1% for BM25, a gap of about 19 points.",
+      "evidence": [
+        {
+          "document": "dpr_karpukhin_2020.pdf",
+          "pages": [
+            5,
+            5
+          ],
+          "must_contain": [
+            "78.4",
+            "59.1"
+          ],
+          "matching_chunk_ids": [
+            "3e67fc1a9977-0020",
+            "3e67fc1a9977-0022"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dpr-02",
+      "type": "methodology",
+      "split": "test",
+      "question": "Which kinds of negative passages are used to train the passage encoder, and which combination worked best?",
+      "reference_answer": "Three kinds: random passages, BM25 passages that match the question but lack the answer, and gold positives of other questions. The best model uses gold passages from the same mini-batch plus one BM25 negative.",
+      "evidence": [
+        {
+          "document": "dpr_karpukhin_2020.pdf",
+          "pages": [
+            3,
+            3
+          ],
+          "must_contain": [
+            "same mini-batch",
+            "BM25 negative"
+          ],
+          "matching_chunk_ids": [
+            "3e67fc1a9977-0013"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dpr-03",
+      "type": "results",
+      "split": "dev",
+      "question": "What happens to retrieval accuracy when more BM25 hard negatives are added on top of in-batch negatives?",
+      "reference_answer": "Adding a single BM25 negative improves accuracy substantially, while adding two does not help any further.",
+      "evidence": [
+        {
+          "document": "dpr_karpukhin_2020.pdf",
+          "pages": [
+            6,
+            6
+          ],
+          "must_contain": [
+            "adding two does not help"
+          ],
+          "matching_chunk_ids": [
+            "3e67fc1a9977-0025"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dpr-04",
+      "type": "factual",
+      "split": "test",
+      "question": "How many questions per second can the dense retriever process compared with BM25?",
+      "reference_answer": "DPR with a FAISS index handles 995.0 questions per second (top-100), versus 23.7 per CPU thread for BM25/Lucene.",
+      "evidence": [
+        {
+          "document": "dpr_karpukhin_2020.pdf",
+          "pages": [
+            7,
+            7
+          ],
+          "must_contain": [
+            "995.0",
+            "23.7"
+          ],
+          "matching_chunk_ids": [
+            "3e67fc1a9977-0029"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dpr-05",
+      "type": "limitations",
+      "split": "dev",
+      "question": "What are the indexing costs of dense retrieval compared with an inverted index?",
+      "reference_answer": "Computing embeddings for 21M passages takes about 8.8 hours on 8 GPUs and building the FAISS index another 8.5 hours, whereas a Lucene inverted index takes about 30 minutes.",
+      "evidence": [
+        {
+          "document": "dpr_karpukhin_2020.pdf",
+          "pages": [
+            7,
+            7
+          ],
+          "must_contain": [
+            "8.5 hours",
+            "30 minutes"
+          ],
+          "matching_chunk_ids": [
+            "3e67fc1a9977-0029"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dpr-06",
+      "type": "methodology",
+      "split": "test",
+      "question": "Which similarity functions and training losses were compared, and did the choice matter?",
+      "reference_answer": "L2 distance performed comparably to dot product and both beat cosine; triplet loss instead of negative log-likelihood did not change results much.",
+      "evidence": [
+        {
+          "document": "dpr_karpukhin_2020.pdf",
+          "pages": [
+            6,
+            6
+          ],
+          "must_contain": [
+            "triplet loss",
+            "cosine"
+          ],
+          "matching_chunk_ids": [
+            "3e67fc1a9977-0026"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dpr-07",
+      "type": "factual",
+      "split": "dev",
+      "question": "Which question answering datasets are used to train and evaluate the retriever?",
+      "reference_answer": "Five datasets: Natural Questions, TriviaQA, WebQuestions, CuratedTREC and SQuAD.",
+      "evidence": [
+        {
+          "document": "dpr_karpukhin_2020.pdf",
+          "pages": [
+            4,
+            4
+          ],
+          "must_contain": [
+            "TriviaQA",
+            "WebQuestions",
+            "CuratedTREC"
+          ],
+          "matching_chunk_ids": [
+            "3e67fc1a9977-0017"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dpr-08",
+      "type": "factual",
+      "split": "test",
+      "question": "What does the paper conclude about replacing sparse retrieval with dense retrieval?",
+      "reference_answer": "Dense retrieval can outperform and potentially replace traditional sparse retrieval for open-domain QA, and more complex frameworks or similarity functions add little.",
+      "evidence": [
+        {
+          "document": "dpr_karpukhin_2020.pdf",
+          "pages": [
+            9,
+            9
+          ],
+          "must_contain": [
+            "potentially replace"
+          ],
+          "matching_chunk_ids": [
+            "3e67fc1a9977-0040"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rag-01",
+      "type": "factual",
+      "split": "dev",
+      "question": "What is the difference between the sequence and token formulations of retrieval-augmented generation?",
+      "reference_answer": "RAG-Sequence uses the same retrieved document for the whole output sequence; RAG-Token can draw a different latent document for each generated token.",
+      "evidence": [
+        {
+          "document": "rag_lewis_2020.pdf",
+          "pages": [
+            3,
+            3
+          ],
+          "must_contain": [
+            "RAG-Sequence",
+            "RAG-Token",
+            "different latent document"
+          ],
+          "matching_chunk_ids": [
+            "23e3249e9a1e-0007"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rag-02",
+      "type": "methodology",
+      "split": "test",
+      "question": "Which generator model is used and how large is it?",
+      "reference_answer": "BART-large, a pre-trained seq2seq transformer with 400M parameters; the retrieved content is simply concatenated with the input.",
+      "evidence": [
+        {
+          "document": "rag_lewis_2020.pdf",
+          "pages": [
+            3,
+            3
+          ],
+          "must_contain": [
+            "BART-large",
+            "400M"
+          ],
+          "matching_chunk_ids": [
+            "23e3249e9a1e-0009"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rag-03",
+      "type": "methodology",
+      "split": "dev",
+      "question": "Which parts of the system are fine-tuned and which are kept frozen during training?",
+      "reference_answer": "The query encoder and the BART generator are fine-tuned; the document encoder and its index stay fixed because updating them would require re-indexing.",
+      "evidence": [
+        {
+          "document": "rag_lewis_2020.pdf",
+          "pages": [
+            3,
+            4
+          ],
+          "must_contain": [
+            "document encoder",
+            "fixed",
+            "query encoder"
+          ],
+          "matching_chunk_ids": [
+            "23e3249e9a1e-0010"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rag-04",
+      "type": "results",
+      "split": "test",
+      "question": "How does the model compare with extractive and re-ranking approaches on open-domain question answering?",
+      "reference_answer": "It sets a new state of the art on the open-domain QA tasks without needing a re-ranker or an extractive reader.",
+      "evidence": [
+        {
+          "document": "rag_lewis_2020.pdf",
+          "pages": [
+            5,
+            6
+          ],
+          "must_contain": [
+            "new state of the art",
+            "re-ranker"
+          ],
+          "matching_chunk_ids": [
+            "23e3249e9a1e-0018"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rag-05",
+      "type": "results",
+      "split": "dev",
+      "question": "What do the retrieval ablations show when the retriever is frozen or replaced by BM25?",
+      "reference_answer": "Learned retrieval improves results on all tasks; BM25 is best only on FEVER (entity-centric claims) and differentiable retrieval is crucial for open-domain QA.",
+      "evidence": [
+        {
+          "document": "rag_lewis_2020.pdf",
+          "pages": [
+            7,
+            7
+          ],
+          "must_contain": [
+            "BM25",
+            "FEVER",
+            "crucial"
+          ],
+          "matching_chunk_ids": [
+            "23e3249e9a1e-0026",
+            "23e3249e9a1e-0025"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rag-06",
+      "type": "results",
+      "split": "test",
+      "question": "Can the model's knowledge be updated by swapping the document index, and how accurate is it afterwards?",
+      "reference_answer": "Yes: with a matching index it answers about 70% (2016 index) and 68% (2018 index) of world-leader questions correctly, but only 12% and 4% when the index is mismatched.",
+      "evidence": [
+        {
+          "document": "rag_lewis_2020.pdf",
+          "pages": [
+            8,
+            8
+          ],
+          "must_contain": [
+            "70%",
+            "68%",
+            "index"
+          ],
+          "matching_chunk_ids": [
+            "23e3249e9a1e-0027"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rag-07",
+      "type": "limitations",
+      "split": "dev",
+      "question": "What societal downsides and risks do the authors discuss?",
+      "reference_answer": "Wikipedia is never fully factual or free of bias; the model could be misused for fake or misleading content, impersonation or spam/phishing, and may contribute to job automation.",
+      "evidence": [
+        {
+          "document": "rag_lewis_2020.pdf",
+          "pages": [
+            10,
+            10
+          ],
+          "must_contain": [
+            "bias",
+            "phishing"
+          ],
+          "matching_chunk_ids": [
+            "23e3249e9a1e-0033"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rag-08",
+      "type": "results",
+      "split": "test",
+      "question": "How does the number of documents retrieved at test time affect performance?",
+      "reference_answer": "More retrieved documents monotonically improve open-domain QA for RAG-Sequence, while RAG-Token peaks at 10 documents.",
+      "evidence": [
+        {
+          "document": "rag_lewis_2020.pdf",
+          "pages": [
+            8,
+            8
+          ],
+          "must_contain": [
+            "monotonically",
+            "RAG-Token at 10"
+          ],
+          "matching_chunk_ids": [
+            "23e3249e9a1e-0027"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "colbert-01",
+      "type": "factual",
+      "split": "dev",
+      "question": "How is the relevance score between a query and a document computed?",
+      "reference_answer": "Late interaction: for each query embedding take the maximum similarity (cosine or squared L2) over the document embeddings, and sum these maxima.",
+      "evidence": [
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            4,
+            5
+          ],
+          "must_contain": [
+            "maximum similarity"
+          ],
+          "matching_chunk_ids": [
+            "2e487d9b96e3-0017",
+            "2e487d9b96e3-0016",
+            "2e487d9b96e3-0021"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "colbert-02",
+      "type": "methodology",
+      "split": "test",
+      "question": "What training loss and optimizer are used for the ranking model?",
+      "reference_answer": "Triples of query, positive and negative document are scored independently and optimized with a pairwise softmax cross-entropy loss using Adam.",
+      "evidence": [
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            4,
+            5
+          ],
+          "must_contain": [
+            "cross-entropy",
+            "negative document"
+          ],
+          "matching_chunk_ids": [
+            "2e487d9b96e3-0021"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "colbert-03",
+      "type": "methodology",
+      "split": "dev",
+      "question": "Which optimizations make offline indexing of the document collection faster?",
+      "reference_answer": "Encoding batches on multiple GPUs, sorting documents by length so batches need little padding (length-based bucketing), and parallelizing WordPiece pre-processing across CPU cores.",
+      "evidence": [
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            5,
+            5
+          ],
+          "must_contain": [
+            "length-based bucketing",
+            "WordPiece"
+          ],
+          "matching_chunk_ids": [
+            "2e487d9b96e3-0022"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "colbert-04",
+      "type": "factual",
+      "split": "test",
+      "question": "Which datasets and evaluation metric are used for the main experiments?",
+      "reference_answer": "MS MARCO Ranking and TREC Complex Answer Retrieval; MS MARCO effectiveness is measured with MRR@10.",
+      "evidence": [
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            6,
+            6
+          ],
+          "must_contain": [
+            "MS MARCO",
+            "TREC-CAR",
+            "MRR@10"
+          ],
+          "matching_chunk_ids": [
+            "2e487d9b96e3-0029"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "colbert-05",
+      "type": "results",
+      "split": "dev",
+      "question": "How much cheaper is the model than a standard BERT-base ranker for re-ranking?",
+      "reference_answer": "Over 170 times lower latency and about 13,900 times fewer FLOPs, with only marginally lower quality than BERT-large.",
+      "evidence": [
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            7,
+            8
+          ],
+          "must_contain": [
+            "170",
+            "13,900"
+          ],
+          "matching_chunk_ids": [
+            "2e487d9b96e3-0036"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "colbert-06",
+      "type": "results",
+      "split": "test",
+      "question": "Why is fine-grained interaction needed instead of a single embedding per query and document?",
+      "reference_answer": "An ablation using one [CLS]-based vector per query and document is considerably less effective than the late-interaction model.",
+      "evidence": [
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            9,
+            9
+          ],
+          "must_contain": [
+            "[CLS]",
+            "less effective"
+          ],
+          "matching_chunk_ids": [
+            "2e487d9b96e3-0044"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "colbert-07",
+      "type": "results",
+      "split": "dev",
+      "question": "How does shrinking the embedding dimension or precision change index size and quality?",
+      "reference_answer": "24-dimensional vectors stored as 2-byte floats need only 27 GiB for MS MARCO and are only about 1% worse in MRR@10 than the largest setting.",
+      "evidence": [
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            9,
+            9
+          ],
+          "must_contain": [
+            "24-dimensional",
+            "27 GiBs"
+          ],
+          "matching_chunk_ids": [
+            "2e487d9b96e3-0046"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beir-01",
+      "type": "factual",
+      "split": "dev",
+      "question": "How many datasets does the benchmark contain and how many retrieval systems are evaluated?",
+      "reference_answer": "18 publicly available datasets (nine tasks) and 10 state-of-the-art retrieval systems.",
+      "evidence": [
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            1,
+            1
+          ],
+          "must_contain": [
+            "18 publicly available datasets",
+            "10 state-of-the"
+          ],
+          "matching_chunk_ids": [
+            "1925755aeb62-0000"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beir-02",
+      "type": "methodology",
+      "split": "test",
+      "question": "Why was nDCG@10 chosen as the single evaluation metric?",
+      "reference_answer": "Precision and recall are rank-unaware and MRR/MAP cannot handle graded relevance, whereas nDCG balances binary and graded judgements and is comparable across datasets.",
+      "evidence": [
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            5,
+            5
+          ],
+          "must_contain": [
+            "graded relevance",
+            "nDCG@10"
+          ],
+          "matching_chunk_ids": [
+            "1925755aeb62-0017"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beir-03",
+      "type": "methodology",
+      "split": "dev",
+      "question": "What criteria guided the selection of tasks and datasets?",
+      "reference_answer": "Diverse tasks, diverse domains and sufficient task difficulty.",
+      "evidence": [
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            3,
+            3
+          ],
+          "must_contain": [
+            "Diverse tasks",
+            "Diverse domains",
+            "Task difficulties"
+          ],
+          "matching_chunk_ids": [
+            "1925755aeb62-0009"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beir-04",
+      "type": "results",
+      "split": "test",
+      "question": "How does BM25 compare with neural retrievers in-domain versus zero-shot?",
+      "reference_answer": "BM25 trails neural models by 7-18 points on in-domain MS MARCO but is a strong baseline for out-of-domain generalization.",
+      "evidence": [
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            6,
+            7
+          ],
+          "must_contain": [
+            "7-18 points",
+            "strong baseline"
+          ],
+          "matching_chunk_ids": [
+            "1925755aeb62-0022"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beir-05",
+      "type": "results",
+      "split": "dev",
+      "question": "Which model families generalize best out of distribution and on how many datasets do they beat BM25?",
+      "reference_answer": "The cross-encoder re-ranker beats BM25 on 16 of 18 datasets, and late-interaction ColBERT on 9 of 18.",
+      "evidence": [
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            7,
+            7
+          ],
+          "must_contain": [
+            "16/18",
+            "9/18"
+          ],
+          "matching_chunk_ids": [
+            "1925755aeb62-0025"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beir-06",
+      "type": "results",
+      "split": "test",
+      "question": "How do latency and index size trade off against accuracy?",
+      "reference_answer": "Re-ranking and late-interaction models are slowest (over 350 ms), dense retrievers are 20-30x faster, and sparse models are fastest on CPU; ColBERT needs a far larger index than BM25.",
+      "evidence": [
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            8,
+            8
+          ],
+          "must_contain": [
+            "20-30x faster",
+            "350 ms"
+          ],
+          "matching_chunk_ids": [
+            "1925755aeb62-0028"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beir-07",
+      "type": "results",
+      "split": "dev",
+      "question": "What does the annotation-selection-bias analysis on TREC-COVID reveal?",
+      "reference_answer": "Dense systems retrieve many unjudged hits (Hole@10 of 14.4% for ANCE and 31.8% for TAS-B versus 6.4% for BM25); after annotating the holes, ANCE rises from 0.654 to 0.735 nDCG@10.",
+      "evidence": [
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            9,
+            9
+          ],
+          "must_contain": [
+            "Hole@10",
+            "0.735"
+          ],
+          "matching_chunk_ids": [
+            "1925755aeb62-0030",
+            "1925755aeb62-0032",
+            "1925755aeb62-0031"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beir-08",
+      "type": "limitations",
+      "split": "test",
+      "question": "What limitations of the benchmark do the authors acknowledge?",
+      "reference_answer": "Among others, it covers datasets with only one or two fields (no multi-field retrieval) and does not cover task-specific models that can beat generic ones.",
+      "evidence": [
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            17,
+            17
+          ],
+          "must_contain": [
+            "Multi-field Retrieval",
+            "Task-specific Models"
+          ],
+          "matching_chunk_ids": [
+            "1925755aeb62-0040"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lost-01",
+      "type": "factual",
+      "split": "dev",
+      "question": "How is the multi-document question answering task built?",
+      "reference_answer": "Each input has a question and k documents, exactly one of which contains the answer; questions come from NaturalQuestions-Open (2,655 queries) and distractors are retrieved with Contriever.",
+      "evidence": [
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            3,
+            3
+          ],
+          "must_contain": [
+            "2655",
+            "Contriever"
+          ],
+          "matching_chunk_ids": [
+            "653b29619eae-0010"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lost-02",
+      "type": "results",
+      "split": "test",
+      "question": "How does model accuracy depend on where the relevant document sits in the context?",
+      "reference_answer": "Accuracy is highest when the relevant information is at the beginning or end of the context and drops when it is in the middle, giving a U-shaped curve.",
+      "evidence": [
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            1,
+            6
+          ],
+          "must_contain": [
+            "highest when relevant information occurs at the beginning or end"
+          ],
+          "matching_chunk_ids": [
+            "653b29619eae-0000",
+            "653b29619eae-0017"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lost-03",
+      "type": "results",
+      "split": "dev",
+      "question": "How did the models perform on the synthetic key-value retrieval task?",
+      "reference_answer": "Claude-1.3 and Claude-1.3 (100K) do nearly perfectly at all lengths, while other models struggle, especially with 140 or 300 pairs and when the key is in the middle.",
+      "evidence": [
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            6,
+            7
+          ],
+          "must_contain": [
+            "Claude-1.3",
+            "nearly perfectly"
+          ],
+          "matching_chunk_ids": [
+            "653b29619eae-0022"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lost-04",
+      "type": "methodology",
+      "split": "test",
+      "question": "Do encoder-decoder models handle long contexts differently from decoder-only models?",
+      "reference_answer": "Within their training window, Flan-UL2 is robust to position (1.9% best-to-worst gap), but beyond it the middle-position drop appears; a bidirectional encoder may explain the better use of context.",
+      "evidence": [
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            7,
+            7
+          ],
+          "must_contain": [
+            "Flan-UL2",
+            "1.9%"
+          ],
+          "matching_chunk_ids": [
+            "653b29619eae-0025"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lost-05",
+      "type": "methodology",
+      "split": "dev",
+      "question": "Why might placing the query after the documents hurt decoder-only models?",
+      "reference_answer": "Decoder-only models cannot attend to query tokens while contextualizing documents or key-value pairs because the query appears only at the end.",
+      "evidence": [
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            7,
+            8
+          ],
+          "must_contain": [
+            "decoder-only models cannot attend to query tokens"
+          ],
+          "matching_chunk_ids": [
+            "653b29619eae-0026"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lost-06",
+      "type": "results",
+      "split": "test",
+      "question": "What effect does instruction fine-tuning have on the position bias?",
+      "reference_answer": "Both base and instruction-tuned MPT-30B show a U-shaped curve, but instruction tuning shrinks the worst-case gap from nearly 10% to around 4%.",
+      "evidence": [
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            9,
+            9
+          ],
+          "must_contain": [
+            "MPT-30B-Instruct",
+            "around 4%"
+          ],
+          "matching_chunk_ids": [
+            "653b29619eae-0030"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lost-07",
+      "type": "results",
+      "split": "dev",
+      "question": "In the open-domain QA case study, how does reader accuracy relate to retriever recall as more documents are used?",
+      "reference_answer": "Reader accuracy saturates far before retriever recall, so adding more retrieved documents stops helping.",
+      "evidence": [
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            9,
+            11
+          ],
+          "must_contain": [
+            "saturates far before retriever recall"
+          ],
+          "matching_chunk_ids": [
+            "653b29619eae-0037"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lost-08",
+      "type": "factual",
+      "split": "test",
+      "question": "Which factors did the authors investigate to understand how models use their context?",
+      "reference_answer": "Model architecture, query-aware contextualization and instruction fine-tuning.",
+      "evidence": [
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            11,
+            11
+          ],
+          "must_contain": [
+            "query-aware contextualization",
+            "instruction fine-tuning"
+          ],
+          "matching_chunk_ids": [
+            "653b29619eae-0037"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selfrag-01",
+      "type": "factual",
+      "split": "dev",
+      "question": "What are reflection tokens and what are they used for?",
+      "reference_answer": "Special tokens the language model generates to decide on retrieval and to critique passages and its own output; they make the model controllable at inference.",
+      "evidence": [
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            1,
+            2
+          ],
+          "must_contain": [
+            "reflection tokens",
+            "retrieval"
+          ],
+          "matching_chunk_ids": []
+        }
+      ],
+      "revision_note": "v2: the original rule required the abstract's word 'controllable'; the introduction chunk that categorises reflection tokens answers the question equally well."
+    },
+    {
+      "id": "selfrag-02",
+      "type": "methodology",
+      "split": "test",
+      "question": "How does the model decide when to retrieve and how are critique tokens used at inference?",
+      "reference_answer": "For each segment it decodes a retrieval token; if retrieval is needed it generates critique tokens judging passage relevance, support for the response and overall utility.",
+      "evidence": [
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            4,
+            4
+          ],
+          "must_contain": [
+            "decodes a retrieval token",
+            "critique token"
+          ],
+          "matching_chunk_ids": [
+            "d9eaa1398aba-0013"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selfrag-03",
+      "type": "methodology",
+      "split": "dev",
+      "question": "How is the training data for the critic model collected?",
+      "reference_answer": "Manual annotation of reflection tokens is too expensive, so a strong LLM (GPT-4) is used to produce the supervision.",
+      "evidence": [
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            4,
+            5
+          ],
+          "must_contain": [
+            "Manual annotation",
+            "GPT-4"
+          ],
+          "matching_chunk_ids": [
+            "d9eaa1398aba-0016"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selfrag-04",
+      "type": "methodology",
+      "split": "test",
+      "question": "How is the generator model trained?",
+      "reference_answer": "On outputs augmented with reflection tokens using the standard next-token objective; retrieved chunks are masked from the loss and the vocabulary is expanded with the new tokens.",
+      "evidence": [
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            5,
+            5
+          ],
+          "must_contain": [
+            "mask out the retrieved text chunks",
+            "next token objective"
+          ],
+          "matching_chunk_ids": [
+            "d9eaa1398aba-0019"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selfrag-05",
+      "type": "methodology",
+      "split": "dev",
+      "question": "How are candidate continuations scored during decoding?",
+      "reference_answer": "A segment-level beam search scores each candidate with its generation probability plus a critic score, a linear weighted sum of normalized critique-token probabilities.",
+      "evidence": [
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            6,
+            6
+          ],
+          "must_contain": [
+            "segment-level beam search",
+            "weighted sum"
+          ],
+          "matching_chunk_ids": [
+            "d9eaa1398aba-0022"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selfrag-06",
+      "type": "results",
+      "split": "test",
+      "question": "How does the model compare with ChatGPT and retrieval baselines on citation quality for long-form answers?",
+      "reference_answer": "It has much higher citation precision and recall than the baselines except ChatGPT, and even beats ChatGPT in citation precision.",
+      "evidence": [
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            8,
+            9
+          ],
+          "must_contain": [
+            "citation precision",
+            "ChatGPT"
+          ],
+          "matching_chunk_ids": [
+            "d9eaa1398aba-0032",
+            "d9eaa1398aba-0029"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selfrag-07",
+      "type": "results",
+      "split": "dev",
+      "question": "Which ablations were run to find out what matters?",
+      "reference_answer": "Training variants without the retriever or without the critic, and inference variants without retrieval, with hard constraints, retrieving only the top-1 document, or removing the support score.",
+      "evidence": [
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            9,
+            9
+          ],
+          "must_contain": [
+            "No Retriever",
+            "No Critic",
+            "Hard constraints"
+          ],
+          "matching_chunk_ids": [
+            "d9eaa1398aba-0032",
+            "d9eaa1398aba-0034",
+            "d9eaa1398aba-0033"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "selfrag-08",
+      "type": "limitations",
+      "split": "test",
+      "question": "What ethical concern do the authors raise about their method?",
+      "reference_answer": "It can still produce outputs that are not fully supported by the cited evidence, although fine-grained attribution helps users verify them.",
+      "evidence": [
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            10,
+            11
+          ],
+          "must_contain": [
+            "not fully supported by the citations"
+          ],
+          "matching_chunk_ids": [
+            "d9eaa1398aba-0040"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-01",
+      "type": "comparison",
+      "split": "dev",
+      "question": "How do the dense passage retriever and the late-interaction ranker each achieve efficient retrieval?",
+      "reference_answer": "DPR relies on a FAISS in-memory vector index (995 questions/s versus 23.7 for BM25); ColBERT pre-computes document embeddings offline and is over 170x cheaper than BERT re-ranking.",
+      "evidence": [
+        {
+          "document": "dpr_karpukhin_2020.pdf",
+          "pages": [
+            7,
+            7
+          ],
+          "must_contain": [
+            "995.0"
+          ],
+          "matching_chunk_ids": [
+            "3e67fc1a9977-0029"
+          ]
+        },
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            7,
+            8
+          ],
+          "must_contain": [
+            "170",
+            "13,900"
+          ],
+          "matching_chunk_ids": [
+            "2e487d9b96e3-0036"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-02",
+      "type": "comparison",
+      "split": "test",
+      "question": "In which papers is BM25 used as a negative-sampling source, a baseline or an ablation, and how?",
+      "reference_answer": "DPR uses BM25 hard negatives for training, BEIR finds BM25 a strong zero-shot baseline, and RAG replaces its retriever with BM25 in an ablation.",
+      "evidence": [
+        {
+          "document": "dpr_karpukhin_2020.pdf",
+          "pages": [
+            3,
+            3
+          ],
+          "must_contain": [
+            "BM25 negative"
+          ],
+          "matching_chunk_ids": [
+            "3e67fc1a9977-0013"
+          ]
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            6,
+            7
+          ],
+          "must_contain": [
+            "strong baseline"
+          ],
+          "matching_chunk_ids": [
+            "1925755aeb62-0022"
+          ]
+        },
+        {
+          "document": "rag_lewis_2020.pdf",
+          "pages": [
+            7,
+            7
+          ],
+          "must_contain": [
+            "BM25",
+            "FEVER"
+          ],
+          "matching_chunk_ids": [
+            "23e3249e9a1e-0026",
+            "23e3249e9a1e-0025"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-03",
+      "type": "comparison",
+      "split": "dev",
+      "question": "How do the retrieval-augmented generation model and the self-reflective model differ in when they retrieve?",
+      "reference_answer": "The first always retrieves the top-K documents for each input, while the second decides on demand per segment using a retrieval token.",
+      "evidence": [
+        {
+          "document": "rag_lewis_2020.pdf",
+          "pages": [
+            3,
+            3
+          ],
+          "must_contain": [
+            "top K documents are retrieved"
+          ],
+          "matching_chunk_ids": [
+            "23e3249e9a1e-0007"
+          ]
+        },
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            4,
+            4
+          ],
+          "must_contain": [
+            "decodes a retrieval token"
+          ],
+          "matching_chunk_ids": [
+            "d9eaa1398aba-0013"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-04",
+      "type": "comparison",
+      "split": "test",
+      "question": "How does the dense retriever's advantage over BM25 on in-domain QA compare with its zero-shot behaviour on the heterogeneous benchmark?",
+      "reference_answer": "DPR clearly beats BM25 in-domain (78.4% vs 59.1% top-20 on NQ), but BEIR finds BM25 a strong baseline for generalization where many neural models fall behind.",
+      "evidence": [
+        {
+          "document": "dpr_karpukhin_2020.pdf",
+          "pages": [
+            5,
+            5
+          ],
+          "must_contain": [
+            "78.4",
+            "59.1"
+          ],
+          "matching_chunk_ids": [
+            "3e67fc1a9977-0020",
+            "3e67fc1a9977-0022"
+          ]
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            6,
+            7
+          ],
+          "must_contain": [
+            "strong baseline"
+          ],
+          "matching_chunk_ids": [
+            "1925755aeb62-0022"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-05",
+      "type": "comparison",
+      "split": "dev",
+      "question": "What do the late-interaction ranker paper and the heterogeneous benchmark report about the cost of late interaction?",
+      "reference_answer": "ColBERT claims huge savings over BERT re-ranking (170x latency), while BEIR's efficiency table shows ColBERT still needs a 20GB index and about 350 ms latency compared with 0.4GB for BM25.",
+      "evidence": [
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            7,
+            8
+          ],
+          "must_contain": [
+            "170",
+            "13,900"
+          ],
+          "matching_chunk_ids": [
+            "2e487d9b96e3-0036"
+          ]
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            8,
+            8
+          ],
+          "must_contain": [
+            "ColBERT",
+            "20GB"
+          ],
+          "matching_chunk_ids": [
+            "1925755aeb62-0028"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-06",
+      "type": "comparison",
+      "split": "test",
+      "question": "What do the retrieval-augmented generation paper and the long-context paper find about retrieving more documents?",
+      "reference_answer": "More retrieved documents help open-domain QA up to a point (RAG-Token peaks at 10), and the long-context study finds reader accuracy saturates far before retriever recall.",
+      "evidence": [
+        {
+          "document": "rag_lewis_2020.pdf",
+          "pages": [
+            8,
+            8
+          ],
+          "must_contain": [
+            "monotonically"
+          ],
+          "matching_chunk_ids": [
+            "23e3249e9a1e-0027"
+          ]
+        },
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            9,
+            11
+          ],
+          "must_contain": [
+            "saturates far before retriever recall"
+          ],
+          "matching_chunk_ids": [
+            "653b29619eae-0037"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-07",
+      "type": "comparison",
+      "split": "dev",
+      "question": "What failure of naive retrieval augmentation do the self-reflective paper and the long-context paper each identify?",
+      "reference_answer": "Self-RAG says indiscriminately retrieving a fixed number of passages can be unhelpful, and the long-context paper shows accuracy degrades when relevant information sits in the middle of the input.",
+      "evidence": [
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            1,
+            1
+          ],
+          "must_contain": [
+            "indiscriminately retrieving"
+          ],
+          "matching_chunk_ids": [
+            "d9eaa1398aba-0000"
+          ]
+        },
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            1,
+            1
+          ],
+          "must_contain": [
+            "degrade significantly"
+          ],
+          "matching_chunk_ids": [
+            "653b29619eae-0000"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-08",
+      "type": "comparison",
+      "split": "test",
+      "question": "How do the dense retriever and the retrieval-augmented generator train their retrievers?",
+      "reference_answer": "DPR trains with in-batch negatives plus a BM25 hard negative; RAG trains its query encoder jointly with the generator without direct supervision on which document to retrieve.",
+      "evidence": [
+        {
+          "document": "dpr_karpukhin_2020.pdf",
+          "pages": [
+            3,
+            3
+          ],
+          "must_contain": [
+            "In-batch negatives"
+          ],
+          "matching_chunk_ids": [
+            "3e67fc1a9977-0014",
+            "3e67fc1a9977-0013"
+          ]
+        },
+        {
+          "document": "rag_lewis_2020.pdf",
+          "pages": [
+            3,
+            4
+          ],
+          "must_contain": [
+            "without any direct supervision"
+          ],
+          "matching_chunk_ids": [
+            "23e3249e9a1e-0010"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cross-09",
+      "type": "comparison",
+      "split": "dev",
+      "question": "Which evaluation metrics do the DPR, ColBERT and BEIR papers use to measure retrieval quality?",
+      "reference_answer": "DPR reports top-k retrieval accuracy, ColBERT reports MRR@10 on MS MARCO, and BEIR uses nDCG@10 on every dataset.",
+      "evidence": [
+        {
+          "document": "dpr_karpukhin_2020.pdf",
+          "pages": [
+            5,
+            5
+          ],
+          "must_contain": [
+            "top-k accuracy"
+          ],
+          "matching_chunk_ids": [
+            "3e67fc1a9977-0022",
+            "3e67fc1a9977-0024"
+          ]
+        },
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            6,
+            6
+          ],
+          "must_contain": [
+            "MRR@10"
+          ],
+          "matching_chunk_ids": [
+            "2e487d9b96e3-0032",
+            "2e487d9b96e3-0029",
+            "2e487d9b96e3-0033"
+          ]
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            5,
+            5
+          ],
+          "must_contain": [
+            "nDCG@10"
+          ],
+          "matching_chunk_ids": [
+            "1925755aeb62-0017"
+          ]
+        }
+      ]
+    }
+  ]
+}
