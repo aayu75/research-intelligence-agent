@@ -1,0 +1,3683 @@
+{
+  "config": {
+    "name": "section_sparse",
+    "collection": "main",
+    "mode": "sparse",
+    "rerank": false,
+    "candidates": 10,
+    "description": "section-aware chunks, BM25 only",
+    "per_doc": 0
+  },
+  "n_questions": 27,
+  "n_scored": 27,
+  "unreachable": {
+    "items": 0,
+    "questions_excluded": 0
+  },
+  "corpus_chunks": 342,
+  "metrics": {
+    "recall@1": {
+      "mean": 0.3333333333333333,
+      "ci_lo": 0.14814814814814814,
+      "ci_hi": 0.5185185185185185,
+      "n": 27
+    },
+    "recall@3": {
+      "mean": 0.6666666666666666,
+      "ci_lo": 0.48148148148148145,
+      "ci_hi": 0.8148148148148148,
+      "n": 27
+    },
+    "recall@5": {
+      "mean": 0.7777777777777778,
+      "ci_lo": 0.5925925925925926,
+      "ci_hi": 0.9259259259259259,
+      "n": 27
+    },
+    "recall@10": {
+      "mean": 0.8333333333333334,
+      "ci_lo": 0.6851851851851852,
+      "ci_hi": 0.9629629629629629,
+      "n": 27
+    },
+    "coverage@5": {
+      "mean": 0.7777777777777778,
+      "ci_lo": 0.5925925925925926,
+      "ci_hi": 0.9259259259259259,
+      "n": 27
+    },
+    "mrr@10": {
+      "mean": 0.5271604938271605,
+      "ci_lo": 0.37561728395061733,
+      "ci_hi": 0.6651234567901235,
+      "n": 27
+    },
+    "ndcg@10": {
+      "mean": 0.597594326760407,
+      "ci_lo": 0.46093362581529745,
+      "ci_hi": 0.7265137456332335,
+      "n": 27
+    }
+  },
+  "by_type": {
+    "comparison": {
+      "n": 4,
+      "recall@5": 0.0
+    },
+    "factual": {
+      "n": 4,
+      "recall@5": 1.0
+    },
+    "limitations": {
+      "n": 2,
+      "recall@5": 1.0
+    },
+    "methodology": {
+      "n": 8,
+      "recall@5": 1.0
+    },
+    "results": {
+      "n": 9,
+      "recall@5": 0.7777777777777778
+    }
+  },
+  "latency_ms": {
+    "embed": {
+      "mean": 0.09555555555555557,
+      "p50": 0.09,
+      "p95": 0.13
+    },
+    "search": {
+      "mean": 14.353703703703706,
+      "p50": 14.4,
+      "p95": 18.42
+    },
+    "rerank": {
+      "mean": 0.02111111111111112,
+      "p50": 0.02,
+      "p95": 0.02
+    },
+    "total": {
+      "mean": 14.46925925925926,
+      "p50": 14.51,
+      "p95": 18.57
+    }
+  },
+  "per_question": [
+    {
+      "id": "dpr-02",
+      "type": "methodology",
+      "unreachable_items": 0,
+      "latency_ms": {
+        "embed": 0.12,
+        "search": 16.12,
+        "rerank": 0.02,
+        "total": 16.26
+      },
+      "metrics": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "coverage@5": 1.0,
+        "mrr@10": 0.25,
+        "ndcg@10": 0.43067655807339306
+      },
+      "retrieved": [
+        {
+          "chunk_id": "3e67fc1a9977-0021",
+          "section": "5 Experiments: Passage Retrieval",
+          "pages": [
+            5,
+            5
+          ],
+          "score": 16.05289,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0020",
+          "section": "4 Experimental Setup",
+          "pages": [
+            6,
+            6
+          ],
+          "score": 13.71966,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0039",
+          "section": "7 Related Work",
+          "pages": [
+            9,
+            9
+          ],
+          "score": 13.39729,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0013",
+          "section": "3.2 Training",
+          "pages": [
+            3,
+            3
+          ],
+          "score": 13.24444,
+          "rerank_score": null,
+          "relevant": true
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0045",
+          "section": "D Joint Training of Retriever and Reader",
+          "pages": [
+            12,
+            13
+          ],
+          "score": 13.23819,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0021",
+          "section": "4 Experimental Setup",
+          "pages": [
+            6,
+            6
+          ],
+          "score": 11.19978,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0025",
+          "section": "4. Re-ranking and Late-Interaction models generalize well to out-of-distribution data. The",
+          "pages": [
+            7,
+            7
+          ],
+          "score": 10.92976,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0014",
+          "section": "3.2 Training",
+          "pages": [
+            3,
+            4
+          ],
+          "score": 10.76316,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0032",
+          "section": "1 , . . . , P[CLS]",
+          "pages": [
+            7,
+            7
+          ],
+          "score": 10.26573,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0012",
+          "section": "3.2 Training",
+          "pages": [
+            3,
+            3
+          ],
+          "score": 9.66201,
+          "rerank_score": null,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "dpr-04",
+      "type": "factual",
+      "unreachable_items": 0,
+      "latency_ms": {
+        "embed": 0.09,
+        "search": 14.9,
+        "rerank": 0.02,
+        "total": 15.01
+      },
+      "metrics": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "coverage@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0
+      },
+      "retrieved": [
+        {
+          "chunk_id": "3e67fc1a9977-0029",
+          "section": "5.4 Run-time Efficiency",
+          "pages": [
+            7,
+            7
+          ],
+          "score": 18.99884,
+          "rerank_score": null,
+          "relevant": true
+        },
+        {
+          "chunk_id": "1925755aeb62-0024",
+          "section": "5 Results and Analysis",
+          "pages": [
+            7,
+            7
+          ],
+          "score": 14.69995,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0005",
+          "section": "1 Introduction",
+          "pages": [
+            2,
+            2
+          ],
+          "score": 13.84891,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0004",
+          "section": "1 Introduction",
+          "pages": [
+            2,
+            2
+          ],
+          "score": 13.44386,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "2e487d9b96e3-0039",
+          "section": "4.3 End-to-end Top-k Retrieval",
+          "pages": [
+            8,
+            8
+          ],
+          "score": 13.15732,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0023",
+          "section": "5.1 Main Results",
+          "pages": [
+            5,
+            5
+          ],
+          "score": 10.99264,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0003",
+          "section": "1 Introduction",
+          "pages": [
+            1,
+            2
+          ],
+          "score": 10.91656,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0001",
+          "section": "1 Introduction",
+          "pages": [
+            1,
+            1
+          ],
+          "score": 10.85101,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0024",
+          "section": "5.2 Ablation Study on Model Training",
+          "pages": [
+            5,
+            6
+          ],
+          "score": 9.96043,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0045",
+          "section": "D Joint Training of Retriever and Reader",
+          "pages": [
+            12,
+            13
+          ],
+          "score": 9.90789,
+          "rerank_score": null,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "dpr-06",
+      "type": "methodology",
+      "unreachable_items": 0,
+      "latency_ms": {
+        "embed": 0.1,
+        "search": 13.59,
+        "rerank": 0.02,
+        "total": 13.71
+      },
+      "metrics": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "coverage@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0
+      },
+      "retrieved": [
+        {
+          "chunk_id": "3e67fc1a9977-0026",
+          "section": "5.2 Ablation Study on Model Training",
+          "pages": [
+            6,
+            6
+          ],
+          "score": 13.59064,
+          "rerank_score": null,
+          "relevant": true
+        },
+        {
+          "chunk_id": "1925755aeb62-0055",
+          "section": "H Document Length Preference for Dense Retrieval System",
+          "pages": [
+            21,
+            21
+          ],
+          "score": 13.02166,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0045",
+          "section": "D Joint Training of Retriever and Reader",
+          "pages": [
+            12,
+            13
+          ],
+          "score": 12.52404,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "2e487d9b96e3-0034",
+          "section": "4.2 Qality–Cost Tradeoff: Top-k Re-ranking",
+          "pages": [
+            7,
+            7
+          ],
+          "score": 11.58128,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0012",
+          "section": "3.2 Training",
+          "pages": [
+            3,
+            3
+          ],
+          "score": 11.30787,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0042",
+          "section": "B Alternative Similarity Functions & Triplet Loss",
+          "pages": [
+            12,
+            12
+          ],
+          "score": 11.25834,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0026",
+          "section": "4. Re-ranking and Late-Interaction models generalize well to out-of-distribution data. The",
+          "pages": [
+            7,
+            8
+          ],
+          "score": 9.97653,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0044",
+          "section": "Sim Loss Retrieval Accuracy",
+          "pages": [
+            12,
+            12
+          ],
+          "score": 9.83027,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0010",
+          "section": "3.1 Overview",
+          "pages": [
+            3,
+            3
+          ],
+          "score": 9.6487,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0025",
+          "section": "4. Re-ranking and Late-Interaction models generalize well to out-of-distribution data. The",
+          "pages": [
+            7,
+            7
+          ],
+          "score": 9.20803,
+          "rerank_score": null,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "dpr-08",
+      "type": "factual",
+      "unreachable_items": 0,
+      "latency_ms": {
+        "embed": 0.09,
+        "search": 15.61,
+        "rerank": 0.02,
+        "total": 15.71
+      },
+      "metrics": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "coverage@5": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6309297535714575
+      },
+      "retrieved": [
+        {
+          "chunk_id": "1925755aeb62-0007",
+          "section": "2.1 Neural Retrieval",
+          "pages": [
+            3,
+            3
+          ],
+          "score": 12.2753,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0040",
+          "section": "8 Conclusion",
+          "pages": [
+            9,
+            9
+          ],
+          "score": 11.85668,
+          "rerank_score": null,
+          "relevant": true
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0037",
+          "section": "7 Related Work",
+          "pages": [
+            8,
+            9
+          ],
+          "score": 7.54331,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0002",
+          "section": "1 Introduction",
+          "pages": [
+            1,
+            1
+          ],
+          "score": 7.36705,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0000",
+          "section": "Abstract",
+          "pages": [
+            1,
+            1
+          ],
+          "score": 7.1865,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0004",
+          "section": "18 Datasets",
+          "pages": [
+            2,
+            2
+          ],
+          "score": 7.03177,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0000",
+          "section": "Abstract",
+          "pages": [
+            1,
+            1
+          ],
+          "score": 6.91819,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0029",
+          "section": "Tradeoff between performance and index sizes",
+          "pages": [
+            8,
+            8
+          ],
+          "score": 6.9073,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0060",
+          "section": "D Full List of Instructions and Demonstrations for GPT-4 21",
+          "pages": [
+            22,
+            22
+          ],
+          "score": 6.71596,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0018",
+          "section": "4 Experimental Setup",
+          "pages": [
+            5,
+            5
+          ],
+          "score": 6.65798,
+          "rerank_score": null,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "rag-02",
+      "type": "methodology",
+      "unreachable_items": 0,
+      "latency_ms": {
+        "embed": 0.08,
+        "search": 15.27,
+        "rerank": 0.02,
+        "total": 15.37
+      },
+      "metrics": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "coverage@5": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6309297535714575
+      },
+      "retrieved": [
+        {
+          "chunk_id": "d9eaa1398aba-0035",
+          "section": "5.2 ANALYSIS",
+          "pages": [
+            9,
+            9
+          ],
+          "score": 5.84861,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "23e3249e9a1e-0009",
+          "section": "2.3 Generator: BART",
+          "pages": [
+            3,
+            3
+          ],
+          "score": 5.51966,
+          "rerank_score": null,
+          "relevant": true
+        },
+        {
+          "chunk_id": "23e3249e9a1e-0034",
+          "section": "A Implementation Details",
+          "pages": [
+            17,
+            17
+          ],
+          "score": 5.31524,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "23e3249e9a1e-0041",
+          "section": "G Parameters",
+          "pages": [
+            18,
+            19
+          ],
+          "score": 5.26151,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "23e3249e9a1e-0030",
+          "section": "5 Related Work",
+          "pages": [
+            9,
+            9
+          ],
+          "score": 5.05248,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0000",
+          "section": "ABSTRACT",
+          "pages": [
+            1,
+            1
+          ],
+          "score": 4.86501,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "23e3249e9a1e-0000",
+          "section": "Abstract",
+          "pages": [
+            1,
+            1
+          ],
+          "score": 4.83209,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "23e3249e9a1e-0021",
+          "section": "4.3 Jeopardy Question Generation",
+          "pages": [
+            6,
+            6
+          ],
+          "score": 4.57361,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "23e3249e9a1e-0011",
+          "section": "2.5 Decoding",
+          "pages": [
+            4,
+            4
+          ],
+          "score": 4.56111,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0007",
+          "section": "2 RELATED WORK",
+          "pages": [
+            2,
+            3
+          ],
+          "score": 4.49927,
+          "rerank_score": null,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "rag-04",
+      "type": "results",
+      "unreachable_items": 0,
+      "latency_ms": {
+        "embed": 0.09,
+        "search": 16.08,
+        "rerank": 0.02,
+        "total": 16.19
+      },
+      "metrics": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "coverage@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0
+      },
+      "retrieved": [
+        {
+          "chunk_id": "23e3249e9a1e-0018",
+          "section": "4.1 Open-domain Question Answering",
+          "pages": [
+            5,
+            6
+          ],
+          "score": 19.54815,
+          "rerank_score": null,
+          "relevant": true
+        },
+        {
+          "chunk_id": "23e3249e9a1e-0013",
+          "section": "3.1 Open-domain Question Answering",
+          "pages": [
+            4,
+            4
+          ],
+          "score": 17.82278,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0034",
+          "section": "6.2 Results",
+          "pages": [
+            8,
+            8
+          ],
+          "score": 14.34135,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "23e3249e9a1e-0002",
+          "section": "d(z)",
+          "pages": [
+            2,
+            2
+          ],
+          "score": 13.10638,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0035",
+          "section": "6.2 Results",
+          "pages": [
+            8,
+            8
+          ],
+          "score": 12.70194,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0008",
+          "section": "2.1 Neural Retrieval",
+          "pages": [
+            3,
+            3
+          ],
+          "score": 12.27386,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0006",
+          "section": "2 Background",
+          "pages": [
+            2,
+            2
+          ],
+          "score": 11.86082,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0005",
+          "section": "1 Introduction",
+          "pages": [
+            2,
+            2
+          ],
+          "score": 11.51267,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "23e3249e9a1e-0038",
+          "section": "D Further Details on Open-Domain QA",
+          "pages": [
+            18,
+            18
+          ],
+          "score": 11.45997,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0007",
+          "section": "2 Background",
+          "pages": [
+            2,
+            2
+          ],
+          "score": 11.34789,
+          "rerank_score": null,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "rag-06",
+      "type": "results",
+      "unreachable_items": 0,
+      "latency_ms": {
+        "embed": 0.1,
+        "search": 16.51,
+        "rerank": 0.02,
+        "total": 16.62
+      },
+      "metrics": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "coverage@5": 1.0,
+        "mrr@10": 0.2,
+        "ndcg@10": 0.38685280723454163
+      },
+      "retrieved": [
+        {
+          "chunk_id": "23e3249e9a1e-0032",
+          "section": "6 Discussion",
+          "pages": [
+            9,
+            9
+          ],
+          "score": 16.08159,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "23e3249e9a1e-0026",
+          "section": "4.5 Additional Results",
+          "pages": [
+            7,
+            8
+          ],
+          "score": 14.31828,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "23e3249e9a1e-0010",
+          "section": "2.4 Training",
+          "pages": [
+            3,
+            4
+          ],
+          "score": 12.16566,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "23e3249e9a1e-0030",
+          "section": "5 Related Work",
+          "pages": [
+            9,
+            9
+          ],
+          "score": 11.56717,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "23e3249e9a1e-0027",
+          "section": "4.5 Additional Results",
+          "pages": [
+            8,
+            8
+          ],
+          "score": 10.31762,
+          "rerank_score": null,
+          "relevant": true
+        },
+        {
+          "chunk_id": "23e3249e9a1e-0000",
+          "section": "Abstract",
+          "pages": [
+            1,
+            1
+          ],
+          "score": 9.41776,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "23e3249e9a1e-0023",
+          "section": "4.4 Fact Verification",
+          "pages": [
+            6,
+            7
+          ],
+          "score": 8.72316,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "23e3249e9a1e-0005",
+          "section": "d(z)",
+          "pages": [
+            2,
+            2
+          ],
+          "score": 7.75869,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0020",
+          "section": "4 Experimental Setup",
+          "pages": [
+            6,
+            6
+          ],
+          "score": 7.24066,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0001",
+          "section": "1 Introduction",
+          "pages": [
+            1,
+            1
+          ],
+          "score": 7.00441,
+          "rerank_score": null,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "rag-08",
+      "type": "results",
+      "unreachable_items": 0,
+      "latency_ms": {
+        "embed": 0.09,
+        "search": 15.03,
+        "rerank": 0.02,
+        "total": 15.14
+      },
+      "metrics": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "coverage@5": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6309297535714575
+      },
+      "retrieved": [
+        {
+          "chunk_id": "d9eaa1398aba-0037",
+          "section": "5.2 ANALYSIS",
+          "pages": [
+            10,
+            10
+          ],
+          "score": 13.27641,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "23e3249e9a1e-0027",
+          "section": "4.5 Additional Results",
+          "pages": [
+            8,
+            8
+          ],
+          "score": 12.8573,
+          "rerank_score": null,
+          "relevant": true
+        },
+        {
+          "chunk_id": "1925755aeb62-0034",
+          "section": "7 Conclusions and Future Work",
+          "pages": [
+            9,
+            9
+          ],
+          "score": 11.16334,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0024",
+          "section": "5.2 Ablation Study on Model Training",
+          "pages": [
+            5,
+            6
+          ],
+          "score": 9.74607,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "23e3249e9a1e-0034",
+          "section": "A Implementation Details",
+          "pages": [
+            17,
+            17
+          ],
+          "score": 9.07681,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0003",
+          "section": "1 Introduction",
+          "pages": [
+            2,
+            2
+          ],
+          "score": 8.53945,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0027",
+          "section": "5.2 Ablation Study on Model Training",
+          "pages": [
+            6,
+            6
+          ],
+          "score": 8.33093,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0036",
+          "section": "5.2 ANALYSIS",
+          "pages": [
+            9,
+            10
+          ],
+          "score": 8.32576,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0026",
+          "section": "5.2 Ablation Study on Model Training",
+          "pages": [
+            6,
+            6
+          ],
+          "score": 7.81564,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "23e3249e9a1e-0041",
+          "section": "G Parameters",
+          "pages": [
+            18,
+            19
+          ],
+          "score": 7.38587,
+          "rerank_score": null,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "colbert-02",
+      "type": "methodology",
+      "unreachable_items": 0,
+      "latency_ms": {
+        "embed": 0.09,
+        "search": 12.24,
+        "rerank": 0.02,
+        "total": 12.35
+      },
+      "metrics": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "coverage@5": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6309297535714575
+      },
+      "retrieved": [
+        {
+          "chunk_id": "3e67fc1a9977-0012",
+          "section": "3.2 Training",
+          "pages": [
+            3,
+            3
+          ],
+          "score": 11.41098,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "2e487d9b96e3-0021",
+          "section": "3.3 Late Interaction",
+          "pages": [
+            4,
+            5
+          ],
+          "score": 10.39714,
+          "rerank_score": null,
+          "relevant": true
+        },
+        {
+          "chunk_id": "1925755aeb62-0025",
+          "section": "4. Re-ranking and Late-Interaction models generalize well to out-of-distribution data. The",
+          "pages": [
+            7,
+            7
+          ],
+          "score": 9.77459,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0026",
+          "section": "5.2 Ablation Study on Model Training",
+          "pages": [
+            6,
+            6
+          ],
+          "score": 9.05992,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0013",
+          "section": "3.2 Training",
+          "pages": [
+            3,
+            3
+          ],
+          "score": 9.02763,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "2e487d9b96e3-0034",
+          "section": "4.2 Qality–Cost Tradeoff: Top-k Re-ranking",
+          "pages": [
+            7,
+            7
+          ],
+          "score": 8.81969,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0035",
+          "section": "6.2 Results",
+          "pages": [
+            8,
+            8
+          ],
+          "score": 8.78363,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0026",
+          "section": "4. Re-ranking and Late-Interaction models generalize well to out-of-distribution data. The",
+          "pages": [
+            7,
+            8
+          ],
+          "score": 8.31218,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0020",
+          "section": "3.2.2 TRAINING THE GENERATOR MODEL",
+          "pages": [
+            5,
+            6
+          ],
+          "score": 8.02655,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0045",
+          "section": "D Joint Training of Retriever and Reader",
+          "pages": [
+            12,
+            13
+          ],
+          "score": 7.93437,
+          "rerank_score": null,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "colbert-04",
+      "type": "factual",
+      "unreachable_items": 0,
+      "latency_ms": {
+        "embed": 0.09,
+        "search": 12.52,
+        "rerank": 0.02,
+        "total": 12.63
+      },
+      "metrics": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "coverage@5": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6309297535714575
+      },
+      "retrieved": [
+        {
+          "chunk_id": "1925755aeb62-0038",
+          "section": "A Complementing Information",
+          "pages": [
+            17,
+            17
+          ],
+          "score": 13.08496,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "2e487d9b96e3-0029",
+          "section": "4.1 Methodology",
+          "pages": [
+            6,
+            6
+          ],
+          "score": 12.62435,
+          "rerank_score": null,
+          "relevant": true
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0024",
+          "section": "4.1 TASKS AND DATASETS",
+          "pages": [
+            6,
+            7
+          ],
+          "score": 11.70942,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0017",
+          "section": "3.3 Evaluation Metric",
+          "pages": [
+            5,
+            5
+          ],
+          "score": 11.21034,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0025",
+          "section": "4.1 TASKS AND DATASETS",
+          "pages": [
+            7,
+            7
+          ],
+          "score": 10.02719,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "23e3249e9a1e-0016",
+          "section": "3.3 Jeopardy Question Generation",
+          "pages": [
+            5,
+            5
+          ],
+          "score": 8.89034,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0021",
+          "section": "5 Experiments: Passage Retrieval",
+          "pages": [
+            5,
+            5
+          ],
+          "score": 8.37622,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0035",
+          "section": "Checklist",
+          "pages": [
+            16,
+            16
+          ],
+          "score": 8.29146,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0023",
+          "section": "5.1 Main Results",
+          "pages": [
+            5,
+            5
+          ],
+          "score": 7.6998,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0022",
+          "section": "5.1 Main Results",
+          "pages": [
+            5,
+            5
+          ],
+          "score": 7.60371,
+          "rerank_score": null,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "colbert-06",
+      "type": "results",
+      "unreachable_items": 0,
+      "latency_ms": {
+        "embed": 0.1,
+        "search": 15.13,
+        "rerank": 0.02,
+        "total": 15.24
+      },
+      "metrics": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 1.0,
+        "coverage@5": 0.0,
+        "mrr@10": 0.125,
+        "ndcg@10": 0.31546487678572877
+      },
+      "retrieved": [
+        {
+          "chunk_id": "2e487d9b96e3-0008",
+          "section": "1 INTRODUCTION",
+          "pages": [
+            2,
+            2
+          ],
+          "score": 18.3598,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "2e487d9b96e3-0032",
+          "section": "4.1 Methodology",
+          "pages": [
+            6,
+            7
+          ],
+          "score": 16.26043,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0012",
+          "section": "3 The BEIR Benchmark",
+          "pages": [
+            4,
+            4
+          ],
+          "score": 15.70366,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "2e487d9b96e3-0000",
+          "section": "ABSTRACT",
+          "pages": [
+            1,
+            1
+          ],
+          "score": 15.69498,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "2e487d9b96e3-0031",
+          "section": "4.1 Methodology",
+          "pages": [
+            6,
+            6
+          ],
+          "score": 13.37991,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "2e487d9b96e3-0025",
+          "section": "3.6 End-to-end Top-k Retrieval with ColBERT",
+          "pages": [
+            5,
+            5
+          ],
+          "score": 13.1355,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "2e487d9b96e3-0007",
+          "section": "1 INTRODUCTION",
+          "pages": [
+            2,
+            2
+          ],
+          "score": 12.674,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "2e487d9b96e3-0044",
+          "section": "4.4 Ablation Studies",
+          "pages": [
+            9,
+            9
+          ],
+          "score": 12.55806,
+          "rerank_score": null,
+          "relevant": true
+        },
+        {
+          "chunk_id": "2e487d9b96e3-0047",
+          "section": "5 CONCLUSIONS",
+          "pages": [
+            9,
+            10
+          ],
+          "score": 12.39423,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0029",
+          "section": "5.4 Run-time Efficiency",
+          "pages": [
+            7,
+            7
+          ],
+          "score": 12.05767,
+          "rerank_score": null,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "beir-02",
+      "type": "methodology",
+      "unreachable_items": 0,
+      "latency_ms": {
+        "embed": 0.08,
+        "search": 14.31,
+        "rerank": 0.02,
+        "total": 14.41
+      },
+      "metrics": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "coverage@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0
+      },
+      "retrieved": [
+        {
+          "chunk_id": "1925755aeb62-0017",
+          "section": "3.3 Evaluation Metric",
+          "pages": [
+            5,
+            5
+          ],
+          "score": 18.09042,
+          "rerank_score": null,
+          "relevant": true
+        },
+        {
+          "chunk_id": "2e487d9b96e3-0035",
+          "section": "4.2 Qality–Cost Tradeoff: Top-k Re-ranking",
+          "pages": [
+            7,
+            7
+          ],
+          "score": 9.61773,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "2e487d9b96e3-0027",
+          "section": "3.6 End-to-end Top-k Retrieval with ColBERT",
+          "pages": [
+            6,
+            6
+          ],
+          "score": 8.48257,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "23e3249e9a1e-0016",
+          "section": "3.3 Jeopardy Question Generation",
+          "pages": [
+            5,
+            5
+          ],
+          "score": 8.39691,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0031",
+          "section": "6 Impact of Annotation Selection Bias",
+          "pages": [
+            9,
+            9
+          ],
+          "score": 8.12093,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0032",
+          "section": "6 Impact of Annotation Selection Bias",
+          "pages": [
+            9,
+            9
+          ],
+          "score": 7.93479,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0024",
+          "section": "5 Results and Analysis",
+          "pages": [
+            7,
+            7
+          ],
+          "score": 7.46586,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0030",
+          "section": "6 Impact of Annotation Selection Bias",
+          "pages": [
+            8,
+            9
+          ],
+          "score": 7.38602,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "2e487d9b96e3-0038",
+          "section": "4.2 Qality–Cost Tradeoff: Top-k Re-ranking",
+          "pages": [
+            8,
+            8
+          ],
+          "score": 7.26804,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0066",
+          "section": "Corpus Website (Link)",
+          "pages": [
+            24,
+            24
+          ],
+          "score": 7.09501,
+          "rerank_score": null,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "beir-04",
+      "type": "results",
+      "unreachable_items": 0,
+      "latency_ms": {
+        "embed": 0.09,
+        "search": 14.69,
+        "rerank": 0.02,
+        "total": 14.8
+      },
+      "metrics": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "coverage@5": 1.0,
+        "mrr@10": 0.3333333333333333,
+        "ndcg@10": 0.5
+      },
+      "retrieved": [
+        {
+          "chunk_id": "1925755aeb62-0026",
+          "section": "4. Re-ranking and Late-Interaction models generalize well to out-of-distribution data. The",
+          "pages": [
+            7,
+            8
+          ],
+          "score": 15.37727,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0018",
+          "section": "4 Experimental Setup",
+          "pages": [
+            5,
+            5
+          ],
+          "score": 12.91817,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0022",
+          "section": "5 Results and Analysis",
+          "pages": [
+            6,
+            7
+          ],
+          "score": 12.15422,
+          "rerank_score": null,
+          "relevant": true
+        },
+        {
+          "chunk_id": "1925755aeb62-0001",
+          "section": "1 Introduction",
+          "pages": [
+            1,
+            1
+          ],
+          "score": 12.00516,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0008",
+          "section": "2.1 Neural Retrieval",
+          "pages": [
+            3,
+            3
+          ],
+          "score": 11.66928,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0024",
+          "section": "5 Results and Analysis",
+          "pages": [
+            7,
+            7
+          ],
+          "score": 11.53945,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "2e487d9b96e3-0002",
+          "section": "1 INTRODUCTION",
+          "pages": [
+            1,
+            1
+          ],
+          "score": 11.46459,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0003",
+          "section": "18 Datasets",
+          "pages": [
+            2,
+            2
+          ],
+          "score": 10.7075,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0007",
+          "section": "2.1 Neural Retrieval",
+          "pages": [
+            3,
+            3
+          ],
+          "score": 10.5077,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0000",
+          "section": "Abstract",
+          "pages": [
+            1,
+            1
+          ],
+          "score": 10.34183,
+          "rerank_score": null,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "beir-06",
+      "type": "results",
+      "unreachable_items": 0,
+      "latency_ms": {
+        "embed": 0.08,
+        "search": 11.72,
+        "rerank": 0.02,
+        "total": 11.82
+      },
+      "metrics": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "coverage@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0
+      },
+      "retrieved": [
+        {
+          "chunk_id": "1925755aeb62-0028",
+          "section": "5.1 Efficiency: Retrieval Latency and Index Sizes",
+          "pages": [
+            8,
+            8
+          ],
+          "score": 13.36989,
+          "rerank_score": null,
+          "relevant": true
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0045",
+          "section": "D Joint Training of Retriever and Reader",
+          "pages": [
+            12,
+            13
+          ],
+          "score": 9.21789,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "2e487d9b96e3-0040",
+          "section": "4.3 End-to-end Top-k Retrieval",
+          "pages": [
+            8,
+            8
+          ],
+          "score": 8.89787,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0032",
+          "section": "5 Is More Context Is Always Better? A Case Study With Open-Domain QA",
+          "pages": [
+            9,
+            10
+          ],
+          "score": 8.58794,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0037",
+          "section": "5.2 ANALYSIS",
+          "pages": [
+            10,
+            10
+          ],
+          "score": 8.52165,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0029",
+          "section": "Tradeoff between performance and index sizes",
+          "pages": [
+            8,
+            8
+          ],
+          "score": 8.50557,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0007",
+          "section": "1 Introduction",
+          "pages": [
+            2,
+            3
+          ],
+          "score": 8.38812,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0009",
+          "section": "3.1 Overview",
+          "pages": [
+            2,
+            3
+          ],
+          "score": 8.0613,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "2e487d9b96e3-0032",
+          "section": "4.1 Methodology",
+          "pages": [
+            6,
+            7
+          ],
+          "score": 7.68839,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "2e487d9b96e3-0033",
+          "section": "4.1 Methodology",
+          "pages": [
+            6,
+            7
+          ],
+          "score": 7.26211,
+          "rerank_score": null,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "beir-08",
+      "type": "limitations",
+      "unreachable_items": 0,
+      "latency_ms": {
+        "embed": 0.08,
+        "search": 12.52,
+        "rerank": 0.02,
+        "total": 12.62
+      },
+      "metrics": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "coverage@5": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6309297535714575
+      },
+      "retrieved": [
+        {
+          "chunk_id": "1925755aeb62-0039",
+          "section": "B Limitations of the BEIR Benchmark",
+          "pages": [
+            17,
+            17
+          ],
+          "score": 12.54438,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0040",
+          "section": "B Limitations of the BEIR Benchmark",
+          "pages": [
+            17,
+            17
+          ],
+          "score": 11.31316,
+          "rerank_score": null,
+          "relevant": true
+        },
+        {
+          "chunk_id": "2e487d9b96e3-0047",
+          "section": "5 CONCLUSIONS",
+          "pages": [
+            9,
+            10
+          ],
+          "score": 10.69874,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0035",
+          "section": "Checklist",
+          "pages": [
+            16,
+            16
+          ],
+          "score": 9.82077,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0038",
+          "section": "A Complementing Information",
+          "pages": [
+            17,
+            17
+          ],
+          "score": 7.18223,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0000",
+          "section": "Abstract",
+          "pages": [
+            1,
+            1
+          ],
+          "score": 6.73618,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0037",
+          "section": "Checklist",
+          "pages": [
+            16,
+            16
+          ],
+          "score": 6.73559,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0052",
+          "section": "E Dataset Licenses",
+          "pages": [
+            20,
+            20
+          ],
+          "score": 6.72334,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0018",
+          "section": "4 Experimental Setup",
+          "pages": [
+            5,
+            5
+          ],
+          "score": 6.5918,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "23e3249e9a1e-0022",
+          "section": "4.3 Jeopardy Question Generation",
+          "pages": [
+            6,
+            6
+          ],
+          "score": 5.836,
+          "rerank_score": null,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "lost-02",
+      "type": "results",
+      "unreachable_items": 0,
+      "latency_ms": {
+        "embed": 0.08,
+        "search": 11.52,
+        "rerank": 0.02,
+        "total": 11.62
+      },
+      "metrics": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "coverage@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0
+      },
+      "retrieved": [
+        {
+          "chunk_id": "653b29619eae-0032",
+          "section": "5 Is More Context Is Always Better? A Case Study With Open-Domain QA",
+          "pages": [
+            9,
+            10
+          ],
+          "score": 12.88267,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0057",
+          "section": "H Document Length Preference for Dense Retrieval System",
+          "pages": [
+            21,
+            21
+          ],
+          "score": 8.97199,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0039",
+          "section": "B Random Distractors in Multi-Document QA",
+          "pages": [
+            14,
+            14
+          ],
+          "score": 8.59003,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0007",
+          "section": "1 Introduction",
+          "pages": [
+            2,
+            3
+          ],
+          "score": 8.25044,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0023",
+          "section": "3.2 Results and Discussion",
+          "pages": [
+            7,
+            7
+          ],
+          "score": 8.24606,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0011",
+          "section": "2.1 Experimental Setup",
+          "pages": [
+            3,
+            4
+          ],
+          "score": 8.17315,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0018",
+          "section": "2.3 Results and Discussion",
+          "pages": [
+            5,
+            6
+          ],
+          "score": 7.99027,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0017",
+          "section": "3.3 Evaluation Metric",
+          "pages": [
+            5,
+            5
+          ],
+          "score": 7.10376,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0035",
+          "section": "5.2 ANALYSIS",
+          "pages": [
+            9,
+            9
+          ],
+          "score": 6.98071,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0021",
+          "section": "3.1 Experimental Setup",
+          "pages": [
+            6,
+            6
+          ],
+          "score": 6.95773,
+          "rerank_score": null,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "lost-04",
+      "type": "methodology",
+      "unreachable_items": 0,
+      "latency_ms": {
+        "embed": 0.1,
+        "search": 13.2,
+        "rerank": 0.02,
+        "total": 13.32
+      },
+      "metrics": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "coverage@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0
+      },
+      "retrieved": [
+        {
+          "chunk_id": "653b29619eae-0025",
+          "section": "4.1 Effect of Model Architecture",
+          "pages": [
+            7,
+            7
+          ],
+          "score": 14.52442,
+          "rerank_score": null,
+          "relevant": true
+        },
+        {
+          "chunk_id": "653b29619eae-0024",
+          "section": "4.1 Effect of Model Architecture",
+          "pages": [
+            7,
+            7
+          ],
+          "score": 14.04398,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0027",
+          "section": "4.2 Effect of Query-Aware Contextualization",
+          "pages": [
+            8,
+            8
+          ],
+          "score": 12.02722,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0005",
+          "section": "1 Introduction",
+          "pages": [
+            2,
+            2
+          ],
+          "score": 11.72355,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0002",
+          "section": "1 Introduction",
+          "pages": [
+            1,
+            2
+          ],
+          "score": 11.69051,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0013",
+          "section": "2.1 Experimental Setup",
+          "pages": [
+            4,
+            4
+          ],
+          "score": 11.61865,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0006",
+          "section": "1 Introduction",
+          "pages": [
+            2,
+            2
+          ],
+          "score": 11.55994,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0026",
+          "section": "4.2 Effect of Query-Aware Contextualization",
+          "pages": [
+            7,
+            8
+          ],
+          "score": 11.39045,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0014",
+          "section": "2.2 Models",
+          "pages": [
+            4,
+            4
+          ],
+          "score": 9.73988,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0023",
+          "section": "3.2 Results and Discussion",
+          "pages": [
+            7,
+            7
+          ],
+          "score": 8.88883,
+          "rerank_score": null,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "lost-06",
+      "type": "results",
+      "unreachable_items": 0,
+      "latency_ms": {
+        "embed": 0.08,
+        "search": 11.68,
+        "rerank": 0.02,
+        "total": 11.78
+      },
+      "metrics": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "coverage@5": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6309297535714575
+      },
+      "retrieved": [
+        {
+          "chunk_id": "653b29619eae-0031",
+          "section": "4.3 Effect of Instruction Fine-Tuning",
+          "pages": [
+            9,
+            9
+          ],
+          "score": 17.98594,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0030",
+          "section": "4.3 Effect of Instruction Fine-Tuning",
+          "pages": [
+            9,
+            9
+          ],
+          "score": 14.83781,
+          "rerank_score": null,
+          "relevant": true
+        },
+        {
+          "chunk_id": "653b29619eae-0044",
+          "section": "E Llama-2 Performance",
+          "pages": [
+            16,
+            16
+          ],
+          "score": 14.49723,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0029",
+          "section": "4.3 Effect of Instruction Fine-Tuning",
+          "pages": [
+            8,
+            9
+          ],
+          "score": 14.40143,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0045",
+          "section": "E Llama-2 Performance",
+          "pages": [
+            16,
+            16
+          ],
+          "score": 13.9762,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0040",
+          "section": "C Randomizing Distractor Order in Multi-Document QA",
+          "pages": [
+            14,
+            15
+          ],
+          "score": 12.76589,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0023",
+          "section": "3.2 Results and Discussion",
+          "pages": [
+            7,
+            7
+          ],
+          "score": 10.95428,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0024",
+          "section": "4.1 Effect of Model Architecture",
+          "pages": [
+            7,
+            7
+          ],
+          "score": 10.66131,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0006",
+          "section": "1 Introduction",
+          "pages": [
+            2,
+            2
+          ],
+          "score": 9.98757,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0007",
+          "section": "1 Introduction",
+          "pages": [
+            2,
+            3
+          ],
+          "score": 9.89194,
+          "rerank_score": null,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "lost-08",
+      "type": "factual",
+      "unreachable_items": 0,
+      "latency_ms": {
+        "embed": 0.09,
+        "search": 13.78,
+        "rerank": 0.02,
+        "total": 13.88
+      },
+      "metrics": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "coverage@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0
+      },
+      "retrieved": [
+        {
+          "chunk_id": "653b29619eae-0037",
+          "section": "7 Conclusion",
+          "pages": [
+            11,
+            11
+          ],
+          "score": 13.28246,
+          "rerank_score": null,
+          "relevant": true
+        },
+        {
+          "chunk_id": "1925755aeb62-0039",
+          "section": "B Limitations of the BEIR Benchmark",
+          "pages": [
+            17,
+            17
+          ],
+          "score": 12.34118,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0023",
+          "section": "3.2 Results and Discussion",
+          "pages": [
+            7,
+            7
+          ],
+          "score": 11.0108,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0008",
+          "section": "1 Introduction",
+          "pages": [
+            3,
+            3
+          ],
+          "score": 8.81664,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0034",
+          "section": "6.1 Long-Context Language Models",
+          "pages": [
+            10,
+            10
+          ],
+          "score": 8.43907,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0003",
+          "section": "1 Introduction",
+          "pages": [
+            2,
+            2
+          ],
+          "score": 8.38083,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0009",
+          "section": "2 Multi-Document Question Answering",
+          "pages": [
+            3,
+            3
+          ],
+          "score": 8.06198,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0000",
+          "section": "Abstract",
+          "pages": [
+            1,
+            1
+          ],
+          "score": 7.77669,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0005",
+          "section": "1 Introduction",
+          "pages": [
+            2,
+            2
+          ],
+          "score": 7.36253,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0024",
+          "section": "4.1 Effect of Model Architecture",
+          "pages": [
+            7,
+            7
+          ],
+          "score": 7.31344,
+          "rerank_score": null,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "selfrag-02",
+      "type": "methodology",
+      "unreachable_items": 0,
+      "latency_ms": {
+        "embed": 0.08,
+        "search": 13.94,
+        "rerank": 0.02,
+        "total": 14.05
+      },
+      "metrics": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "coverage@5": 1.0,
+        "mrr@10": 0.2,
+        "ndcg@10": 0.38685280723454163
+      },
+      "retrieved": [
+        {
+          "chunk_id": "d9eaa1398aba-0021",
+          "section": "3.3 SELF-RAG INFERENCE",
+          "pages": [
+            6,
+            6
+          ],
+          "score": 14.79335,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0009",
+          "section": "2 RELATED WORK",
+          "pages": [
+            3,
+            3
+          ],
+          "score": 14.19628,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0011",
+          "section": "3.1 PROBLEM FORMALIZATION AND OVERVIEW",
+          "pages": [
+            3,
+            4
+          ],
+          "score": 12.9753,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0023",
+          "section": "3.3 SELF-RAG INFERENCE",
+          "pages": [
+            6,
+            6
+          ],
+          "score": 10.06015,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0013",
+          "section": "3.1 PROBLEM FORMALIZATION AND OVERVIEW",
+          "pages": [
+            4,
+            4
+          ],
+          "score": 9.98678,
+          "rerank_score": null,
+          "relevant": true
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0006",
+          "section": "1 INTRODUCTION",
+          "pages": [
+            2,
+            2
+          ],
+          "score": 9.11461,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0020",
+          "section": "3.2.2 TRAINING THE GENERATOR MODEL",
+          "pages": [
+            5,
+            6
+          ],
+          "score": 9.07337,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0014",
+          "section": "3.1 PROBLEM FORMALIZATION AND OVERVIEW",
+          "pages": [
+            4,
+            4
+          ],
+          "score": 8.98661,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0019",
+          "section": "3.2.2 TRAINING THE GENERATOR MODEL",
+          "pages": [
+            5,
+            5
+          ],
+          "score": 8.91062,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0034",
+          "section": "5.2 ANALYSIS",
+          "pages": [
+            9,
+            9
+          ],
+          "score": 8.74764,
+          "rerank_score": null,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "selfrag-04",
+      "type": "methodology",
+      "unreachable_items": 0,
+      "latency_ms": {
+        "embed": 0.09,
+        "search": 10.6,
+        "rerank": 0.02,
+        "total": 10.71
+      },
+      "metrics": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "coverage@5": 1.0,
+        "mrr@10": 0.5,
+        "ndcg@10": 0.6309297535714575
+      },
+      "retrieved": [
+        {
+          "chunk_id": "d9eaa1398aba-0020",
+          "section": "3.2.2 TRAINING THE GENERATOR MODEL",
+          "pages": [
+            5,
+            6
+          ],
+          "score": 3.79484,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0019",
+          "section": "3.2.2 TRAINING THE GENERATOR MODEL",
+          "pages": [
+            5,
+            5
+          ],
+          "score": 3.7898,
+          "rerank_score": null,
+          "relevant": true
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0014",
+          "section": "3.1 PROBLEM FORMALIZATION AND OVERVIEW",
+          "pages": [
+            4,
+            4
+          ],
+          "score": 3.78809,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0005",
+          "section": "1 INTRODUCTION",
+          "pages": [
+            2,
+            2
+          ],
+          "score": 3.77246,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0009",
+          "section": "2 RELATED WORK",
+          "pages": [
+            3,
+            3
+          ],
+          "score": 3.72531,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0018",
+          "section": "3.2.1 TRAINING THE CRITIC MODEL",
+          "pages": [
+            5,
+            5
+          ],
+          "score": 3.68147,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "23e3249e9a1e-0003",
+          "section": "d(z)",
+          "pages": [
+            2,
+            2
+          ],
+          "score": 3.67931,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "23e3249e9a1e-0000",
+          "section": "Abstract",
+          "pages": [
+            1,
+            1
+          ],
+          "score": 3.66894,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0046",
+          "section": "D Full List of Instructions and Demonstrations for GPT-4 21",
+          "pages": [
+            17,
+            18
+          ],
+          "score": 3.649,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "23e3249e9a1e-0005",
+          "section": "d(z)",
+          "pages": [
+            2,
+            2
+          ],
+          "score": 3.64554,
+          "rerank_score": null,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "selfrag-06",
+      "type": "results",
+      "unreachable_items": 0,
+      "latency_ms": {
+        "embed": 0.09,
+        "search": 14.4,
+        "rerank": 0.02,
+        "total": 14.51
+      },
+      "metrics": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "coverage@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 0.9197207891481876
+      },
+      "retrieved": [
+        {
+          "chunk_id": "d9eaa1398aba-0029",
+          "section": "4.3 EXPERIMENTAL SETTINGS",
+          "pages": [
+            7,
+            8
+          ],
+          "score": 17.41149,
+          "rerank_score": null,
+          "relevant": true
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0000",
+          "section": "ABSTRACT",
+          "pages": [
+            1,
+            1
+          ],
+          "score": 16.9965,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0032",
+          "section": "5.1 MAIN RESULTS",
+          "pages": [
+            8,
+            9
+          ],
+          "score": 15.82367,
+          "rerank_score": null,
+          "relevant": true
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0006",
+          "section": "1 INTRODUCTION",
+          "pages": [
+            2,
+            2
+          ],
+          "score": 15.73256,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0025",
+          "section": "4.1 TASKS AND DATASETS",
+          "pages": [
+            7,
+            7
+          ],
+          "score": 13.12806,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0027",
+          "section": "4.2 BASELINES",
+          "pages": [
+            7,
+            7
+          ],
+          "score": 11.7751,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0062",
+          "section": "Dataset Instruction",
+          "pages": [
+            23,
+            24
+          ],
+          "score": 10.14229,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0031",
+          "section": "5.1 MAIN RESULTS",
+          "pages": [
+            8,
+            8
+          ],
+          "score": 9.74033,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0053",
+          "section": "D Full List of Instructions and Demonstrations for GPT-4 21",
+          "pages": [
+            20,
+            20
+          ],
+          "score": 9.69444,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0052",
+          "section": "D Full List of Instructions and Demonstrations for GPT-4 21",
+          "pages": [
+            20,
+            20
+          ],
+          "score": 9.15929,
+          "rerank_score": null,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "selfrag-08",
+      "type": "limitations",
+      "unreachable_items": 0,
+      "latency_ms": {
+        "embed": 0.09,
+        "search": 14.3,
+        "rerank": 0.02,
+        "total": 14.41
+      },
+      "metrics": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "coverage@5": 1.0,
+        "mrr@10": 1.0,
+        "ndcg@10": 1.0
+      },
+      "retrieved": [
+        {
+          "chunk_id": "d9eaa1398aba-0040",
+          "section": "6 CONCLUSION",
+          "pages": [
+            10,
+            11
+          ],
+          "score": 14.45973,
+          "rerank_score": null,
+          "relevant": true
+        },
+        {
+          "chunk_id": "2e487d9b96e3-0005",
+          "section": "1 INTRODUCTION",
+          "pages": [
+            2,
+            2
+          ],
+          "score": 10.50666,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0035",
+          "section": "Checklist",
+          "pages": [
+            16,
+            16
+          ],
+          "score": 9.55009,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "23e3249e9a1e-0022",
+          "section": "4.3 Jeopardy Question Generation",
+          "pages": [
+            6,
+            6
+          ],
+          "score": 5.836,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "23e3249e9a1e-0033",
+          "section": "Broader Impact",
+          "pages": [
+            10,
+            10
+          ],
+          "score": 5.72943,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "2e487d9b96e3-0025",
+          "section": "3.6 End-to-end Top-k Retrieval with ColBERT",
+          "pages": [
+            5,
+            5
+          ],
+          "score": 5.61726,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0017",
+          "section": "3.2.1 TRAINING THE CRITIC MODEL",
+          "pages": [
+            5,
+            5
+          ],
+          "score": 5.5916,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0064",
+          "section": "Dataset Instruction",
+          "pages": [
+            24,
+            24
+          ],
+          "score": 5.42549,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0058",
+          "section": "D Full List of Instructions and Demonstrations for GPT-4 21",
+          "pages": [
+            22,
+            22
+          ],
+          "score": 5.16069,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "2e487d9b96e3-0002",
+          "section": "1 INTRODUCTION",
+          "pages": [
+            1,
+            1
+          ],
+          "score": 4.58677,
+          "rerank_score": null,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "cross-02",
+      "type": "comparison",
+      "unreachable_items": 0,
+      "latency_ms": {
+        "embed": 0.14,
+        "search": 15.97,
+        "rerank": 0.05,
+        "total": 16.17
+      },
+      "metrics": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "coverage@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0
+      },
+      "retrieved": [
+        {
+          "chunk_id": "3e67fc1a9977-0024",
+          "section": "5.2 Ablation Study on Model Training",
+          "pages": [
+            5,
+            6
+          ],
+          "score": 14.08048,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0020",
+          "section": "4 Experimental Setup",
+          "pages": [
+            6,
+            6
+          ],
+          "score": 13.95525,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0035",
+          "section": "5.2 ANALYSIS",
+          "pages": [
+            9,
+            9
+          ],
+          "score": 12.19652,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0025",
+          "section": "5.2 Ablation Study on Model Training",
+          "pages": [
+            6,
+            6
+          ],
+          "score": 11.68795,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0026",
+          "section": "5.2 Ablation Study on Model Training",
+          "pages": [
+            6,
+            6
+          ],
+          "score": 11.15736,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0044",
+          "section": "D.2 Open-domain Question Answering (QA)",
+          "pages": [
+            18,
+            18
+          ],
+          "score": 10.32544,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0032",
+          "section": "1 , . . . , P[CLS]",
+          "pages": [
+            7,
+            7
+          ],
+          "score": 9.5176,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0004",
+          "section": "1 Introduction",
+          "pages": [
+            2,
+            2
+          ],
+          "score": 9.23602,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0042",
+          "section": "B Alternative Similarity Functions & Triplet Loss",
+          "pages": [
+            12,
+            12
+          ],
+          "score": 9.15803,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0027",
+          "section": "5.2 Ablation Study on Model Training",
+          "pages": [
+            6,
+            6
+          ],
+          "score": 9.14703,
+          "rerank_score": null,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "cross-04",
+      "type": "comparison",
+      "unreachable_items": 0,
+      "latency_ms": {
+        "embed": 0.13,
+        "search": 18.5,
+        "rerank": 0.02,
+        "total": 18.64
+      },
+      "metrics": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.5,
+        "coverage@5": 0.0,
+        "mrr@10": 0.125,
+        "ndcg@10": 0.1480409554829326
+      },
+      "retrieved": [
+        {
+          "chunk_id": "1925755aeb62-0024",
+          "section": "5 Results and Analysis",
+          "pages": [
+            7,
+            7
+          ],
+          "score": 18.61515,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0055",
+          "section": "H Document Length Preference for Dense Retrieval System",
+          "pages": [
+            21,
+            21
+          ],
+          "score": 16.6554,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0017",
+          "section": "3.3 Evaluation Metric",
+          "pages": [
+            5,
+            5
+          ],
+          "score": 16.39109,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0006",
+          "section": "2 Related Work and Background",
+          "pages": [
+            2,
+            3
+          ],
+          "score": 16.28859,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0018",
+          "section": "4 Experimental Setup",
+          "pages": [
+            5,
+            5
+          ],
+          "score": 15.93732,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0004",
+          "section": "18 Datasets",
+          "pages": [
+            2,
+            2
+          ],
+          "score": 15.68283,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0025",
+          "section": "4. Re-ranking and Late-Interaction models generalize well to out-of-distribution data. The",
+          "pages": [
+            7,
+            7
+          ],
+          "score": 15.45452,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0022",
+          "section": "5 Results and Analysis",
+          "pages": [
+            6,
+            7
+          ],
+          "score": 15.39258,
+          "rerank_score": null,
+          "relevant": true
+        },
+        {
+          "chunk_id": "1925755aeb62-0028",
+          "section": "5.1 Efficiency: Retrieval Latency and Index Sizes",
+          "pages": [
+            8,
+            8
+          ],
+          "score": 15.38462,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "1925755aeb62-0033",
+          "section": "7 Conclusions and Future Work",
+          "pages": [
+            9,
+            9
+          ],
+          "score": 15.38413,
+          "rerank_score": null,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "cross-06",
+      "type": "comparison",
+      "unreachable_items": 0,
+      "latency_ms": {
+        "embed": 0.13,
+        "search": 18.42,
+        "rerank": 0.02,
+        "total": 18.57
+      },
+      "metrics": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "coverage@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0
+      },
+      "retrieved": [
+        {
+          "chunk_id": "653b29619eae-0003",
+          "section": "1 Introduction",
+          "pages": [
+            2,
+            2
+          ],
+          "score": 13.22401,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0035",
+          "section": "6.2 How Do Language Models Use Context?",
+          "pages": [
+            10,
+            10
+          ],
+          "score": 10.41862,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0004",
+          "section": "1 Introduction",
+          "pages": [
+            2,
+            2
+          ],
+          "score": 9.79113,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0000",
+          "section": "Abstract",
+          "pages": [
+            1,
+            1
+          ],
+          "score": 9.7364,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0010",
+          "section": "2.1 Experimental Setup",
+          "pages": [
+            3,
+            3
+          ],
+          "score": 9.72532,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0001",
+          "section": "1 Introduction",
+          "pages": [
+            1,
+            1
+          ],
+          "score": 9.48114,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0009",
+          "section": "2 Multi-Document Question Answering",
+          "pages": [
+            3,
+            3
+          ],
+          "score": 9.26296,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0007",
+          "section": "1 Introduction",
+          "pages": [
+            2,
+            3
+          ],
+          "score": 9.06559,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0005",
+          "section": "1 Introduction",
+          "pages": [
+            2,
+            2
+          ],
+          "score": 9.05293,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "653b29619eae-0013",
+          "section": "2.1 Experimental Setup",
+          "pages": [
+            4,
+            4
+          ],
+          "score": 8.87486,
+          "rerank_score": null,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "id": "cross-08",
+      "type": "comparison",
+      "unreachable_items": 0,
+      "latency_ms": {
+        "embed": 0.11,
+        "search": 15.0,
+        "rerank": 0.02,
+        "total": 15.13
+      },
+      "metrics": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@10": 0.0,
+        "coverage@5": 0.0,
+        "mrr@10": 0.0,
+        "ndcg@10": 0.0
+      },
+      "retrieved": [
+        {
+          "chunk_id": "23e3249e9a1e-0003",
+          "section": "d(z)",
+          "pages": [
+            2,
+            2
+          ],
+          "score": 8.26387,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "23e3249e9a1e-0000",
+          "section": "Abstract",
+          "pages": [
+            1,
+            1
+          ],
+          "score": 7.48246,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "23e3249e9a1e-0008",
+          "section": "2.2 Retriever: DPR",
+          "pages": [
+            3,
+            3
+          ],
+          "score": 6.6517,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "23e3249e9a1e-0025",
+          "section": "4.5 Additional Results",
+          "pages": [
+            7,
+            7
+          ],
+          "score": 6.59818,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0019",
+          "section": "3.2.2 TRAINING THE GENERATOR MODEL",
+          "pages": [
+            5,
+            5
+          ],
+          "score": 6.18835,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0027",
+          "section": "4.2 BASELINES",
+          "pages": [
+            7,
+            7
+          ],
+          "score": 6.05885,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0007",
+          "section": "2 RELATED WORK",
+          "pages": [
+            2,
+            3
+          ],
+          "score": 6.05322,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "3e67fc1a9977-0037",
+          "section": "7 Related Work",
+          "pages": [
+            8,
+            9
+          ],
+          "score": 5.93076,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0000",
+          "section": "ABSTRACT",
+          "pages": [
+            1,
+            1
+          ],
+          "score": 5.90789,
+          "rerank_score": null,
+          "relevant": false
+        },
+        {
+          "chunk_id": "d9eaa1398aba-0001",
+          "section": "1 INTRODUCTION",
+          "pages": [
+            1,
+            1
+          ],
+          "score": 5.85018,
+          "rerank_score": null,
+          "relevant": false
+        }
+      ]
+    }
+  ],
+  "split": "test",
+  "environment": {
+    "timestamp": "2026-12-26T18:01:46+00:00",
+    "git_commit": "16a0a77",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "cpu_count": 4,
+    "python": "3.10.11",
+    "dense_model": "BAAI/bge-small-en-v1.5",
+    "sparse_model": "Qdrant/bm25",
+    "reranker_model": "Xenova/ms-marco-MiniLM-L-6-v2"
+  }
+}
