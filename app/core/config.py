@@ -5,6 +5,10 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass, field
 
+from .env import load_dotenv
+
+load_dotenv()  # read .env once, before any setting is looked up
+
 
 def _env(name: str, default: str | None = None) -> str | None:
     value = os.environ.get(name)

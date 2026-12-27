@@ -18,3 +18,5 @@ qdrant_storage/
 
 # Editor
 .vscode/
+
+data/llm_cache/
