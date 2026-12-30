@@ -17,7 +17,9 @@ ABSTAIN_MARKER = "do not contain enough information"
 SUPPORT_THRESHOLD = 0.5
 
 _CITE = re.compile(r"\[(\d+(?:\s*[,;]\s*\d+)*)\]")
-_TOKEN = re.compile(r"\d+(?:[.,]\d+)*|[a-z][a-z0-9\-]{2,}")
+_TOKEN = re.compile(r"\d+(?:[.,]\d+)*|[a-z][a-z0-9]{2,}")
+_DASHES = dict.fromkeys(map(ord, "-\u2010\u2011\u2012\u2013\u2014\u2015\u2212"), " ")  # split compound words
+_LATEX = re.compile(r"\\\(.*?\\\)|\\\[.*?\\\]|\$[^$]*\$|\\[A-Za-z]+")
 _STOP = set(
     "the and for with that this these those are was were been being from which who what how does did not "
     "can could may might also than then their there such into over between each both using use used its "
@@ -31,7 +33,7 @@ def extract_citations(text: str) -> list[int]:
 
 
 def _tokens(text: str) -> set[str]:
-    text = _CITE.sub(" ", text.lower())
+    text = _LATEX.sub(" ", _CITE.sub(" ", text.lower())).translate(_DASHES)
     return {t.replace(",", "") if t[0].isdigit() else t for t in _TOKEN.findall(text) if t not in _STOP}
 
 
