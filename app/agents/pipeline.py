@@ -30,6 +30,27 @@ from app.llm.client import LLMClient
 from app.retrieval.retriever import HybridRetriever
 
 from .citations import check_answer
+from .context import (
+    cap_library_listing,
+    fit_passages,
+    format_history,
+    trim_history,
+)
+
+
+REWRITE_SYSTEM = (
+    "You rewrite follow-up questions about a library of research papers into "
+    "standalone search queries. Reply with the rewritten question only."
+)
+
+REWRITE_USER = """Conversation so far:
+{history}
+
+Follow-up question: {question}
+
+Rewrite the follow-up as one self-contained question that replaces pronouns and
+references like "it", "its", or "that paper" with the explicit paper or topic.
+Do not answer the question. Reply with the rewritten question only."""
 
 
 PLAN_SYSTEM = (
@@ -73,6 +94,13 @@ class AgentConfig:
     max_retries: int = 1
     plan_max_tokens: int = 300
     answer_max_tokens: int = 450
+    # context management
+    use_rewrite: bool = True  # rewrite follow-ups using history (only when history is given)
+    rewrite_max_tokens: int = 80
+    max_history_turns: int = 4
+    history_token_budget: int = 600
+    passage_token_budget: int = 3600  # ~8 passages of up to 400 tokens + headers
+    max_library_docs: int = 50  # cap on the planner's document listing
 
 
 class Passage(BaseModel):
@@ -94,10 +122,15 @@ class AgentAnswer(BaseModel):
     attempts: int
     usage: dict
     timings_s: dict
+    standalone_question: str | None = None
+    context: dict = Field(default_factory=dict, description="history/passage context trimming stats")
 
 
 class State(TypedDict, total=False):
     question: str
+    history: list[dict]
+    standalone_question: str
+    context: dict
     plan: dict
     passages: list[dict]
     answer: str
@@ -107,6 +140,24 @@ class State(TypedDict, total=False):
     retry: bool
     usage: dict
     timings: dict
+
+
+def clean_rewrite(text: str, fallback: str) -> str:
+    """First non-empty line of the rewrite reply, stripped of labels/quotes; fallback on empty."""
+    for line in (text or "").splitlines():
+        line = " ".join(line.split())
+        if not line:
+            continue
+        line = re.sub(
+            r"^(?:standalone|rewritten|search)?\s*(?:question|query)\s*:\s*",
+            "",
+            line,
+            flags=re.IGNORECASE,
+        ).strip()
+        line = line.strip('"').strip("'").strip()
+        if line:
+            return line[:500]
+    return fallback
 
 
 def parse_plan(text: str, question: str, known: set[str]) -> dict:
@@ -184,7 +235,8 @@ class ResearchAgent:
     # Public interface
     # ------------------------------------------------------------------
 
-    def ask(self, question: str) -> AgentAnswer:
+    def ask(self, question: str, history: list[dict] | None = None) -> AgentAnswer:
+        """Answer one question; pass previous {"question", "answer"} turns for follow-ups."""
         start = time.perf_counter()
 
         usage = {
@@ -196,6 +248,7 @@ class ResearchAgent:
 
         state = self.graph.invoke({
             "question": question,
+            "history": list(history or []),
             "attempts": 0,
             "usage": usage,
             "timings": {},
@@ -215,6 +268,8 @@ class ResearchAgent:
             attempts=state["attempts"],
             usage=state["usage"],
             timings_s=timings,
+            standalone_question=state.get("standalone_question"),
+            context=state.get("context", {}),
         )
 
     # ------------------------------------------------------------------
@@ -224,12 +279,14 @@ class ResearchAgent:
     def _build(self):
         graph = StateGraph(State)
 
+        graph.add_node("rewrite", self._rewrite)
         graph.add_node("plan", self._plan)
         graph.add_node("retrieve", self._retrieve)
         graph.add_node("answer", self._answer)
         graph.add_node("verify", self._verify)
 
-        graph.add_edge(START, "plan")
+        graph.add_edge(START, "rewrite")
+        graph.add_edge("rewrite", "plan")
         graph.add_edge("plan", "retrieve")
         graph.add_edge("retrieve", "answer")
         graph.add_edge("answer", "verify")
@@ -296,12 +353,67 @@ class ResearchAgent:
         }
 
     # ------------------------------------------------------------------
+    # Rewrite node (conversation context)
+    # ------------------------------------------------------------------
+
+    def _rewrite(self, state: State) -> dict:
+        started = time.perf_counter()
+        question = state["question"]
+        raw_history = state.get("history") or []
+
+        if not raw_history or not self.config.use_rewrite:
+            return {
+                "standalone_question": question,
+                "history": [],
+                "context": {
+                    "history_turns_used": 0,
+                    "history_turns_dropped": 0,
+                    "history_tokens": 0,
+                },
+                "timings": self._timed(state, "rewrite", started),
+            }
+
+        history, history_info = trim_history(
+            raw_history,
+            self.config.max_history_turns,
+            self.config.history_token_budget,
+        )
+
+        if not history:
+            return {
+                "standalone_question": question,
+                "history": [],
+                "context": history_info,
+                "timings": self._timed(state, "rewrite", started),
+            }
+
+        response, usage = self._call(
+            state,
+            REWRITE_SYSTEM,
+            REWRITE_USER.format(
+                history=format_history(history),
+                question=question,
+            ),
+            self.config.rewrite_max_tokens,
+        )
+
+        standalone = clean_rewrite(response.text, fallback=question)
+
+        return {
+            "standalone_question": standalone,
+            "history": history,
+            "usage": usage,
+            "context": history_info,
+            "timings": self._timed(state, "rewrite", started),
+        }
+
+    # ------------------------------------------------------------------
     # Plan node
     # ------------------------------------------------------------------
 
     def _plan(self, state: State) -> dict:
         started = time.perf_counter()
-        question = state["question"]
+        question = state.get("standalone_question") or state["question"]
 
         if not self.config.use_planner:
             plan = {
@@ -318,12 +430,7 @@ class ResearchAgent:
             }
 
         library = self._library()
-
-        listing = "\n".join(
-            f"- {doc['document_name']}: "
-            f"{doc['document_title'] or 'untitled'}"
-            for doc in library
-        )
+        listing, listed_names = cap_library_listing(library, self.config.max_library_docs)
 
         response, usage = self._call(
             state,
@@ -335,11 +442,7 @@ class ResearchAgent:
             self.config.plan_max_tokens,
         )
 
-        plan = parse_plan(
-            response.text,
-            question,
-            {doc["document_name"] for doc in library},
-        )
+        plan = parse_plan(response.text, question, listed_names)
 
         return {
             "plan": plan,
@@ -418,8 +521,11 @@ class ResearchAgent:
             for i, chunk in enumerate(merged, 1)
         ]
 
+        passages, passage_info = fit_passages(passages, self.config.passage_token_budget)
+
         return {
             "passages": passages,
+            "context": {**state.get("context", {}), **passage_info},
             "timings": self._timed(state, "retrieve", started),
         }
 
@@ -448,10 +554,11 @@ class ResearchAgent:
                 f"{passage['text']}"
             )
 
+        question = state.get("standalone_question") or state["question"]
         user = (
             "Passages:\n\n"
             + "\n\n".join(blocks)
-            + f"\n\nQuestion: {state['question']}"
+            + f"\n\nQuestion: {question}"
         )
 
         if state.get("feedback"):

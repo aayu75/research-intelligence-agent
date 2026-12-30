@@ -12,7 +12,7 @@ The indexed corpus is 6 ML/NLP papers (DPR, ColBERT, RAG, BEIR, Lost in the Midd
 ```
 PDF -> parse -> clean -> detect sections -> chunk -> embed (dense BGE + BM25 sparse) -> Qdrant
                                                                                           |
-question -> [planner] -> hybrid search -> passages -> answer with [n] citations -> verify -> answer
+question [+ history] -> rewrite -> [planner] -> hybrid search -> passage budget -> answer -> verify
 ```
 
 - **Ingestion** (`app/ingestion/`): PyMuPDF text extraction, section detection and canonical
@@ -21,9 +21,14 @@ question -> [planner] -> hybrid search -> passages -> answer with [n] citations 
 - **Retrieval** (`app/retrieval/`, `app/database/`): Qdrant hybrid search (dense
   `BAAI/bge-small-en-v1.5` + sparse `Qdrant/bm25`), optional cross-encoder reranking
   (`Xenova/ms-marco-MiniLM-L-6-v2`), all run locally via FastEmbed (ONNX).
-- **Agent** (`app/agents/pipeline.py`): LangGraph graph `plan -> retrieve -> answer -> verify`.
+- **Agent** (`app/agents/pipeline.py`): LangGraph graph `rewrite -> plan -> retrieve -> answer -> verify`.
   The planner can split comparison questions into one sub-query per paper; the verifier
   checks citations in code and retries once with feedback when citations are missing/invalid.
+- **Context management** (`app/agents/context.py`): bounded, budgeted prompts — the newest
+  conversation turns that fit a turn/token budget are kept, follow-up questions are rewritten
+  into standalone queries using that history, retrieved passages are trimmed to a token budget
+  (drop lowest-ranked first, truncate if a single passage is too big), and the planner's
+  document listing is capped. Trimming stats are returned on every answer in `result.context`.
 - **LLM access** (`app/llm/client.py`): any OpenAI-compatible endpoint (Groq default, Gemini
   or custom base URL), disk-cached responses, automatic retry with backoff on 429/5xx.
 
@@ -50,7 +55,12 @@ python -m app.cli search "What are the limitations?" --top-k 5
 python -m app.ask "How is the retriever trained?"
 python -m app.ask "How do DPR and ColBERT stay efficient?"   # comparison question
 python -m app.ask "..." --no-planner              # skip the planner step
+python -m app.ask --chat                          # multi-turn chat (history-aware follow-ups)
 ```
+
+Context knobs live in `AgentConfig`: `max_history_turns`, `history_token_budget`,
+`passage_token_budget`, `max_library_docs`, and `use_rewrite` (toggle follow-up rewriting).
+Token counts use a ~4 chars/token estimate, consistent with the chunker.
 
 ## Evaluation
 
