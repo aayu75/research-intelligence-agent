@@ -165,6 +165,26 @@ def test_empty_rewrite_reply_falls_back_to_the_original_question(retriever):
     assert "What about its efficiency?" in llm.calls[1]["user"]
 
 
+def test_failed_rewrite_call_falls_back_to_the_original_question(retriever):
+    class FailRewriteLLM:
+        model = "fake-model"
+
+        def __init__(self):
+            self.calls = 0
+
+        def complete(self, system, user, *, max_tokens=600, temperature=0.0):
+            self.calls += 1
+            if self.calls == 1:
+                raise RuntimeError("rewrite failed")
+            return LLMResponse(text=GOOD, input_tokens=10, output_tokens=5, model=self.model)
+
+    llm = FailRewriteLLM()
+    agent = ResearchAgent(retriever, llm, AgentConfig(use_planner=False))
+    result = agent.ask("What about its efficiency?", history=[{"question": "q", "answer": "a"}])
+    assert result.standalone_question == "What about its efficiency?"
+    assert result.answer == GOOD and llm.calls == 2
+
+
 def test_planner_listing_is_capped_and_unseen_documents_are_rejected(retriever):
     hidden_plan = json.dumps({"kind": "single", "sub_queries": [
         {"query": "q", "document": "hidden.pdf"}]})

@@ -1,0 +1,230 @@
+{
+  "version": 1,
+  "description": "Multi-turn follow-ups whose answer requires the earlier turn (pronouns/ellipsis). Follow-up reference/evidence come from the base golden question.",
+  "conversations": [
+    {
+      "id": "mt-01",
+      "type": "results",
+      "base_question_id": "lost-06",
+      "setup": [
+        "What is the main finding of the Lost in the Middle paper about how models use long contexts?"
+      ],
+      "followup": "What did the authors find about instruction fine-tuning effect on that position bias?",
+      "reference_answer": "Both base and instruction-tuned MPT-30B show a U-shaped curve, but instruction tuning shrinks the worst-case gap from nearly 10% to around 4%.",
+      "evidence": [
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            9,
+            9
+          ],
+          "must_contain": [
+            "MPT-30B-Instruct",
+            "around 4%"
+          ],
+          "matching_chunk_ids": [
+            "653b29619eae-0030"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mt-02",
+      "type": "methodology",
+      "base_question_id": "beir-02",
+      "setup": [
+        "What benchmark does the BEIR paper introduce?"
+      ],
+      "followup": "Why did they choose nDCG@10 as its evaluation metric?",
+      "reference_answer": "Precision and recall are rank-unaware and MRR/MAP cannot handle graded relevance, whereas nDCG balances binary and graded judgements and is comparable across datasets.",
+      "evidence": [
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            5,
+            5
+          ],
+          "must_contain": [
+            "graded relevance",
+            "nDCG@10"
+          ],
+          "matching_chunk_ids": [
+            "1925755aeb62-0017"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mt-03",
+      "type": "results",
+      "base_question_id": "rag-06",
+      "setup": [
+        "How does the RAG paper compare its model with extractive and re-ranking approaches?"
+      ],
+      "followup": "Can its knowledge be updated by swapping the document index, and how accurate is it afterwards?",
+      "reference_answer": "Yes: with a matching index it answers about 70% (2016 index) and 68% (2018 index) of world-leader questions correctly, but only 12% and 4% when the index is mismatched.",
+      "evidence": [
+        {
+          "document": "rag_lewis_2020.pdf",
+          "pages": [
+            8,
+            8
+          ],
+          "must_contain": [
+            "70%",
+            "68%",
+            "index"
+          ],
+          "matching_chunk_ids": [
+            "23e3249e9a1e-0027"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mt-04",
+      "type": "factual",
+      "base_question_id": "colbert-04",
+      "setup": [
+        "What is ColBERT and its late-interaction approach?"
+      ],
+      "followup": "Which datasets and evaluation metric did the authors use for its main experiments?",
+      "reference_answer": "MS MARCO Ranking and TREC Complex Answer Retrieval; MS MARCO effectiveness is measured with MRR@10.",
+      "evidence": [
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            6,
+            6
+          ],
+          "must_contain": [
+            "MS MARCO",
+            "TREC-CAR",
+            "MRR@10"
+          ],
+          "matching_chunk_ids": [
+            "2e487d9b96e3-0029"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mt-05",
+      "type": "factual",
+      "base_question_id": "dpr-04",
+      "setup": [
+        "What is the dense passage retriever (DPR) used for?"
+      ],
+      "followup": "How many questions per second can it process compared with BM25?",
+      "reference_answer": "DPR with a FAISS index handles 995.0 questions per second (top-100), versus 23.7 per CPU thread for BM25/Lucene.",
+      "evidence": [
+        {
+          "document": "dpr_karpukhin_2020.pdf",
+          "pages": [
+            7,
+            7
+          ],
+          "must_contain": [
+            "995.0",
+            "23.7"
+          ],
+          "matching_chunk_ids": [
+            "3e67fc1a9977-0029"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mt-06",
+      "type": "methodology",
+      "base_question_id": "selfrag-04",
+      "setup": [
+        "What is Self-RAG and what special tokens does it introduce?"
+      ],
+      "followup": "How is its generator model trained?",
+      "reference_answer": "On outputs augmented with reflection tokens using the standard next-token objective; retrieved chunks are masked from the loss and the vocabulary is expanded with the new tokens.",
+      "evidence": [
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            5,
+            5
+          ],
+          "must_contain": [
+            "mask out the retrieved text chunks",
+            "next token objective"
+          ],
+          "matching_chunk_ids": [
+            "d9eaa1398aba-0019"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mt-07",
+      "type": "results",
+      "base_question_id": "beir-04",
+      "setup": [
+        "What does the BEIR benchmark evaluate?"
+      ],
+      "followup": "How does BM25 compare with neural retrievers on it in-domain versus zero-shot?",
+      "reference_answer": "BM25 trails neural models by 7-18 points on in-domain MS MARCO but is a strong baseline for out-of-domain generalization.",
+      "evidence": [
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            6,
+            7
+          ],
+          "must_contain": [
+            "7-18 points",
+            "strong baseline"
+          ],
+          "matching_chunk_ids": [
+            "1925755aeb62-0022"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mt-08",
+      "type": "comparison",
+      "base_question_id": "cross-04",
+      "setup": [
+        "What does the BEIR benchmark test across datasets?"
+      ],
+      "followup": "How does the dense retriever advantage over BM25 in-domain compare with its zero-shot behaviour there?",
+      "reference_answer": "DPR clearly beats BM25 in-domain (78.4% vs 59.1% top-20 on NQ), but BEIR finds BM25 a strong baseline for generalization where many neural models fall behind.",
+      "evidence": [
+        {
+          "document": "dpr_karpukhin_2020.pdf",
+          "pages": [
+            5,
+            5
+          ],
+          "must_contain": [
+            "78.4",
+            "59.1"
+          ],
+          "matching_chunk_ids": [
+            "3e67fc1a9977-0020",
+            "3e67fc1a9977-0022"
+          ]
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            6,
+            7
+          ],
+          "must_contain": [
+            "strong baseline"
+          ],
+          "matching_chunk_ids": [
+            "1925755aeb62-0022"
+          ]
+        }
+      ]
+    }
+  ]
+}

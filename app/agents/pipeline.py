@@ -96,7 +96,7 @@ class AgentConfig:
     answer_max_tokens: int = 450
     # context management
     use_rewrite: bool = True  # rewrite follow-ups using history (only when history is given)
-    rewrite_max_tokens: int = 80
+    rewrite_max_tokens: int = 300
     max_history_turns: int = 4
     history_token_budget: int = 600
     passage_token_budget: int = 3600  # ~8 passages of up to 400 tokens + headers
@@ -387,25 +387,31 @@ class ResearchAgent:
                 "timings": self._timed(state, "rewrite", started),
             }
 
-        response, usage = self._call(
-            state,
-            REWRITE_SYSTEM,
-            REWRITE_USER.format(
-                history=format_history(history),
-                question=question,
-            ),
-            self.config.rewrite_max_tokens,
-        )
+        try:
+            response, usage = self._call(
+                state,
+                REWRITE_SYSTEM,
+                REWRITE_USER.format(
+                    history=format_history(history),
+                    question=question,
+                ),
+                self.config.rewrite_max_tokens,
+            )
+            standalone = clean_rewrite(response.text, fallback=question)
+        except Exception:
+            # rewriting is an optimization: if it fails, answer the question as asked
+            standalone = question
+            usage = None
 
-        standalone = clean_rewrite(response.text, fallback=question)
-
-        return {
+        result = {
             "standalone_question": standalone,
             "history": history,
-            "usage": usage,
             "context": history_info,
             "timings": self._timed(state, "rewrite", started),
         }
+        if usage is not None:
+            result["usage"] = usage
+        return result
 
     # ------------------------------------------------------------------
     # Plan node
