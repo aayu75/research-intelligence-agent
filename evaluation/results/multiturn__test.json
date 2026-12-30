@@ -1,0 +1,1657 @@
+{
+  "n_conversations": 8,
+  "generator_model": "openai/gpt-oss-20b",
+  "judge_model": "gemini-3.5-flash-lite",
+  "use_planner": false,
+  "environment": {
+    "timestamp": "2026-12-30T21:27:34+00:00",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.10.11"
+  },
+  "with_history": {
+    "n": 8,
+    "metrics": {
+      "evidence_recall": {
+        "mean": 0.9375,
+        "ci_lo": 0.8125,
+        "ci_hi": 1.0,
+        "n": 8
+      },
+      "full_coverage": {
+        "mean": 0.875,
+        "ci_lo": 0.625,
+        "ci_hi": 1.0,
+        "n": 8
+      },
+      "abstained": {
+        "mean": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 8
+      },
+      "citation_coverage": {
+        "mean": 0.7520833333333333,
+        "ci_lo": 0.5583333333333333,
+        "ci_hi": 0.9166666666666667,
+        "n": 8
+      },
+      "citation_precision": {
+        "mean": 0.7083333333333333,
+        "ci_lo": 0.375,
+        "ci_hi": 1.0,
+        "n": 8
+      },
+      "correctness": {
+        "mean": 1.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 8
+      },
+      "faithfulness": {
+        "mean": 1.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 8
+      }
+    },
+    "usage": {
+      "mean_llm_calls": 2.25,
+      "mean_input_tokens": 2497.875,
+      "mean_output_tokens": 248.5
+    },
+    "latency_s": {
+      "mean": 7.04925,
+      "p50": 0.108,
+      "p95": 34.357
+    },
+    "rewrites_changed": 8
+  },
+  "without_history": {
+    "n": 8,
+    "metrics": {
+      "evidence_recall": {
+        "mean": 0.9375,
+        "ci_lo": 0.8125,
+        "ci_hi": 1.0,
+        "n": 8
+      },
+      "full_coverage": {
+        "mean": 0.875,
+        "ci_lo": 0.625,
+        "ci_hi": 1.0,
+        "n": 8
+      },
+      "abstained": {
+        "mean": 0.0,
+        "ci_lo": 0.0,
+        "ci_hi": 0.0,
+        "n": 8
+      },
+      "citation_coverage": {
+        "mean": 0.7229166666666667,
+        "ci_lo": 0.48333333333333334,
+        "ci_hi": 0.9166666666666667,
+        "n": 8
+      },
+      "citation_precision": {
+        "mean": 0.875,
+        "ci_lo": 0.625,
+        "ci_hi": 1.0,
+        "n": 8
+      },
+      "correctness": {
+        "mean": 1.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 8
+      },
+      "faithfulness": {
+        "mean": 1.0,
+        "ci_lo": 1.0,
+        "ci_hi": 1.0,
+        "n": 8
+      }
+    },
+    "usage": {
+      "mean_llm_calls": 1.25,
+      "mean_input_tokens": 2115.75,
+      "mean_output_tokens": 172.5
+    },
+    "latency_s": {
+      "mean": 4.62925,
+      "p50": 0.073,
+      "p95": 16.967
+    },
+    "rewrites_changed": 0
+  },
+  "paired": {
+    "evidence_recall": {
+      "mean_diff": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.0,
+      "significant": false
+    },
+    "full_coverage": {
+      "mean_diff": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.0,
+      "significant": false
+    },
+    "citation_precision": {
+      "mean_diff": -0.16666666666666669,
+      "ci_lo": -0.4166666666666667,
+      "ci_hi": 0.0,
+      "significant": false
+    },
+    "correctness": {
+      "mean_diff": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.0,
+      "significant": false
+    },
+    "faithfulness": {
+      "mean_diff": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.0,
+      "significant": false
+    }
+  },
+  "conversations": [
+    {
+      "id": "mt-01",
+      "type": "results",
+      "base_question_id": "lost-06",
+      "setup": [
+        "What is the main finding of the Lost in the Middle paper about how models use long contexts?"
+      ],
+      "followup": "What did the authors find about instruction fine-tuning effect on that position bias?",
+      "reference_answer": "Both base and instruction-tuned MPT-30B show a U-shaped curve, but instruction tuning shrinks the worst-case gap from nearly 10% to around 4%.",
+      "setup_usage": {
+        "calls": 1,
+        "input_tokens": 1322,
+        "output_tokens": 77
+      },
+      "with_history": {
+        "question": "What did the authors find about instruction fine-tuning effect on that position bias?",
+        "standalone_question": "What did the authors of the Lost in the Middle paper find about the effect of instruction fine‑tuning on the position bias in model performance across long contexts?",
+        "answer": "The authors found that instruction fine‑tuning does not eliminate the U‑shaped (primacy‑plus‑recency) bias in long‑context performance. Both the base model (MPT‑30B) and its instruction‑fine‑tuned counterpart (MPT‑30B‑Instruct) exhibit a U‑shaped curve, with higher accuracy when relevant information appears at the start or end of the context and lower accuracy when it is in the middle [3]. Instruction fine‑tuning slightly reduces the worst‑case performance disparity (from ~10 % to ~4 %) but does not change the overall trend [1]. Thus, the bias persists even after instruction fine‑tuning.",
+        "metrics": {
+          "evidence_recall": 1.0,
+          "full_coverage": 1.0,
+          "abstained": 0.0,
+          "citation_coverage": 0.5,
+          "citation_precision": 1.0,
+          "correctness": 1.0,
+          "faithfulness": 1.0
+        },
+        "judge": {
+          "correctness": 2,
+          "faithfulness": 2,
+          "reason": "The assistant correctly states that instruction fine-tuning reduces the worst-case performance gap from nearly 10% to around 4% while maintaining the U-shaped curve, matching both the reference answer and the source passages."
+        },
+        "citations": {
+          "abstained": false,
+          "claims": 4,
+          "cited_claims": 2,
+          "supported_claims": 2,
+          "invalid_citations": [],
+          "citation_coverage": 0.5,
+          "citation_precision": 1.0
+        },
+        "context": {
+          "history_turns_used": 1,
+          "history_turns_dropped": 0,
+          "history_tokens": 113,
+          "passages_kept": 5,
+          "passages_dropped": 0,
+          "passages_truncated": 0,
+          "passage_tokens": 1714
+        },
+        "usage": {
+          "calls": 2,
+          "cached_calls": 2,
+          "input_tokens": 1941,
+          "output_tokens": 304
+        },
+        "latency_s": 0.064,
+        "sources": [
+          {
+            "document": "lost_in_middle_2023.pdf",
+            "pages": [
+              9,
+              9
+            ],
+            "section": "4.3 Effect of Instruction Fine-Tuning"
+          },
+          {
+            "document": "lost_in_middle_2023.pdf",
+            "pages": [
+              9,
+              9
+            ],
+            "section": "4.3 Effect of Instruction Fine-Tuning"
+          },
+          {
+            "document": "lost_in_middle_2023.pdf",
+            "pages": [
+              8,
+              9
+            ],
+            "section": "4.3 Effect of Instruction Fine-Tuning"
+          },
+          {
+            "document": "lost_in_middle_2023.pdf",
+            "pages": [
+              16,
+              16
+            ],
+            "section": "E Llama-2 Performance"
+          },
+          {
+            "document": "lost_in_middle_2023.pdf",
+            "pages": [
+              11,
+              11
+            ],
+            "section": "7 Conclusion"
+          }
+        ]
+      },
+      "without_history": {
+        "question": "What did the authors find about instruction fine-tuning effect on that position bias?",
+        "standalone_question": "What did the authors find about instruction fine-tuning effect on that position bias?",
+        "answer": "The authors found that instruction fine‑tuning does not eliminate the U‑shaped (primacy‑plus‑recency) bias; both the base MPT‑30B and its instruction‑fine‑tuned counterpart MPT‑30B‑Instruct exhibit a U‑shaped performance curve, with higher accuracy when relevant information appears at the very beginning or very end of the context [2][3]. Instruction fine‑tuning slightly improves overall performance and reduces the worst‑case performance gap from about 10 % to roughly 4 % [3]. Thus, while instruction fine‑tuning raises absolute accuracy, it does not remove the positional bias and only modestly mitigates its severity.",
+        "metrics": {
+          "evidence_recall": 1.0,
+          "full_coverage": 1.0,
+          "abstained": 0.0,
+          "citation_coverage": 0.6666666666666666,
+          "citation_precision": 1.0,
+          "correctness": 1.0,
+          "faithfulness": 1.0
+        },
+        "judge": {
+          "correctness": 2,
+          "faithfulness": 2,
+          "reason": "The assistant correctly and faithfully identifies that both base and instruction-tuned models exhibit the U-shaped curve and that instruction fine-tuning shrinks the worst-case performance gap from nearly 10% to around 4%."
+        },
+        "citations": {
+          "abstained": false,
+          "claims": 3,
+          "cited_claims": 2,
+          "supported_claims": 2,
+          "invalid_citations": [],
+          "citation_coverage": 0.6666666666666666,
+          "citation_precision": 1.0
+        },
+        "context": {
+          "history_turns_used": 0,
+          "history_turns_dropped": 0,
+          "history_tokens": 0,
+          "passages_kept": 5,
+          "passages_dropped": 0,
+          "passages_truncated": 0,
+          "passage_tokens": 1637
+        },
+        "usage": {
+          "calls": 1,
+          "cached_calls": 1,
+          "input_tokens": 1697,
+          "output_tokens": 158
+        },
+        "latency_s": 0.044,
+        "sources": [
+          {
+            "document": "lost_in_middle_2023.pdf",
+            "pages": [
+              9,
+              9
+            ],
+            "section": "4.3 Effect of Instruction Fine-Tuning"
+          },
+          {
+            "document": "lost_in_middle_2023.pdf",
+            "pages": [
+              8,
+              9
+            ],
+            "section": "4.3 Effect of Instruction Fine-Tuning"
+          },
+          {
+            "document": "lost_in_middle_2023.pdf",
+            "pages": [
+              9,
+              9
+            ],
+            "section": "4.3 Effect of Instruction Fine-Tuning"
+          },
+          {
+            "document": "lost_in_middle_2023.pdf",
+            "pages": [
+              16,
+              16
+            ],
+            "section": "E Llama-2 Performance"
+          },
+          {
+            "document": "lost_in_middle_2023.pdf",
+            "pages": [
+              16,
+              16
+            ],
+            "section": "E Llama-2 Performance"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mt-02",
+      "type": "methodology",
+      "base_question_id": "beir-02",
+      "setup": [
+        "What benchmark does the BEIR paper introduce?"
+      ],
+      "followup": "Why did they choose nDCG@10 as its evaluation metric?",
+      "reference_answer": "Precision and recall are rank-unaware and MRR/MAP cannot handle graded relevance, whereas nDCG balances binary and graded judgements and is comparable across datasets.",
+      "setup_usage": {
+        "calls": 1,
+        "input_tokens": 1483,
+        "output_tokens": 60
+      },
+      "with_history": {
+        "question": "Why did they choose nDCG@10 as its evaluation metric?",
+        "standalone_question": "Why did the BEIR paper choose nDCG@10 as its evaluation metric?",
+        "answer": "The BEIR paper chose nDCG@10 because it balances the needs of both binary‑ and graded‑relevance retrieval tasks, providing a rank‑aware metric that can be computed comparably across all datasets and tasks [1].",
+        "metrics": {
+          "evidence_recall": 1.0,
+          "full_coverage": 1.0,
+          "abstained": 0.0,
+          "citation_coverage": 1.0,
+          "citation_precision": 1.0,
+          "correctness": 1.0,
+          "faithfulness": 1.0
+        },
+        "judge": {
+          "correctness": 2,
+          "faithfulness": 2,
+          "reason": "The assistant's answer correctly captures that nDCG@10 balances binary and graded relevance and is comparable across datasets, which is fully supported by the provided text."
+        },
+        "citations": {
+          "abstained": false,
+          "claims": 1,
+          "cited_claims": 1,
+          "supported_claims": 1,
+          "invalid_citations": [],
+          "citation_coverage": 1.0,
+          "citation_precision": 1.0
+        },
+        "context": {
+          "history_turns_used": 1,
+          "history_turns_dropped": 0,
+          "history_tokens": 63,
+          "passages_kept": 5,
+          "passages_dropped": 0,
+          "passages_truncated": 0,
+          "passage_tokens": 1249
+        },
+        "usage": {
+          "calls": 2,
+          "cached_calls": 2,
+          "input_tokens": 1497,
+          "output_tokens": 131
+        },
+        "latency_s": 0.038,
+        "sources": [
+          {
+            "document": "beir_thakur_2021.pdf",
+            "pages": [
+              5,
+              5
+            ],
+            "section": "3.3 Evaluation Metric"
+          },
+          {
+            "document": "beir_thakur_2021.pdf",
+            "pages": [
+              17,
+              17
+            ],
+            "section": "A Complementing Information"
+          },
+          {
+            "document": "beir_thakur_2021.pdf",
+            "pages": [
+              17,
+              18
+            ],
+            "section": "D Zero-shot Evaluation Tasks"
+          },
+          {
+            "document": "beir_thakur_2021.pdf",
+            "pages": [
+              7,
+              7
+            ],
+            "section": "5 Results and Analysis"
+          },
+          {
+            "document": "beir_thakur_2021.pdf",
+            "pages": [
+              16,
+              16
+            ],
+            "section": "Checklist"
+          }
+        ]
+      },
+      "without_history": {
+        "question": "Why did they choose nDCG@10 as its evaluation metric?",
+        "standalone_question": "Why did they choose nDCG@10 as its evaluation metric?",
+        "answer": "They chose nDCG@10 because it is a single, rank‑aware metric that can be computed comparably across all BEIR tasks, handling both binary and graded relevance judgments, and thus provides a balanced evaluation for diverse retrieval scenarios [1].",
+        "metrics": {
+          "evidence_recall": 1.0,
+          "full_coverage": 1.0,
+          "abstained": 0.0,
+          "citation_coverage": 1.0,
+          "citation_precision": 1.0,
+          "correctness": 1.0,
+          "faithfulness": 1.0
+        },
+        "judge": {
+          "correctness": 2,
+          "faithfulness": 2,
+          "reason": "The assistant's answer accurately captures the reasons for choosing nDCG@10 as stated in the text and matches the reference answer's key points without any unsupported claims."
+        },
+        "citations": {
+          "abstained": false,
+          "claims": 1,
+          "cited_claims": 1,
+          "supported_claims": 1,
+          "invalid_citations": [],
+          "citation_coverage": 1.0,
+          "citation_precision": 1.0
+        },
+        "context": {
+          "history_turns_used": 0,
+          "history_turns_dropped": 0,
+          "history_tokens": 0,
+          "passages_kept": 5,
+          "passages_dropped": 0,
+          "passages_truncated": 0,
+          "passage_tokens": 1350
+        },
+        "usage": {
+          "calls": 2,
+          "cached_calls": 2,
+          "input_tokens": 2931,
+          "output_tokens": 149
+        },
+        "latency_s": 0.047,
+        "sources": [
+          {
+            "document": "beir_thakur_2021.pdf",
+            "pages": [
+              5,
+              5
+            ],
+            "section": "3.3 Evaluation Metric"
+          },
+          {
+            "document": "beir_thakur_2021.pdf",
+            "pages": [
+              9,
+              9
+            ],
+            "section": "6 Impact of Annotation Selection Bias"
+          },
+          {
+            "document": "beir_thakur_2021.pdf",
+            "pages": [
+              17,
+              18
+            ],
+            "section": "D Zero-shot Evaluation Tasks"
+          },
+          {
+            "document": "rag_lewis_2020.pdf",
+            "pages": [
+              5,
+              5
+            ],
+            "section": "3.3 Jeopardy Question Generation"
+          },
+          {
+            "document": "beir_thakur_2021.pdf",
+            "pages": [
+              9,
+              9
+            ],
+            "section": "6 Impact of Annotation Selection Bias"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mt-03",
+      "type": "results",
+      "base_question_id": "rag-06",
+      "setup": [
+        "How does the RAG paper compare its model with extractive and re-ranking approaches?"
+      ],
+      "followup": "Can its knowledge be updated by swapping the document index, and how accurate is it afterwards?",
+      "reference_answer": "Yes: with a matching index it answers about 70% (2016 index) and 68% (2018 index) of world-leader questions correctly, but only 12% and 4% when the index is mismatched.",
+      "setup_usage": {
+        "calls": 1,
+        "input_tokens": 2314,
+        "output_tokens": 117
+      },
+      "with_history": {
+        "question": "Can its knowledge be updated by swapping the document index, and how accurate is it afterwards?",
+        "standalone_question": "Can the RAG paper’s knowledge be updated by swapping the document index, and how accurate is the model afterwards?",
+        "answer": "Yes. The RAG paper demonstrates that its knowledge can be updated simply by swapping the non‑parametric document index at test time. Using a 2016 Wikipedia index, RAG correctly answers 70 % of “Who is …?” questions for 2016 world leaders, and with a 2018 index it achieves 68 % accuracy for 2018 leaders. When the index and the target year are mismatched, accuracy drops sharply to 12 % (2018 index with 2016 leaders) and 4 % (2016 index with 2018 leaders) [2]. Thus, hot‑swapping the index updates the model’s knowledge with high accuracy when the index matches the target period.",
+        "metrics": {
+          "evidence_recall": 1.0,
+          "full_coverage": 1.0,
+          "abstained": 0.0,
+          "citation_coverage": 0.25,
+          "citation_precision": 0.0,
+          "correctness": 1.0,
+          "faithfulness": 1.0
+        },
+        "judge": {
+          "correctness": 2,
+          "faithfulness": 2,
+          "reason": "The assistant's answer correctly states the key facts from the reference answer and is fully supported by the provided passages."
+        },
+        "citations": {
+          "abstained": false,
+          "claims": 4,
+          "cited_claims": 1,
+          "supported_claims": 0,
+          "invalid_citations": [],
+          "citation_coverage": 0.25,
+          "citation_precision": 0.0
+        },
+        "context": {
+          "history_turns_used": 1,
+          "history_turns_dropped": 0,
+          "history_tokens": 135,
+          "passages_kept": 5,
+          "passages_dropped": 0,
+          "passages_truncated": 0,
+          "passage_tokens": 1733
+        },
+        "usage": {
+          "calls": 2,
+          "cached_calls": 2,
+          "input_tokens": 2412,
+          "output_tokens": 259
+        },
+        "latency_s": 0.108,
+        "sources": [
+          {
+            "document": "rag_lewis_2020.pdf",
+            "pages": [
+              8,
+              8
+            ],
+            "section": "4.5 Additional Results"
+          },
+          {
+            "document": "rag_lewis_2020.pdf",
+            "pages": [
+              7,
+              8
+            ],
+            "section": "4.5 Additional Results"
+          },
+          {
+            "document": "rag_lewis_2020.pdf",
+            "pages": [
+              9,
+              9
+            ],
+            "section": "6 Discussion"
+          },
+          {
+            "document": "rag_lewis_2020.pdf",
+            "pages": [
+              2,
+              3
+            ],
+            "section": "2 Methods"
+          },
+          {
+            "document": "self_rag_asai_2023.pdf",
+            "pages": [
+              6,
+              6
+            ],
+            "section": "3.3 SELF-RAG INFERENCE"
+          }
+        ]
+      },
+      "without_history": {
+        "question": "Can its knowledge be updated by swapping the document index, and how accurate is it afterwards?",
+        "standalone_question": "Can its knowledge be updated by swapping the document index, and how accurate is it afterwards?",
+        "answer": "Yes. RAG can be updated simply by swapping its non‑parametric memory index. In experiments, the authors built a 2016 Wikipedia index and compared it to a newer 2018 index. Using the 2016 index, the model answered 70 % of “Who is …?” questions about 2016 world leaders correctly, and with the 2018 index it achieved 68 % accuracy on 2018 leaders. When the indices were mismatched, accuracy dropped sharply to 12 % (2018 index with 2016 leaders) and 4 % (2016 index with 2018 leaders) [1][2].",
+        "metrics": {
+          "evidence_recall": 1.0,
+          "full_coverage": 1.0,
+          "abstained": 0.0,
+          "citation_coverage": 0.25,
+          "citation_precision": 1.0,
+          "correctness": 1.0,
+          "faithfulness": 1.0
+        },
+        "judge": {
+          "correctness": 2,
+          "faithfulness": 2,
+          "reason": "The assistant's answer correctly matches all key facts in the reference answer and is fully supported by the provided passages."
+        },
+        "citations": {
+          "abstained": false,
+          "claims": 4,
+          "cited_claims": 1,
+          "supported_claims": 1,
+          "invalid_citations": [],
+          "citation_coverage": 0.25,
+          "citation_precision": 1.0
+        },
+        "context": {
+          "history_turns_used": 0,
+          "history_turns_dropped": 0,
+          "history_tokens": 0,
+          "passages_kept": 5,
+          "passages_dropped": 0,
+          "passages_truncated": 0,
+          "passage_tokens": 1751
+        },
+        "usage": {
+          "calls": 1,
+          "cached_calls": 1,
+          "input_tokens": 2108,
+          "output_tokens": 169
+        },
+        "latency_s": 0.063,
+        "sources": [
+          {
+            "document": "rag_lewis_2020.pdf",
+            "pages": [
+              8,
+              8
+            ],
+            "section": "4.5 Additional Results"
+          },
+          {
+            "document": "rag_lewis_2020.pdf",
+            "pages": [
+              7,
+              8
+            ],
+            "section": "4.5 Additional Results"
+          },
+          {
+            "document": "rag_lewis_2020.pdf",
+            "pages": [
+              9,
+              9
+            ],
+            "section": "6 Discussion"
+          },
+          {
+            "document": "rag_lewis_2020.pdf",
+            "pages": [
+              9,
+              9
+            ],
+            "section": "5 Related Work"
+          },
+          {
+            "document": "lost_in_middle_2023.pdf",
+            "pages": [
+              3,
+              4
+            ],
+            "section": "2.1 Experimental Setup"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mt-04",
+      "type": "factual",
+      "base_question_id": "colbert-04",
+      "setup": [
+        "What is ColBERT and its late-interaction approach?"
+      ],
+      "followup": "Which datasets and evaluation metric did the authors use for its main experiments?",
+      "reference_answer": "MS MARCO Ranking and TREC Complex Answer Retrieval; MS MARCO effectiveness is measured with MRR@10.",
+      "setup_usage": {
+        "calls": 1,
+        "input_tokens": 1519,
+        "output_tokens": 154
+      },
+      "with_history": {
+        "question": "Which datasets and evaluation metric did the authors use for its main experiments?",
+        "standalone_question": "Which datasets and evaluation metric did the authors use for the main experiments of ColBERT?",
+        "answer": "The authors used the MS MARCO Ranking and TREC‑CAR datasets for their main experiments, and they evaluated effectiveness using the MRR@10 metric. [1][4]",
+        "metrics": {
+          "evidence_recall": 1.0,
+          "full_coverage": 1.0,
+          "abstained": 0.0,
+          "citation_coverage": 1.0,
+          "citation_precision": 1.0,
+          "correctness": 1.0,
+          "faithfulness": 1.0
+        },
+        "judge": {
+          "correctness": 2,
+          "faithfulness": 2,
+          "reason": "The assistant correctly identified the datasets (MS MARCO Ranking and TREC-CAR) and the evaluation metric (MRR@10) as stated in the reference answer and fully supported by passage [1]."
+        },
+        "citations": {
+          "abstained": false,
+          "claims": 1,
+          "cited_claims": 1,
+          "supported_claims": 1,
+          "invalid_citations": [],
+          "citation_coverage": 1.0,
+          "citation_precision": 1.0
+        },
+        "context": {
+          "history_turns_used": 1,
+          "history_turns_dropped": 0,
+          "history_tokens": 201,
+          "passages_kept": 5,
+          "passages_dropped": 0,
+          "passages_truncated": 0,
+          "passage_tokens": 1560
+        },
+        "usage": {
+          "calls": 2,
+          "cached_calls": 2,
+          "input_tokens": 1903,
+          "output_tokens": 127
+        },
+        "latency_s": 0.056,
+        "sources": [
+          {
+            "document": "colbert_khattab_2020.pdf",
+            "pages": [
+              6,
+              6
+            ],
+            "section": "4.1 Methodology"
+          },
+          {
+            "document": "self_rag_asai_2023.pdf",
+            "pages": [
+              6,
+              7
+            ],
+            "section": "4.1 TASKS AND DATASETS"
+          },
+          {
+            "document": "beir_thakur_2021.pdf",
+            "pages": [
+              17,
+              17
+            ],
+            "section": "A Complementing Information"
+          },
+          {
+            "document": "colbert_khattab_2020.pdf",
+            "pages": [
+              7,
+              7
+            ],
+            "section": "4.2 Qality–Cost Tradeoff: Top-k Re-ranking"
+          },
+          {
+            "document": "beir_thakur_2021.pdf",
+            "pages": [
+              16,
+              16
+            ],
+            "section": "Checklist"
+          }
+        ]
+      },
+      "without_history": {
+        "question": "Which datasets and evaluation metric did the authors use for its main experiments?",
+        "standalone_question": "Which datasets and evaluation metric did the authors use for its main experiments?",
+        "answer": "The authors conducted their main experiments on the MS MARCO Ranking and TREC‑CAR datasets, evaluating retrieval effectiveness with the MRR@10 metric. [4]",
+        "metrics": {
+          "evidence_recall": 1.0,
+          "full_coverage": 1.0,
+          "abstained": 0.0,
+          "citation_coverage": 1.0,
+          "citation_precision": 1.0,
+          "correctness": 1.0,
+          "faithfulness": 1.0
+        },
+        "judge": {
+          "correctness": 2,
+          "faithfulness": 2,
+          "reason": "The assistant correctly identified the datasets (MS MARCO Ranking and TREC-CAR) and the evaluation metric (MRR@10) as stated in the reference answer and supported by passage [4]."
+        },
+        "citations": {
+          "abstained": false,
+          "claims": 1,
+          "cited_claims": 1,
+          "supported_claims": 1,
+          "invalid_citations": [],
+          "citation_coverage": 1.0,
+          "citation_precision": 1.0
+        },
+        "context": {
+          "history_turns_used": 0,
+          "history_turns_dropped": 0,
+          "history_tokens": 0,
+          "passages_kept": 5,
+          "passages_dropped": 0,
+          "passages_truncated": 0,
+          "passage_tokens": 1547
+        },
+        "usage": {
+          "calls": 1,
+          "cached_calls": 1,
+          "input_tokens": 1554,
+          "output_tokens": 117
+        },
+        "latency_s": 0.073,
+        "sources": [
+          {
+            "document": "self_rag_asai_2023.pdf",
+            "pages": [
+              6,
+              7
+            ],
+            "section": "4.1 TASKS AND DATASETS"
+          },
+          {
+            "document": "beir_thakur_2021.pdf",
+            "pages": [
+              17,
+              17
+            ],
+            "section": "A Complementing Information"
+          },
+          {
+            "document": "self_rag_asai_2023.pdf",
+            "pages": [
+              10,
+              10
+            ],
+            "section": "5.2 ANALYSIS"
+          },
+          {
+            "document": "colbert_khattab_2020.pdf",
+            "pages": [
+              6,
+              6
+            ],
+            "section": "4.1 Methodology"
+          },
+          {
+            "document": "beir_thakur_2021.pdf",
+            "pages": [
+              16,
+              16
+            ],
+            "section": "Checklist"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mt-05",
+      "type": "factual",
+      "base_question_id": "dpr-04",
+      "setup": [
+        "What is the dense passage retriever (DPR) used for?"
+      ],
+      "followup": "How many questions per second can it process compared with BM25?",
+      "reference_answer": "DPR with a FAISS index handles 995.0 questions per second (top-100), versus 23.7 per CPU thread for BM25/Lucene.",
+      "setup_usage": {
+        "calls": 1,
+        "input_tokens": 1493,
+        "output_tokens": 95
+      },
+      "with_history": {
+        "question": "How many questions per second can it process compared with BM25?",
+        "standalone_question": "How many questions per second can the dense passage retriever (DPR) process compared with BM25?",
+        "answer": "The Dense Passage Retriever (DPR) can process about 995 questions per second, whereas BM25/Lucene processes roughly 23.7 questions per second per CPU thread. [1]",
+        "metrics": {
+          "evidence_recall": 1.0,
+          "full_coverage": 1.0,
+          "abstained": 0.0,
+          "citation_coverage": 1.0,
+          "citation_precision": 0.0,
+          "correctness": 1.0,
+          "faithfulness": 1.0
+        },
+        "judge": {
+          "correctness": 2,
+          "faithfulness": 2,
+          "reason": "The assistant correctly and faithfully states that DPR processes 995 questions per second and BM25/Lucene processes 23.7 questions per second per CPU thread."
+        },
+        "citations": {
+          "abstained": false,
+          "claims": 1,
+          "cited_claims": 1,
+          "supported_claims": 0,
+          "invalid_citations": [],
+          "citation_coverage": 1.0,
+          "citation_precision": 0.0
+        },
+        "context": {
+          "history_turns_used": 1,
+          "history_turns_dropped": 0,
+          "history_tokens": 96,
+          "passages_kept": 5,
+          "passages_dropped": 0,
+          "passages_truncated": 0,
+          "passage_tokens": 1466
+        },
+        "usage": {
+          "calls": 3,
+          "cached_calls": 0,
+          "input_tokens": 3454,
+          "output_tokens": 220
+        },
+        "latency_s": 1.281,
+        "sources": [
+          {
+            "document": "dpr_karpukhin_2020.pdf",
+            "pages": [
+              7,
+              7
+            ],
+            "section": "5.4 Run-time Efficiency"
+          },
+          {
+            "document": "dpr_karpukhin_2020.pdf",
+            "pages": [
+              5,
+              5
+            ],
+            "section": "5.1 Main Results"
+          },
+          {
+            "document": "dpr_karpukhin_2020.pdf",
+            "pages": [
+              5,
+              5
+            ],
+            "section": "5 Experiments: Passage Retrieval"
+          },
+          {
+            "document": "dpr_karpukhin_2020.pdf",
+            "pages": [
+              2,
+              2
+            ],
+            "section": "1 Introduction"
+          },
+          {
+            "document": "dpr_karpukhin_2020.pdf",
+            "pages": [
+              5,
+              5
+            ],
+            "section": "5.1 Main Results"
+          }
+        ]
+      },
+      "without_history": {
+        "question": "How many questions per second can it process compared with BM25?",
+        "standalone_question": "How many questions per second can it process compared with BM25?",
+        "answer": "DPR can process about 995 questions per second, whereas BM25/Lucene processes roughly 23.7 questions per second per CPU thread. [1]",
+        "metrics": {
+          "evidence_recall": 1.0,
+          "full_coverage": 1.0,
+          "abstained": 0.0,
+          "citation_coverage": 1.0,
+          "citation_precision": 0.0,
+          "correctness": 1.0,
+          "faithfulness": 1.0
+        },
+        "judge": {
+          "correctness": 2,
+          "faithfulness": 2,
+          "reason": "The assistant accurately states that DPR processes 995 questions per second and BM25 processes 23.7 questions per second per CPU thread, which matches both the reference answer and the provided passage."
+        },
+        "citations": {
+          "abstained": false,
+          "claims": 1,
+          "cited_claims": 1,
+          "supported_claims": 0,
+          "invalid_citations": [],
+          "citation_coverage": 1.0,
+          "citation_precision": 0.0
+        },
+        "context": {
+          "history_turns_used": 0,
+          "history_turns_dropped": 0,
+          "history_tokens": 0,
+          "passages_kept": 5,
+          "passages_dropped": 0,
+          "passages_truncated": 0,
+          "passage_tokens": 1367
+        },
+        "usage": {
+          "calls": 2,
+          "cached_calls": 0,
+          "input_tokens": 2913,
+          "output_tokens": 136
+        },
+        "latency_s": 1.053,
+        "sources": [
+          {
+            "document": "dpr_karpukhin_2020.pdf",
+            "pages": [
+              7,
+              7
+            ],
+            "section": "5.4 Run-time Efficiency"
+          },
+          {
+            "document": "dpr_karpukhin_2020.pdf",
+            "pages": [
+              5,
+              5
+            ],
+            "section": "5.1 Main Results"
+          },
+          {
+            "document": "dpr_karpukhin_2020.pdf",
+            "pages": [
+              2,
+              2
+            ],
+            "section": "1 Introduction"
+          },
+          {
+            "document": "colbert_khattab_2020.pdf",
+            "pages": [
+              8,
+              8
+            ],
+            "section": "4.3 End-to-end Top-k Retrieval"
+          },
+          {
+            "document": "dpr_karpukhin_2020.pdf",
+            "pages": [
+              5,
+              5
+            ],
+            "section": "5 Experiments: Passage Retrieval"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mt-06",
+      "type": "methodology",
+      "base_question_id": "selfrag-04",
+      "setup": [
+        "What is Self-RAG and what special tokens does it introduce?"
+      ],
+      "followup": "How is its generator model trained?",
+      "reference_answer": "On outputs augmented with reflection tokens using the standard next-token objective; retrieved chunks are masked from the loss and the vocabulary is expanded with the new tokens.",
+      "setup_usage": {
+        "calls": 1,
+        "input_tokens": 1437,
+        "output_tokens": 175
+      },
+      "with_history": {
+        "question": "How is its generator model trained?",
+        "standalone_question": "How is the generator model of Self‑RAG trained?",
+        "answer": "The SELF‑RAG generator is trained by first augmenting each training pair \\((x,y)\\) with reflection tokens that mimic the inference‑time process. For every segment \\(y_t\\) the critic \\(C\\) decides whether retrieval is needed, whether retrieved passages are relevant (ISREL) and supportive (ISSUP), and finally predicts an overall utility token (ISUSE) [4]. These tokens, together with the original input and output, form a curated corpus \\(D_{\\text{gen}}\\). The generator \\(M\\) is then trained with a standard next‑token objective over this augmented data, masking out the retrieved text chunks and expanding the vocabulary with the reflection tokens \\(\\{\\text{Critique}, \\text{Retrieve}\\}\\) [3][4]. This procedure is described in Algorithm 2 of the paper, where \\(M\\) is updated on \\(D_{\\text{gen}}\\) using the loss \\(\\log p_M(y,r|x)\\) [2].",
+        "metrics": {
+          "evidence_recall": 1.0,
+          "full_coverage": 1.0,
+          "abstained": 0.0,
+          "citation_coverage": 0.6,
+          "citation_precision": 0.6666666666666666,
+          "correctness": 1.0,
+          "faithfulness": 1.0
+        },
+        "judge": {
+          "correctness": 2,
+          "faithfulness": 2,
+          "reason": "The assistant's answer correctly describes the training of the generator model matching the reference and is fully supported by the provided passages."
+        },
+        "citations": {
+          "abstained": false,
+          "claims": 5,
+          "cited_claims": 3,
+          "supported_claims": 2,
+          "invalid_citations": [],
+          "citation_coverage": 0.6,
+          "citation_precision": 0.6666666666666666
+        },
+        "context": {
+          "history_turns_used": 1,
+          "history_turns_dropped": 0,
+          "history_tokens": 216,
+          "passages_kept": 5,
+          "passages_dropped": 0,
+          "passages_truncated": 0,
+          "passage_tokens": 1670
+        },
+        "usage": {
+          "calls": 2,
+          "cached_calls": 0,
+          "input_tokens": 2080,
+          "output_tokens": 290
+        },
+        "latency_s": 0.743,
+        "sources": [
+          {
+            "document": "self_rag_asai_2023.pdf",
+            "pages": [
+              3,
+              3
+            ],
+            "section": "2 RELATED WORK"
+          },
+          {
+            "document": "self_rag_asai_2023.pdf",
+            "pages": [
+              17,
+              18
+            ],
+            "section": "D Full List of Instructions and Demonstrations for GPT-4 21"
+          },
+          {
+            "document": "self_rag_asai_2023.pdf",
+            "pages": [
+              5,
+              6
+            ],
+            "section": "3.2.2 TRAINING THE GENERATOR MODEL"
+          },
+          {
+            "document": "self_rag_asai_2023.pdf",
+            "pages": [
+              5,
+              5
+            ],
+            "section": "3.2.2 TRAINING THE GENERATOR MODEL"
+          },
+          {
+            "document": "self_rag_asai_2023.pdf",
+            "pages": [
+              2,
+              2
+            ],
+            "section": "1 INTRODUCTION"
+          }
+        ]
+      },
+      "without_history": {
+        "question": "How is its generator model trained?",
+        "standalone_question": "How is its generator model trained?",
+        "answer": "The generator model \\(M\\) is trained on a curated corpus that has been augmented with reflection tokens produced by a critic model \\(C\\). For each training pair \\((x,y)\\), \\(C\\) predicts a sequence of reflection tokens \\(r\\) (e.g., \\(\\text{Critique}\\), \\(\\text{Retrieve}\\)) that annotate whether retrieved passages are relevant, supportive, or whether the overall output is useful. These tokens are inserted into the output text offline, producing \\((x,y,r)\\) triples that form the training set \\(D_{\\text{gen}}\\). \\(M\\) is then trained with the standard next‑token language‑model objective over the expanded vocabulary \\(V \\cup \\{\\text{Critique},\\text{Retrieve}\\}\\), while masking out the retrieved passage chunks during loss calculation [1][3]. This allows \\(M\\) to learn to generate both the answer and the appropriate reflection tokens without relying on the critic at inference time.",
+        "metrics": {
+          "evidence_recall": 1.0,
+          "full_coverage": 1.0,
+          "abstained": 0.0,
+          "citation_coverage": 0.2,
+          "citation_precision": 1.0,
+          "correctness": 1.0,
+          "faithfulness": 1.0
+        },
+        "judge": {
+          "correctness": 2,
+          "faithfulness": 2,
+          "reason": "The assistant accurately and completely describes how the generator model is trained using the standard next-token objective on a corpus augmented with reflection tokens, masking retrieved chunks, and expanding the vocabulary, all of which are fully supported by the text."
+        },
+        "citations": {
+          "abstained": false,
+          "claims": 5,
+          "cited_claims": 1,
+          "supported_claims": 1,
+          "invalid_citations": [],
+          "citation_coverage": 0.2,
+          "citation_precision": 1.0
+        },
+        "context": {
+          "history_turns_used": 0,
+          "history_turns_dropped": 0,
+          "history_tokens": 0,
+          "passages_kept": 5,
+          "passages_dropped": 0,
+          "passages_truncated": 0,
+          "passage_tokens": 1522
+        },
+        "usage": {
+          "calls": 1,
+          "cached_calls": 0,
+          "input_tokens": 1657,
+          "output_tokens": 236
+        },
+        "latency_s": 1.914,
+        "sources": [
+          {
+            "document": "self_rag_asai_2023.pdf",
+            "pages": [
+              5,
+              5
+            ],
+            "section": "3.2.2 TRAINING THE GENERATOR MODEL"
+          },
+          {
+            "document": "self_rag_asai_2023.pdf",
+            "pages": [
+              17,
+              18
+            ],
+            "section": "D Full List of Instructions and Demonstrations for GPT-4 21"
+          },
+          {
+            "document": "self_rag_asai_2023.pdf",
+            "pages": [
+              5,
+              6
+            ],
+            "section": "3.2.2 TRAINING THE GENERATOR MODEL"
+          },
+          {
+            "document": "self_rag_asai_2023.pdf",
+            "pages": [
+              4,
+              4
+            ],
+            "section": "3.1 PROBLEM FORMALIZATION AND OVERVIEW"
+          },
+          {
+            "document": "self_rag_asai_2023.pdf",
+            "pages": [
+              5,
+              5
+            ],
+            "section": "3.2.1 TRAINING THE CRITIC MODEL"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mt-07",
+      "type": "results",
+      "base_question_id": "beir-04",
+      "setup": [
+        "What does the BEIR benchmark evaluate?"
+      ],
+      "followup": "How does BM25 compare with neural retrievers on it in-domain versus zero-shot?",
+      "reference_answer": "BM25 trails neural models by 7-18 points on in-domain MS MARCO but is a strong baseline for out-of-domain generalization.",
+      "setup_usage": {
+        "calls": 1,
+        "input_tokens": 1805,
+        "output_tokens": 158
+      },
+      "with_history": {
+        "question": "How does BM25 compare with neural retrievers on it in-domain versus zero-shot?",
+        "standalone_question": "How does BM25 compare with neural retrievers on the BEIR benchmark in‑domain versus zero‑shot?",
+        "answer": "BM25 underperforms neural approaches by 7–18 points on the in‑domain MS MARCO dataset, yet it remains a strong baseline for out‑of‑distribution (zero‑shot) evaluation and often outperforms many more complex models on BEIR datasets [1]. In zero‑shot settings, re‑ranking and late‑interaction models (e.g., BM25+CE, docT5‑query) achieve the best average performances, while dense and sparse retrievers are more computationally efficient but generally underperform other approaches [4]. Thus, BM25 is weaker in‑domain but more robust zero‑shot compared to many neural retrievers.",
+        "metrics": {
+          "evidence_recall": 1.0,
+          "full_coverage": 1.0,
+          "abstained": 0.0,
+          "citation_coverage": 0.6666666666666666,
+          "citation_precision": 1.0,
+          "correctness": 1.0,
+          "faithfulness": 1.0
+        },
+        "judge": {
+          "correctness": 2,
+          "faithfulness": 2,
+          "reason": "The assistant accurately states that BM25 trails neural models by 7-18 points in-domain on MS MARCO while serving as a strong baseline for zero-shot generalization, perfectly matching both the reference answer and the provided passages."
+        },
+        "citations": {
+          "abstained": false,
+          "claims": 3,
+          "cited_claims": 2,
+          "supported_claims": 2,
+          "invalid_citations": [],
+          "citation_coverage": 0.6666666666666666,
+          "citation_precision": 1.0
+        },
+        "context": {
+          "history_turns_used": 1,
+          "history_turns_dropped": 0,
+          "history_tokens": 177,
+          "passages_kept": 5,
+          "passages_dropped": 0,
+          "passages_truncated": 0,
+          "passage_tokens": 1753
+        },
+        "usage": {
+          "calls": 3,
+          "cached_calls": 0,
+          "input_tokens": 4353,
+          "output_tokens": 368
+        },
+        "latency_s": 34.357,
+        "sources": [
+          {
+            "document": "beir_thakur_2021.pdf",
+            "pages": [
+              6,
+              7
+            ],
+            "section": "5 Results and Analysis"
+          },
+          {
+            "document": "beir_thakur_2021.pdf",
+            "pages": [
+              5,
+              5
+            ],
+            "section": "4 Experimental Setup"
+          },
+          {
+            "document": "beir_thakur_2021.pdf",
+            "pages": [
+              7,
+              8
+            ],
+            "section": "4. Re-ranking and Late-Interaction models generalize well to out-of-distribution data. The"
+          },
+          {
+            "document": "beir_thakur_2021.pdf",
+            "pages": [
+              1,
+              1
+            ],
+            "section": "Abstract"
+          },
+          {
+            "document": "beir_thakur_2021.pdf",
+            "pages": [
+              7,
+              7
+            ],
+            "section": "5 Results and Analysis"
+          }
+        ]
+      },
+      "without_history": {
+        "question": "How does BM25 compare with neural retrievers on it in-domain versus zero-shot?",
+        "standalone_question": "How does BM25 compare with neural retrievers on it in-domain versus zero-shot?",
+        "answer": "In‑domain (MS MARCO) BM25 is outperformed by neural models by 7–18 points, yet it remains the strongest baseline for generalization, often beating many more complex approaches on out‑of‑distribution data [1]. In zero‑shot (BEIR) settings, re‑ranking and late‑interaction neural models (e.g., BM25+CE, docT5‑query) achieve the best performances on average, while dense and sparse retrievers are more efficient but usually underperform other methods; BM25 still serves as a robust baseline that outperforms many neural systems on several datasets [4][5].",
+        "metrics": {
+          "evidence_recall": 1.0,
+          "full_coverage": 1.0,
+          "abstained": 0.0,
+          "citation_coverage": 1.0,
+          "citation_precision": 1.0,
+          "correctness": 1.0,
+          "faithfulness": 1.0
+        },
+        "judge": {
+          "correctness": 2,
+          "faithfulness": 2,
+          "reason": "The assistant's answer correctly captures that BM25 trails neural models by 7-18 points in-domain while acting as a strong generalization baseline, and it accurately represents zero-shot performance supported by the passages."
+        },
+        "citations": {
+          "abstained": false,
+          "claims": 2,
+          "cited_claims": 2,
+          "supported_claims": 2,
+          "invalid_citations": [],
+          "citation_coverage": 1.0,
+          "citation_precision": 1.0
+        },
+        "context": {
+          "history_turns_used": 0,
+          "history_turns_dropped": 0,
+          "history_tokens": 0,
+          "passages_kept": 5,
+          "passages_dropped": 0,
+          "passages_truncated": 0,
+          "passage_tokens": 1753
+        },
+        "usage": {
+          "calls": 1,
+          "cached_calls": 0,
+          "input_tokens": 2005,
+          "output_tokens": 165
+        },
+        "latency_s": 16.873,
+        "sources": [
+          {
+            "document": "beir_thakur_2021.pdf",
+            "pages": [
+              6,
+              7
+            ],
+            "section": "5 Results and Analysis"
+          },
+          {
+            "document": "beir_thakur_2021.pdf",
+            "pages": [
+              7,
+              8
+            ],
+            "section": "4. Re-ranking and Late-Interaction models generalize well to out-of-distribution data. The"
+          },
+          {
+            "document": "beir_thakur_2021.pdf",
+            "pages": [
+              5,
+              5
+            ],
+            "section": "4 Experimental Setup"
+          },
+          {
+            "document": "beir_thakur_2021.pdf",
+            "pages": [
+              1,
+              1
+            ],
+            "section": "Abstract"
+          },
+          {
+            "document": "beir_thakur_2021.pdf",
+            "pages": [
+              7,
+              7
+            ],
+            "section": "5 Results and Analysis"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mt-08",
+      "type": "comparison",
+      "base_question_id": "cross-04",
+      "setup": [
+        "What does the BEIR benchmark test across datasets?"
+      ],
+      "followup": "How does the dense retriever advantage over BM25 in-domain compare with its zero-shot behaviour there?",
+      "reference_answer": "DPR clearly beats BM25 in-domain (78.4% vs 59.1% top-20 on NQ), but BEIR finds BM25 a strong baseline for generalization where many neural models fall behind.",
+      "setup_usage": {
+        "calls": 1,
+        "input_tokens": 1258,
+        "output_tokens": 75
+      },
+      "with_history": {
+        "question": "How does the dense retriever advantage over BM25 in-domain compare with its zero-shot behaviour there?",
+        "standalone_question": "How does the advantage of a dense retriever over BM25 in-domain compare with the dense retriever’s zero‑shot behavior?",
+        "answer": "In‑domain, dense retrievers such as ANCE and TAS‑B can surpass BM25 by 7–18 nDCG points on the MS MARCO training set, showing a clear advantage over the lexical baseline [5].  \nIn contrast, on the BEIR zero‑shot benchmark the same dense models frequently underperform BM25, failing to generalize to most datasets and only outperforming BM25 on a minority of them [1].",
+        "metrics": {
+          "evidence_recall": 0.5,
+          "full_coverage": 0.0,
+          "abstained": 0.0,
+          "citation_coverage": 1.0,
+          "citation_precision": 1.0,
+          "correctness": 1.0,
+          "faithfulness": 1.0
+        },
+        "judge": {
+          "correctness": 2,
+          "faithfulness": 2,
+          "reason": "The assistant's answer correctly contrasts in-domain performance where dense models outperform BM25 with their zero-shot behavior on BEIR where they struggle, well-supported by the passages."
+        },
+        "citations": {
+          "abstained": false,
+          "claims": 2,
+          "cited_claims": 2,
+          "supported_claims": 2,
+          "invalid_citations": [],
+          "citation_coverage": 1.0,
+          "citation_precision": 1.0
+        },
+        "context": {
+          "history_turns_used": 1,
+          "history_turns_dropped": 0,
+          "history_tokens": 65,
+          "passages_kept": 5,
+          "passages_dropped": 0,
+          "passages_truncated": 0,
+          "passage_tokens": 1854
+        },
+        "usage": {
+          "calls": 2,
+          "cached_calls": 0,
+          "input_tokens": 2343,
+          "output_tokens": 289
+        },
+        "latency_s": 19.747,
+        "sources": [
+          {
+            "document": "beir_thakur_2021.pdf",
+            "pages": [
+              7,
+              7
+            ],
+            "section": "5 Results and Analysis"
+          },
+          {
+            "document": "beir_thakur_2021.pdf",
+            "pages": [
+              8,
+              8
+            ],
+            "section": "5.1 Efficiency: Retrieval Latency and Index Sizes"
+          },
+          {
+            "document": "dpr_karpukhin_2020.pdf",
+            "pages": [
+              8,
+              8
+            ],
+            "section": "6.2 Results"
+          },
+          {
+            "document": "beir_thakur_2021.pdf",
+            "pages": [
+              9,
+              9
+            ],
+            "section": "7 Conclusions and Future Work"
+          },
+          {
+            "document": "beir_thakur_2021.pdf",
+            "pages": [
+              6,
+              7
+            ],
+            "section": "5 Results and Analysis"
+          }
+        ]
+      },
+      "without_history": {
+        "question": "How does the dense retriever advantage over BM25 in-domain compare with its zero-shot behaviour there?",
+        "standalone_question": "How does the dense retriever advantage over BM25 in-domain compare with its zero-shot behaviour there?",
+        "answer": "In the in‑domain setting (e.g., MS MARCO) dense retrievers such as ANCE, TAS‑B, DPR, etc. beat BM25 by 7–18 nDCG points, showing a clear advantage over the lexical baseline [5]. However, when evaluated zero‑shot on the BEIR benchmark, the same dense models frequently underperform BM25 on most datasets, especially those with large domain or task shifts, and only outperform BM25 on a minority of the 18 datasets [1]. Thus, the in‑domain advantage of dense retrievers does not translate into a general zero‑shot advantage.",
+        "metrics": {
+          "evidence_recall": 0.5,
+          "full_coverage": 0.0,
+          "abstained": 0.0,
+          "citation_coverage": 0.6666666666666666,
+          "citation_precision": 1.0,
+          "correctness": 1.0,
+          "faithfulness": 1.0
+        },
+        "judge": {
+          "correctness": 2,
+          "faithfulness": 2,
+          "reason": "The assistant's answer correctly contrasts the strong in-domain performance of dense retrievers with their poor zero-shot generalization on BEIR compared to BM25, and all claims are fully supported by the text passages."
+        },
+        "citations": {
+          "abstained": false,
+          "claims": 3,
+          "cited_claims": 2,
+          "supported_claims": 2,
+          "invalid_citations": [],
+          "citation_coverage": 0.6666666666666666,
+          "citation_precision": 1.0
+        },
+        "context": {
+          "history_turns_used": 0,
+          "history_turns_dropped": 0,
+          "history_tokens": 0,
+          "passages_kept": 5,
+          "passages_dropped": 0,
+          "passages_truncated": 0,
+          "passage_tokens": 1775
+        },
+        "usage": {
+          "calls": 1,
+          "cached_calls": 0,
+          "input_tokens": 2061,
+          "output_tokens": 250
+        },
+        "latency_s": 16.967,
+        "sources": [
+          {
+            "document": "beir_thakur_2021.pdf",
+            "pages": [
+              7,
+              7
+            ],
+            "section": "5 Results and Analysis"
+          },
+          {
+            "document": "beir_thakur_2021.pdf",
+            "pages": [
+              8,
+              8
+            ],
+            "section": "5.1 Efficiency: Retrieval Latency and Index Sizes"
+          },
+          {
+            "document": "beir_thakur_2021.pdf",
+            "pages": [
+              9,
+              9
+            ],
+            "section": "7 Conclusions and Future Work"
+          },
+          {
+            "document": "beir_thakur_2021.pdf",
+            "pages": [
+              21,
+              21
+            ],
+            "section": "H Document Length Preference for Dense Retrieval System"
+          },
+          {
+            "document": "beir_thakur_2021.pdf",
+            "pages": [
+              6,
+              7
+            ],
+            "section": "5 Results and Analysis"
+          }
+        ]
+      }
+    }
+  ]
+}

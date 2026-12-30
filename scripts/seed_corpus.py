@@ -15,6 +15,8 @@ from pathlib import Path
 
 import httpx
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # allow direct script invocation
+
 PAPERS = {
     "beir_thakur_2021.pdf": "https://arxiv.org/pdf/2104.08663",
     "colbert_khattab_2020.pdf": "https://arxiv.org/pdf/2004.12832",

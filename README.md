@@ -91,11 +91,13 @@ for the life of the container unless persistent storage is enabled.
 
 ## Evaluation
 
-Two golden-set evaluations live in `evaluation/`:
+Three golden-set evaluations live in `evaluation/`:
 
 - `evaluation/run.py` — retrieval experiments (dev 29 questions, test 27 questions).
 - `evaluation/answers.py` — end-to-end agent answers: evidence recall, code-checked
   citations, and an LLM judge (`evaluation/results/answers_*`).
+- `evaluation/multiturn.py` — multi-turn follow-ups asked with conversation history vs cold
+  (no history), measuring whether history + query rewriting help (`evaluation/results/multiturn__test.json`).
 
 Golden set: `evaluation/golden_set.json` (dev/test split, typed questions with reference
 answers and evidence spans). Use `--split dev` while tuning and `--split test` once for
@@ -111,6 +113,8 @@ python -m evaluation.answers run agent_planner --split dev --judge
 python -m evaluation.answers run agent_plain --split dev --judge --no-planner
 python -m evaluation.answers report --split test
 python -m evaluation.answers compare agent_plain agent_planner --split test
+
+python -m evaluation.multiturn run --judge --no-planner
 ```
 
 ### Retrieval results
@@ -179,12 +183,36 @@ Key points:
 - **Latency:** reported `latency_s` in the `answers_*.json` files comes from cached generator runs and is not meaningful. In an uncached sample of 4 test questions, `agent_plain` took p50 12.5 s (mean 9.7 s) and `agent_planner` p50 19.6 s (mean 19.2 s) end-to-end on the Groq free tier; retrieval itself is <0.3 s.
 - **Judge caveat:** correctness and faithfulness come from an LLM judge, not ground truth. A manual check of ~11 test-set judge `reason` fields found most aligned, but some flawed: e.g. one misreads the answer as claiming decoder-only models lack a U-shaped curve, another penalizes faithfulness for details that were not in the reference (correctness, not faithfulness), and another conflates missing reference facts with unsupported claims. Treat judge scores as a soft signal; the deterministic evidence-recall and citation-check numbers are the primary metrics. Comparison-question slices have only 4–5 questions, so per-type results should not be over-interpreted.
 
+### Multi-turn follow-up results
+
+`evaluation/multiturn_set.json`: 8 two-turn conversations; the follow-up uses pronouns/ellipsis
+("its", "the authors", "there") and reuses the reference answer and evidence of a golden question.
+Generator `openai/gpt-oss-20b`, judge `gemini-3.5-flash-lite`, planner off.
+
+| Mode | Qs | Evidence recall | Full coverage | Citation precision | Judge correctness | Judge faithfulness | Rewrites changed |
+|---|---|---|---|---|---|---|---|
+| with history | 8 | 0.94 | 0.88 | 0.71 | 1.00 | 1.00 | 8 / 8 |
+| cold (no history) | 8 | 0.94 | 0.88 | 0.88 | 1.00 | 1.00 | 0 |
+
+Key points:
+
+- **Follow-up rewriting works:** all 8/8 follow-ups were rewritten into accurate standalone queries
+  (e.g. "What about its efficiency?" after a BEIR question → "What about the efficiency of ranking
+  fusion in BEIR?").
+- **But it did not change end metrics on this set:** the follow-ups still contained enough topic
+  keywords for cold retrieval to find the same evidence, so history vs cold was tied on evidence
+  recall/correctness/faithfulness, and citation precision was slightly lower with history (0.71 vs
+  0.88, n.s.). An honest negative result — the evaluation set needs harder, pronoun-only follow-ups
+  (e.g. "What about it?") to show the benefit. n=8 is small and judge-scored.
+
 ## Limitations / next steps
 
 - Fix the planner prompt (only split when ≥2 papers are explicitly involved) and re-tune on dev before re-running test; otherwise default to `--no-planner`.
 - Add more comparison questions to the golden set (currently 4–5 per split).
+- Make multi-turn follow-ups genuinely ambiguous without history (pronoun-only) to measure the history benefit.
 - Judge prompt was tightened once (correctness vs reference only, faithfulness vs passages only); a second judge model or human labels would make judge numbers more trustworthy.
 - Groq's free tier caps `gpt-oss-20b` at 100 requests/day; cached responses make reruns cheap.
+- Embedded Qdrant is single-process; for a multi-user deployment run Qdrant in server mode (`QDRANT_URL`).
 
 ## Tests
 

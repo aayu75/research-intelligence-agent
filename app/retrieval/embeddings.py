@@ -26,12 +26,18 @@ class SparseEmbedder(Protocol):
 class FastEmbedDense:
     """Dense vectors, e.g. BAAI/bge-small-en-v1.5 (384 dimensions)."""
 
-    def __init__(self, model_name: str, cache_dir: str | None = None, batch_size: int = 32):
+    def __init__(self, model_name: str, cache_dir: str | None = None, batch_size: int = 4):
+        # Small batches keep the attention workspace (~12 * 512^2 floats per item) small;
+        # batch 32 needed ~400 MB just for the attention buffer.
         from fastembed import TextEmbedding  # imported lazily: loading is slow
 
         self.model_name = model_name
         self.batch_size = batch_size
-        self._model = TextEmbedding(model_name=model_name, cache_dir=cache_dir)
+        # Disable the ONNX CPU memory arena: it pre-reserves hundreds of MB and causes
+        # allocation failures on memory-constrained machines / small free-tier containers.
+        self._model = TextEmbedding(
+            model_name=model_name, cache_dir=cache_dir, enable_cpu_mem_arena=False
+        )
         self.dimension = len(next(iter(self._model.embed(["dimension probe"]))))
 
     def embed_passages(self, texts: list[str]) -> list[list[float]]:
@@ -48,14 +54,16 @@ class FastEmbedSparse:
         from fastembed import SparseTextEmbedding
 
         self.model_name = model_name
-        self._model = SparseTextEmbedding(model_name=model_name, cache_dir=cache_dir)
+        self._model = SparseTextEmbedding(
+            model_name=model_name, cache_dir=cache_dir, enable_cpu_mem_arena=False
+        )
 
     @staticmethod
     def _convert(embedding) -> SparseVec:
         return SparseVec(embedding.indices.tolist(), embedding.values.tolist())
 
     def embed_passages(self, texts: list[str]) -> list[SparseVec]:
-        return [self._convert(e) for e in self._model.passage_embed(texts)]
+        return [self._convert(e) for e in self._model.passage_embed(texts, batch_size=32)]
 
     def embed_query(self, text: str) -> SparseVec:
         return self._convert(next(iter(self._model.query_embed(text))))
