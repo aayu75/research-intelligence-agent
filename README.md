@@ -62,6 +62,33 @@ Context knobs live in `AgentConfig`: `max_history_turns`, `history_token_budget`
 `passage_token_budget`, `max_library_docs`, and `use_rewrite` (toggle follow-up rewriting).
 Token counts use a ~4 chars/token estimate, consistent with the chunker.
 
+## Web app & deployment
+
+A FastAPI web app (`app/api.py` + `app/static/index.html`) exposes the pipeline with a chat UI:
+ask questions, see the answer with citations and sources, upload PDFs, delete papers.
+
+```powershell
+uvicorn app.api:app --host 127.0.0.1 --port 8000     # open http://127.0.0.1:8000
+python scripts/seed_corpus.py                         # download + index the 6 demo papers
+```
+
+Endpoints: `GET /api/health`, `GET /api/documents`, `POST /api/ask`
+(`{"question": ..., "history": [...]}`), `POST /api/upload` (multipart `file`), `DELETE /api/documents/{id}`.
+Environment: `ALLOW_UPLOADS=0` disables uploads/deletes for a read-only demo, `MAX_UPLOAD_MB=20`,
+`USE_PLANNER=1` enables the planner (off by default in the API since plain retrieval scored better).
+
+Docker image (seeds the demo corpus and caches embedding models at build time; listens on 7860):
+
+```powershell
+docker build -t research-agent .
+docker run -p 7860:7860 -e GROQ_API_KEY=... research-agent
+```
+
+Hugging Face Spaces: create a Docker SDK Space and push this repo using
+`deploy/hf_space_README.md` as the Space's `README.md`; add `GROQ_API_KEY` (and optionally
+`GOOGLE_API_KEY`) as Space secrets. The image seeds the 6 papers on boot; uploads persist only
+for the life of the container unless persistent storage is enabled.
+
 ## Evaluation
 
 Two golden-set evaluations live in `evaluation/`:

@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Research Intelligence Agent</title>
+  <style>
+    :root {
+      --bg: #f4f6fb; --panel: #ffffff; --ink: #18202f; --muted: #64708a;
+      --line: #dde3ee; --accent: #2f5bea; --accent-soft: #eaf0ff;
+      --ok: #16824a; --warn: #b45309; --err: #b91c1c; --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 15px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif;
+           color: var(--ink); background: var(--bg); }
+    header { padding: 18px 28px; background: var(--panel); border-bottom: 1px solid var(--line);
+             display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+    header h1 { font-size: 19px; margin: 0; letter-spacing: -0.01em; }
+    header p { margin: 0; color: var(--muted); font-size: 13px; }
+    .layout { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 20px;
+              padding: 20px 28px 28px; max-width: 1280px; margin: 0 auto; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+            padding: 18px; }
+    .sidebar { display: flex; flex-direction: column; gap: 16px; }
+    h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em;
+         color: var(--muted); margin: 0 0 12px; }
+    .docs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px;
+            max-height: 340px; overflow: auto; }
+    .doc { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between;
+           padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; font-size: 13px; }
+    .doc .name { font-weight: 600; word-break: break-word; }
+    .doc .meta { color: var(--muted); font-size: 12px; }
+    .doc button { border: 0; background: transparent; color: var(--muted); cursor: pointer;
+                  font-size: 16px; padding: 0 2px; border-radius: 6px; }
+    .doc button:hover { color: var(--err); background: #fef2f2; }
+    .upload { display: flex; flex-direction: column; gap: 8px; }
+    input[type=file] { font-size: 13px; }
+    .status { font-size: 12px; color: var(--muted); min-height: 16px; }
+    .chat { display: flex; flex-direction: column; gap: 14px; min-height: 70vh; }
+    .messages { flex: 1; display: flex; flex-direction: column; gap: 14px; overflow: auto;
+                max-height: 68vh; padding-right: 4px; }
+    .empty { color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip { border: 1px solid var(--line); background: var(--panel); border-radius: 999px;
+            padding: 6px 12px; font-size: 13px; cursor: pointer; color: var(--ink); }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+    .msg { padding: 14px 16px; border-radius: var(--radius); max-width: 92%; white-space: pre-wrap; }
+    .msg.user { align-self: flex-end; background: var(--accent); color: white; border-bottom-right-radius: 4px; }
+    .msg.bot { align-self: stretch; background: #fafbff; border: 1px solid var(--line); }
+    .msg.error { background: #fef2f2; border: 1px solid #fecaca; color: var(--err); }
+    .msg .answer { font-size: 15px; }
+    .rewritten { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; font-style: italic; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .badge { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft);
+             color: #2443a8; }
+    .badge.ok { background: #e9f9ef; color: var(--ok); }
+    .badge.warn { background: #fff5e6; color: var(--warn); }
+    .sources { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 10px;
+               display: flex; flex-direction: column; gap: 6px; }
+    .source { font-size: 13px; color: #364155; }
+    .source b { color: var(--ink); }
+    .composer { display: flex; gap: 10px; margin-top: 4px; }
+    .composer textarea { flex: 1; resize: none; border: 1px solid var(--line); border-radius: 12px;
+                         padding: 11px 13px; font: inherit; height: 48px; outline: none; }
+    .composer textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .btn { border: 0; background: var(--accent); color: white; border-radius: 12px; padding: 0 20px;
+           font: inherit; font-weight: 600; cursor: pointer; }
+    .btn:disabled { opacity: 0.55; cursor: wait; }
+    .btn.secondary { background: var(--accent-soft); color: var(--accent); padding: 8px 14px; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; padding: 14px; }
+      .chat .messages { max-height: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Research Intelligence Agent</h1>
+    <p>Ask questions across a library of research papers — answers are grounded in cited passages.</p>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <section class="card">
+        <div class="toolbar"><h2>Library</h2><span id="docCount" class="status"></span></div>
+        <ul id="docList" class="docs"></ul>
+      </section>
+      <section class="card" id="uploadCard" style="display:none">
+        <h2>Upload a paper</h2>
+        <div class="upload">
+          <input id="fileInput" type="file" accept="application/pdf,.pdf" />
+          <button id="uploadBtn" class="btn secondary" type="button">Upload &amp; index</button>
+          <div id="uploadStatus" class="status"></div>
+        </div>
+      </section>
+    </aside>
+
+    <main class="card chat">
+      <div class="messages" id="messages">
+        <div class="empty" id="emptyState">
+          Ask a question about the indexed papers. Follow-ups remember the conversation.<br />
+          <div class="chips">
+            <button class="chip" type="button">Why was nDCG@10 chosen as the evaluation metric in BEIR?</button>
+            <button class="chip" type="button">How does DPR train its retriever?</button>
+            <button class="chip" type="button">How do DPR and ColBERT stay efficient?</button>
+            <button class="chip" type="button">What limitations does the BEIR benchmark have?</button>
+          </div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <span id="chatStatus" class="status"></span>
+        <button id="resetBtn" class="chip" type="button">New conversation</button>
+      </div>
+      <div class="composer">
+        <textarea id="questionInput" placeholder="Ask a question… (Enter to send, Shift+Enter for a new line)"></textarea>
+        <button id="askBtn" class="btn" type="button">Ask</button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const state = { history: [], busy: false, uploads: true };
+    const $ = (id) => document.getElementById(id);
+
+    function el(tag, cls, text) {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+
+    async function loadHealth() {
+      try {
+        const res = await fetch("/api/health");
+        const data = await res.json();
+        state.uploads = !!data.uploads;
+        $("uploadCard").style.display = state.uploads ? "" : "none";
+        $("chatStatus").textContent = data.ready
+          ? `${data.chunks} chunks indexed`
+          : `Unavailable: ${data.error || "starting up"}`;
+      } catch (err) {
+        $("chatStatus").textContent = "Backend unavailable";
+      }
+    }
+
+    async function loadDocuments() {
+      try {
+        const res = await fetch("/api/documents");
+        if (!res.ok) return;
+        const data = await res.json();
+        const list = $("docList");
+        list.innerHTML = "";
+        $("docCount").textContent = `${data.documents.length} papers`;
+        for (const doc of data.documents) {
+          const li = el("li", "doc");
+          const info = el("div");
+          info.appendChild(el("div", "name", doc.document_name));
+          info.appendChild(el("div", "meta", `${doc.chunks} chunks` + (doc.document_title ? ` · ${doc.document_title}` : "")));
+          li.appendChild(info);
+          if (state.uploads) {
+            const del = el("button", "", "×");
+            del.title = "Delete paper";
+            del.type = "button";
+            del.onclick = async () => {
+              if (!confirm(`Delete ${doc.document_name} from the index?`)) return;
+              await fetch(`/api/documents/${encodeURIComponent(doc.document_id)}`, { method: "DELETE" });
+              loadDocuments();
+            };
+            li.appendChild(del);
+          }
+          list.appendChild(li);
+        }
+      } catch (err) { /* ignore */ }
+    }
+
+    function clearEmpty() {
+      const empty = $("emptyState");
+      if (empty) empty.remove();
+    }
+
+    function addUser(question) {
+      clearEmpty();
+      $("messages").appendChild(el("div", "msg user", question));
+      $("messages").scrollTop = $("messages").scrollHeight;
+    }
+
+    function addBot(result) {
+      const box = el("div", "msg bot");
+      if (result.standalone_question && result.standalone_question !== result.question) {
+        box.appendChild(el("div", "rewritten", `Rewritten for search: ${result.standalone_question}`));
+      }
+      box.appendChild(el("div", "answer", result.answer));
+
+      const meta = el("div", "meta-row");
+      const c = result.citations || {};
+      if (c.abstained) {
+        meta.appendChild(el("span", "badge warn", "No answer found in the papers"));
+      } else {
+        const cited = c.cited_claims ?? 0, claims = c.claims ?? 0;
+        const supported = c.supported_claims ?? 0, citedTotal = c.cited_claims ?? 0;
+        meta.appendChild(el("span", "badge", `${cited}/${claims} claims cited`));
+        meta.appendChild(el("span", "badge " + (citedTotal && supported === citedTotal ? "ok" : "warn"),
+          `${supported}/${citedTotal} cited claims supported`));
+      }
+      const t = result.timings_s?.total;
+      if (t !== undefined) meta.appendChild(el("span", "badge", `${t}s`));
+      box.appendChild(meta);
+
+      if ((result.passages || []).length) {
+        const sources = el("div", "sources");
+        for (const p of result.passages) {
+          const pages = p.pages[0] === p.pages[1] ? `${p.pages[0]}` : `${p.pages[0]}–${p.pages[1]}`;
+          const row = el("div", "source");
+          const b = el("b", "", `[${p.number}] ${p.document}`);
+          row.appendChild(b);
+          row.appendChild(document.createTextNode(` · p. ${pages} · ${p.section || "no section"}`));
+          sources.appendChild(row);
+        }
+        box.appendChild(sources);
+      }
+      $("messages").appendChild(box);
+      $("messages").scrollTop = $("messages").scrollHeight;
+    }
+
+    function addError(message) {
+      clearEmpty();
+      $("messages").appendChild(el("div", "msg bot error", message));
+      $("messages").scrollTop = $("messages").scrollHeight;
+    }
+
+    async function ask(text) {
+      if (state.busy || !text.trim()) return;
+      state.busy = true;
+      $("askBtn").disabled = true;
+      $("askBtn").textContent = "…";
+      addUser(text.trim());
+      $("questionInput").value = "";
+      try {
+        const res = await fetch("/api/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question: text.trim(), history: state.history.slice(-8) }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          addError(data.detail || `Request failed (${res.status})`);
+        } else {
+          addBot(data);
+          state.history.push({ question: text.trim(), answer: data.answer });
+        }
+      } catch (err) {
+        addError("Network error — is the server running?");
+      } finally {
+        state.busy = false;
+        $("askBtn").disabled = false;
+        $("askBtn").textContent = "Ask";
+      }
+    }
+
+    $("askBtn").onclick = () => ask($("questionInput").value);
+    $("questionInput").addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        ask($("questionInput").value);
+      }
+    });
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.onclick = () => ask(chip.textContent);
+    });
+    $("resetBtn").onclick = () => {
+      state.history = [];
+      $("messages").innerHTML = '<div class="empty" id="emptyState">Conversation cleared. Ask a question about the indexed papers.</div>';
+    };
+    $("uploadBtn").onclick = async () => {
+      const file = $("fileInput").files[0];
+      if (!file) { $("uploadStatus").textContent = "Choose a PDF first."; return; }
+      $("uploadBtn").disabled = true;
+      $("uploadStatus").textContent = "Uploading and indexing…";
+      const form = new FormData();
+      form.append("file", file);
+      try {
+        const res = await fetch("/api/upload", { method: "POST", body: form });
+        const data = await res.json();
+        $("uploadStatus").textContent = res.ok
+          ? `${data.document_name}: ${data.status} (${data.chunks} chunks)`
+          : (data.detail || "Upload failed");
+        if (res.ok) { $("fileInput").value = ""; loadDocuments(); }
+      } catch (err) {
+        $("uploadStatus").textContent = "Network error";
+      } finally {
+        $("uploadBtn").disabled = false;
+      }
+    };
+
+    loadHealth().then(loadDocuments);
+  </script>
+</body>
+</html>
