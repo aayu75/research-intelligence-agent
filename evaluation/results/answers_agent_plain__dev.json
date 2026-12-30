@@ -1,0 +1,2474 @@
+{
+  "n_questions": 29,
+  "n_errors": 0,
+  "metrics": {
+    "evidence_recall": {
+      "mean": 0.6494252873563218,
+      "ci_lo": 0.47701149425287354,
+      "ci_hi": 0.8103448275862069,
+      "n": 29
+    },
+    "full_coverage": {
+      "mean": 0.6206896551724138,
+      "ci_lo": 0.4482758620689655,
+      "ci_hi": 0.7931034482758621,
+      "n": 29
+    },
+    "abstained": {
+      "mean": 0.034482758620689655,
+      "ci_lo": 0.0,
+      "ci_hi": 0.10344827586206896,
+      "n": 29
+    },
+    "citation_coverage": {
+      "mean": 0.6110544217687075,
+      "ci_lo": 0.5102040816326531,
+      "ci_hi": 0.7164115646258503,
+      "n": 28
+    },
+    "citation_precision": {
+      "mean": 0.7619047619047619,
+      "ci_lo": 0.6130952380952381,
+      "ci_hi": 0.8928571428571429,
+      "n": 28
+    },
+    "correctness": {
+      "mean": 0.896551724137931,
+      "ci_lo": 0.7758620689655172,
+      "ci_hi": 0.9827586206896551,
+      "n": 29
+    },
+    "faithfulness": {
+      "mean": 0.9827586206896551,
+      "ci_lo": 0.9482758620689655,
+      "ci_hi": 1.0,
+      "n": 29
+    }
+  },
+  "by_type": {
+    "comparison": {
+      "n": 5,
+      "evidence_recall": 0.36666666666666664,
+      "correctness": 0.7
+    },
+    "factual": {
+      "n": 6,
+      "evidence_recall": 0.5,
+      "correctness": 1.0
+    },
+    "limitations": {
+      "n": 2,
+      "evidence_recall": 1.0,
+      "correctness": 1.0
+    },
+    "methodology": {
+      "n": 6,
+      "evidence_recall": 0.5,
+      "correctness": 0.75
+    },
+    "results": {
+      "n": 10,
+      "evidence_recall": 0.9,
+      "correctness": 1.0
+    }
+  },
+  "usage": {
+    "mean_llm_calls": 1.1379310344827587,
+    "mean_input_tokens": 1912.7931034482758,
+    "mean_output_tokens": 179.0344827586207,
+    "mean_judge_tokens": 1716.2758620689656
+  },
+  "latency_s": {
+    "mean": 1.6241034482758623,
+    "p50": 0.088,
+    "p95": 9.889
+  },
+  "per_question": [
+    {
+      "id": "dpr-01",
+      "type": "results",
+      "question": "By how much does the dense retriever beat BM25 in top-20 accuracy on Natural Questions?",
+      "metrics": {
+        "evidence_recall": 1.0,
+        "full_coverage": 1.0,
+        "abstained": 0.0,
+        "citation_coverage": 0.5,
+        "citation_precision": 0.0,
+        "correctness": 1.0,
+        "faithfulness": 1.0
+      },
+      "answer": "The dense retriever (DPR) achieves a top‑20 retrieval accuracy of 78.4 % on Natural Questions, whereas BM25 attains 59.1 % on the same dataset. This represents a gain of 19.3 percentage points for DPR over BM25. [3]",
+      "plan": "single",
+      "attempts": 2,
+      "citations": {
+        "abstained": false,
+        "claims": 2,
+        "cited_claims": 1,
+        "supported_claims": 0,
+        "invalid_citations": [],
+        "citation_coverage": 0.5,
+        "citation_precision": 0.0
+      },
+      "judge": {
+        "correctness": 2,
+        "faithfulness": 2,
+        "reason": "The assistant correctly and faithfully states the top-20 accuracies for DPR and BM25 on Natural Questions and calculates the difference based on the provided text."
+      },
+      "usage": {
+        "calls": 2,
+        "cached_calls": 2,
+        "input_tokens": 3961,
+        "output_tokens": 213,
+        "judge_input_tokens": 2034,
+        "judge_output_tokens": 55
+      },
+      "latency_s": 0.121,
+      "sources": [
+        {
+          "document": "dpr_karpukhin_2020.pdf",
+          "pages": [
+            5,
+            6
+          ],
+          "section": "5.2 Ablation Study on Model Training"
+        },
+        {
+          "document": "dpr_karpukhin_2020.pdf",
+          "pages": [
+            5,
+            5
+          ],
+          "section": "5.1 Main Results"
+        },
+        {
+          "document": "dpr_karpukhin_2020.pdf",
+          "pages": [
+            4,
+            5
+          ],
+          "section": "5 Experiments: Passage Retrieval"
+        },
+        {
+          "document": "dpr_karpukhin_2020.pdf",
+          "pages": [
+            6,
+            6
+          ],
+          "section": "5.2 Ablation Study on Model Training"
+        },
+        {
+          "document": "dpr_karpukhin_2020.pdf",
+          "pages": [
+            6,
+            6
+          ],
+          "section": "5.2 Ablation Study on Model Training"
+        }
+      ]
+    },
+    {
+      "id": "dpr-03",
+      "type": "results",
+      "question": "What happens to retrieval accuracy when more BM25 hard negatives are added on top of in-batch negatives?",
+      "metrics": {
+        "evidence_recall": 1.0,
+        "full_coverage": 1.0,
+        "abstained": 0.0,
+        "citation_coverage": 0.5,
+        "citation_precision": 0.0,
+        "correctness": 1.0,
+        "faithfulness": 1.0
+      },
+      "answer": "Adding a single BM25 hard negative to the in‑batch negative training improves retrieval accuracy substantially, while adding a second BM25 hard negative does not provide further gains. This is shown by the comparison of “G.+BM25(1)” and “G.+BM25(2)” in Table 3, where the top‑5, top‑20 and top‑100 accuracies increase markedly with one extra BM25 negative but plateau when a second is added [1][2].",
+      "plan": "single",
+      "attempts": 2,
+      "citations": {
+        "abstained": false,
+        "claims": 2,
+        "cited_claims": 1,
+        "supported_claims": 0,
+        "invalid_citations": [],
+        "citation_coverage": 0.5,
+        "citation_precision": 0.0
+      },
+      "judge": {
+        "correctness": 2,
+        "faithfulness": 2,
+        "reason": "The assistant's answer correctly matches the reference answer and is fully supported by the provided passages."
+      },
+      "usage": {
+        "calls": 2,
+        "cached_calls": 2,
+        "input_tokens": 4159,
+        "output_tokens": 286,
+        "judge_input_tokens": 1899,
+        "judge_output_tokens": 43
+      },
+      "latency_s": 0.07,
+      "sources": [
+        {
+          "document": "dpr_karpukhin_2020.pdf",
+          "pages": [
+            6,
+            6
+          ],
+          "section": "5.2 Ablation Study on Model Training"
+        },
+        {
+          "document": "dpr_karpukhin_2020.pdf",
+          "pages": [
+            6,
+            6
+          ],
+          "section": "5.2 Ablation Study on Model Training"
+        },
+        {
+          "document": "dpr_karpukhin_2020.pdf",
+          "pages": [
+            5,
+            6
+          ],
+          "section": "5.2 Ablation Study on Model Training"
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            6,
+            6
+          ],
+          "section": "4 Experimental Setup"
+        },
+        {
+          "document": "dpr_karpukhin_2020.pdf",
+          "pages": [
+            5,
+            5
+          ],
+          "section": "5 Experiments: Passage Retrieval"
+        }
+      ]
+    },
+    {
+      "id": "dpr-05",
+      "type": "limitations",
+      "question": "What are the indexing costs of dense retrieval compared with an inverted index?",
+      "metrics": {
+        "evidence_recall": 1.0,
+        "full_coverage": 1.0,
+        "abstained": 0.0,
+        "citation_coverage": 0.5,
+        "citation_precision": 0.5,
+        "correctness": 1.0,
+        "faithfulness": 1.0
+      },
+      "answer": "Dense retrieval requires building a large in‑memory FAISS index for the dense vectors, which is far more expensive than constructing a traditional inverted index. Building the FAISS index on 21 million vectors on a single server takes about 8.5 hours, whereas building a Lucene inverted index for the same collection takes only roughly 30 minutes [2]. In terms of storage, dense methods such as ColBERT need the largest index because they store multiple 128‑dim dense vectors per document; for 1 M DBPedia documents ColBERT’s index is 20 GB, while BM25 and other sparse or re‑ranking models stay below 3 GB, and SPARTA’s 30 k‑dim sparse vectors require about 12 GB [4]. Thus, dense retrieval incurs both higher construction time and larger index size compared with an inverted index.",
+      "plan": "single",
+      "attempts": 1,
+      "citations": {
+        "abstained": false,
+        "claims": 4,
+        "cited_claims": 2,
+        "supported_claims": 1,
+        "invalid_citations": [],
+        "citation_coverage": 0.5,
+        "citation_precision": 0.5
+      },
+      "judge": {
+        "correctness": 2,
+        "faithfulness": 2,
+        "reason": "The assistant correctly states the indexing costs of dense retrieval compared to an inverted index using details from the passages, matching the reference answer."
+      },
+      "usage": {
+        "calls": 1,
+        "cached_calls": 1,
+        "input_tokens": 1733,
+        "output_tokens": 218,
+        "judge_input_tokens": 1816,
+        "judge_output_tokens": 50
+      },
+      "latency_s": 0.061,
+      "sources": [
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            8,
+            8
+          ],
+          "section": "5.1 Efficiency: Retrieval Latency and Index Sizes"
+        },
+        {
+          "document": "dpr_karpukhin_2020.pdf",
+          "pages": [
+            7,
+            7
+          ],
+          "section": "5.4 Run-time Efficiency"
+        },
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            3,
+            3
+          ],
+          "section": "2 RELATED WORK"
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            8,
+            8
+          ],
+          "section": "Tradeoff between performance and index sizes"
+        },
+        {
+          "document": "dpr_karpukhin_2020.pdf",
+          "pages": [
+            1,
+            2
+          ],
+          "section": "1 Introduction"
+        }
+      ]
+    },
+    {
+      "id": "dpr-07",
+      "type": "factual",
+      "question": "Which question answering datasets are used to train and evaluate the retriever?",
+      "metrics": {
+        "evidence_recall": 1.0,
+        "full_coverage": 1.0,
+        "abstained": 0.0,
+        "citation_coverage": 1.0,
+        "citation_precision": 0.0,
+        "correctness": 1.0,
+        "faithfulness": 1.0
+      },
+      "answer": "The retriever is trained on the five standard open‑domain QA datasets: Natural Questions (NQ), TriviaQA, WebQuestions (WQ), CuratedTREC, and SQuAD v1.1, using the filtered training splits shown in Table 1 [1]. Evaluation is performed on the corresponding development and test splits of the same five datasets, as reported in the experimental results [5].",
+      "plan": "single",
+      "attempts": 1,
+      "citations": {
+        "abstained": false,
+        "claims": 2,
+        "cited_claims": 2,
+        "supported_claims": 0,
+        "invalid_citations": [],
+        "citation_coverage": 1.0,
+        "citation_precision": 0.0
+      },
+      "judge": {
+        "correctness": 2,
+        "faithfulness": 2,
+        "reason": "The assistant correctly identifies all five QA datasets used to train and evaluate the retriever based on the passages."
+      },
+      "usage": {
+        "calls": 1,
+        "cached_calls": 1,
+        "input_tokens": 1818,
+        "output_tokens": 139,
+        "judge_input_tokens": 1729,
+        "judge_output_tokens": 44
+      },
+      "latency_s": 0.069,
+      "sources": [
+        {
+          "document": "dpr_karpukhin_2020.pdf",
+          "pages": [
+            4,
+            4
+          ],
+          "section": "4.2 Question Answering Datasets"
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            18,
+            18
+          ],
+          "section": "D.2 Open-domain Question Answering (QA)"
+        },
+        {
+          "document": "dpr_karpukhin_2020.pdf",
+          "pages": [
+            5,
+            5
+          ],
+          "section": "5 Experiments: Passage Retrieval"
+        },
+        {
+          "document": "dpr_karpukhin_2020.pdf",
+          "pages": [
+            4,
+            4
+          ],
+          "section": "4.2 Question Answering Datasets"
+        },
+        {
+          "document": "dpr_karpukhin_2020.pdf",
+          "pages": [
+            8,
+            8
+          ],
+          "section": "6.2 Results"
+        }
+      ]
+    },
+    {
+      "id": "rag-01",
+      "type": "factual",
+      "question": "What is the difference between the sequence and token formulations of retrieval-augmented generation?",
+      "metrics": {
+        "evidence_recall": 0.0,
+        "full_coverage": 0.0,
+        "abstained": 0.0,
+        "citation_coverage": 0.25,
+        "citation_precision": 0.0,
+        "correctness": 1.0,
+        "faithfulness": 1.0
+      },
+      "answer": "The two RAG formulations differ in how they treat the retrieved documents as latent variables during generation.  \n• **RAG‑Sequence** marginalizes over a single retrieved document for the entire output: the same document is used to predict every target token.  \n• **RAG‑Token** allows a different retrieved document for each token: the model can switch documents token‑by‑token while generating the sequence.  \n\nThese distinctions are described in the methods section, where the two models are formally introduced and the retriever‑generator interaction is explained [4][3].",
+      "plan": "single",
+      "attempts": 1,
+      "citations": {
+        "abstained": false,
+        "claims": 4,
+        "cited_claims": 1,
+        "supported_claims": 0,
+        "invalid_citations": [],
+        "citation_coverage": 0.25,
+        "citation_precision": 0.0
+      },
+      "judge": {
+        "correctness": 2,
+        "faithfulness": 2,
+        "reason": "The assistant's answer accurately captures both the correctness of the reference (explaining the difference between RAG-Sequence and RAG-Token) and complete faithfulness to the provided passages."
+      },
+      "usage": {
+        "calls": 1,
+        "cached_calls": 1,
+        "input_tokens": 1700,
+        "output_tokens": 136,
+        "judge_input_tokens": 1606,
+        "judge_output_tokens": 61
+      },
+      "latency_s": 0.063,
+      "sources": [
+        {
+          "document": "rag_lewis_2020.pdf",
+          "pages": [
+            1,
+            1
+          ],
+          "section": "Abstract"
+        },
+        {
+          "document": "rag_lewis_2020.pdf",
+          "pages": [
+            9,
+            9
+          ],
+          "section": "6 Discussion"
+        },
+        {
+          "document": "rag_lewis_2020.pdf",
+          "pages": [
+            2,
+            2
+          ],
+          "section": "d(z)"
+        },
+        {
+          "document": "rag_lewis_2020.pdf",
+          "pages": [
+            2,
+            3
+          ],
+          "section": "2 Methods"
+        },
+        {
+          "document": "rag_lewis_2020.pdf",
+          "pages": [
+            6,
+            6
+          ],
+          "section": "4.3 Jeopardy Question Generation"
+        }
+      ]
+    },
+    {
+      "id": "rag-03",
+      "type": "methodology",
+      "question": "Which parts of the system are fine-tuned and which are kept frozen during training?",
+      "metrics": {
+        "evidence_recall": 0.0,
+        "full_coverage": 0.0,
+        "abstained": 0.0,
+        "citation_coverage": 1.0,
+        "citation_precision": 0.5,
+        "correctness": 0.0,
+        "faithfulness": 0.5
+      },
+      "answer": "The system fine‑tunes both the generator and the retriever jointly, learning the access mechanism and generation parameters together [4]. In contrast, the underlying pre‑trained language model (e.g., Llama‑2 or MPT‑30B) is kept frozen during this joint fine‑tuning; only the instruction‑fine‑tuned layers (the supervised instruction‑tuning step) are updated, while the base pre‑training weights remain unchanged [1][3].",
+      "plan": "single",
+      "attempts": 1,
+      "citations": {
+        "abstained": false,
+        "claims": 2,
+        "cited_claims": 2,
+        "supported_claims": 1,
+        "invalid_citations": [],
+        "citation_coverage": 1.0,
+        "citation_precision": 0.5
+      },
+      "judge": {
+        "correctness": 0,
+        "faithfulness": 1,
+        "reason": "The assistant's answer incorrectly identifies which parts are fine-tuned compared to the reference answer, and mentions Llama-2 and MPT-30B fine-tuning details that do not answer the specific question about the query/document encoders and BART generator."
+      },
+      "usage": {
+        "calls": 1,
+        "cached_calls": 1,
+        "input_tokens": 1558,
+        "output_tokens": 156,
+        "judge_input_tokens": 1600,
+        "judge_output_tokens": 77
+      },
+      "latency_s": 0.076,
+      "sources": [
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            9,
+            9
+          ],
+          "section": "4.3 Effect of Instruction Fine-Tuning"
+        },
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            7,
+            7
+          ],
+          "section": "4.2 BASELINES"
+        },
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            8,
+            9
+          ],
+          "section": "4.3 Effect of Instruction Fine-Tuning"
+        },
+        {
+          "document": "rag_lewis_2020.pdf",
+          "pages": [
+            2,
+            2
+          ],
+          "section": "d(z)"
+        },
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            9,
+            9
+          ],
+          "section": "4.3 Effect of Instruction Fine-Tuning"
+        }
+      ]
+    },
+    {
+      "id": "rag-05",
+      "type": "results",
+      "question": "What do the retrieval ablations show when the retriever is frozen or replaced by BM25?",
+      "metrics": {
+        "evidence_recall": 1.0,
+        "full_coverage": 1.0,
+        "abstained": 0.0,
+        "citation_coverage": 0.5,
+        "citation_precision": 1.0,
+        "correctness": 1.0,
+        "faithfulness": 1.0
+      },
+      "answer": "The ablation studies show that freezing the retriever during training degrades performance across all tasks, indicating that learning to retrieve is beneficial. When the retriever is replaced with a fixed BM25 system, the results vary by task: BM25 performs best on FEVER, likely because the claims are highly entity‑centric and well suited to word‑overlap retrieval, while differentiable retrieval improves results on other tasks, especially Open‑Domain QA, where it is crucial [2][4].",
+      "plan": "single",
+      "attempts": 1,
+      "citations": {
+        "abstained": false,
+        "claims": 2,
+        "cited_claims": 1,
+        "supported_claims": 1,
+        "invalid_citations": [],
+        "citation_coverage": 0.5,
+        "citation_precision": 1.0
+      },
+      "judge": {
+        "correctness": 2,
+        "faithfulness": 2,
+        "reason": "The assistant's answer accurately captures all key points from the reference and is fully supported by the provided text."
+      },
+      "usage": {
+        "calls": 1,
+        "cached_calls": 1,
+        "input_tokens": 2397,
+        "output_tokens": 125,
+        "judge_input_tokens": 2346,
+        "judge_output_tokens": 46
+      },
+      "latency_s": 0.065,
+      "sources": [
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            8,
+            8
+          ],
+          "section": "5.1 Efficiency: Retrieval Latency and Index Sizes"
+        },
+        {
+          "document": "rag_lewis_2020.pdf",
+          "pages": [
+            7,
+            7
+          ],
+          "section": "4.5 Additional Results"
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            24,
+            24
+          ],
+          "section": "Corpus Website (Link)"
+        },
+        {
+          "document": "rag_lewis_2020.pdf",
+          "pages": [
+            7,
+            8
+          ],
+          "section": "4.5 Additional Results"
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            7,
+            7
+          ],
+          "section": "5 Results and Analysis"
+        }
+      ]
+    },
+    {
+      "id": "rag-07",
+      "type": "limitations",
+      "question": "What societal downsides and risks do the authors discuss?",
+      "metrics": {
+        "evidence_recall": 1.0,
+        "full_coverage": 1.0,
+        "abstained": 0.0,
+        "citation_coverage": 1.0,
+        "citation_precision": 1.0,
+        "correctness": 1.0,
+        "faithfulness": 1.0
+      },
+      "answer": "The authors note several societal downsides and risks: the reliance on external knowledge sources such as Wikipedia means the system may still hallucinate or propagate bias, and the model could be used to generate abusive, fake, or misleading content, impersonate others, or automate spam and phishing attacks [1]. They also warn that advanced language models may lead to job automation in the coming decades [1].",
+      "plan": "single",
+      "attempts": 1,
+      "citations": {
+        "abstained": false,
+        "claims": 2,
+        "cited_claims": 2,
+        "supported_claims": 2,
+        "invalid_citations": [],
+        "citation_coverage": 1.0,
+        "citation_precision": 1.0
+      },
+      "judge": {
+        "correctness": 2,
+        "faithfulness": 2,
+        "reason": "The assistant's answer correctly identifies all the societal downsides and risks mentioned in the reference answer and is fully supported by the provided text."
+      },
+      "usage": {
+        "calls": 1,
+        "cached_calls": 1,
+        "input_tokens": 1415,
+        "output_tokens": 111,
+        "judge_input_tokens": 1405,
+        "judge_output_tokens": 51
+      },
+      "latency_s": 0.05,
+      "sources": [
+        {
+          "document": "rag_lewis_2020.pdf",
+          "pages": [
+            10,
+            10
+          ],
+          "section": "Broader Impact"
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            16,
+            16
+          ],
+          "section": "Checklist"
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            16,
+            16
+          ],
+          "section": "Checklist"
+        },
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            10,
+            10
+          ],
+          "section": "5.2 ANALYSIS"
+        },
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            14,
+            14
+          ],
+          "section": "B Random Distractors in Multi-Document QA"
+        }
+      ]
+    },
+    {
+      "id": "colbert-01",
+      "type": "factual",
+      "question": "How is the relevance score between a query and a document computed?",
+      "metrics": {
+        "evidence_recall": 1.0,
+        "full_coverage": 1.0,
+        "abstained": 0.0,
+        "citation_coverage": 0.5,
+        "citation_precision": 1.0,
+        "correctness": 1.0,
+        "faithfulness": 1.0
+      },
+      "answer": "The relevance score between a query \\(q\\) and a document \\(d\\) is computed by a late‑interaction mechanism that sums the maximum similarity between each query token embedding and all document token embeddings. Formally, for each query token \\(i\\) the maximum dot‑product (cosine similarity after normalization) with any document token \\(j\\) is taken, and these maxima are summed over all query tokens:  \n\n\\[\nS_{q,d} \\;=\\; \\sum_{i\\in[|E_q|]} \\max_{j\\in[|E_d|]} E_{q,i}\\cdot E_{d,j} \\tag{3}\n\\]  \n\nThis score is then used in a pairwise softmax cross‑entropy loss during training. [4]",
+      "plan": "single",
+      "attempts": 1,
+      "citations": {
+        "abstained": false,
+        "claims": 2,
+        "cited_claims": 1,
+        "supported_claims": 1,
+        "invalid_citations": [],
+        "citation_coverage": 0.5,
+        "citation_precision": 1.0
+      },
+      "judge": {
+        "correctness": 2,
+        "faithfulness": 2,
+        "reason": "The assistant correctly explains the late interaction mechanism using the exact method and formula provided in the source passage."
+      },
+      "usage": {
+        "calls": 1,
+        "cached_calls": 1,
+        "input_tokens": 1372,
+        "output_tokens": 199,
+        "judge_input_tokens": 1510,
+        "judge_output_tokens": 44
+      },
+      "latency_s": 0.066,
+      "sources": [
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            20,
+            21
+          ],
+          "section": "G Capped Recall@k Score"
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            17,
+            17
+          ],
+          "section": "C Training and In-domain Evaluation"
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            21,
+            21
+          ],
+          "section": "H Document Length Preference for Dense Retrieval System"
+        },
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            4,
+            5
+          ],
+          "section": "3.3 Late Interaction"
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            5,
+            5
+          ],
+          "section": "3.3 Evaluation Metric"
+        }
+      ]
+    },
+    {
+      "id": "colbert-03",
+      "type": "methodology",
+      "question": "Which optimizations make offline indexing of the document collection faster?",
+      "metrics": {
+        "evidence_recall": 1.0,
+        "full_coverage": 1.0,
+        "abstained": 0.0,
+        "citation_coverage": 0.14285714285714285,
+        "citation_precision": 1.0,
+        "correctness": 1.0,
+        "faithfulness": 1.0
+      },
+      "answer": "The offline indexing of the document collection is accelerated by several optimizations:\n\n1. **Parallel GPU encoding** – using multiple GPUs to encode batches of documents simultaneously. [1]  \n2. **Per‑batch maximum sequence length** – capping the sequence length per batch to reduce tokenization and encoding time. [1]  \n3. **Length‑based bucketing** – sorting documents by length and batching comparable‑length documents to improve GPU utilization. [1]  \n4. **Multi‑core pre‑processing** – parallelizing BERT WordPiece tokenization across CPU cores. [1]  \n5. **Batching strategy** – processing documents in large groups (e.g., B = 100,000) and feeding smaller batches (b = 128) to the encoder. [1]  \n\nThese optimizations, individually and combined, are shown to significantly increase indexing throughput, reducing the offline cost to about three hours for MS MARCO. [2][3]",
+      "plan": "single",
+      "attempts": 1,
+      "citations": {
+        "abstained": false,
+        "claims": 7,
+        "cited_claims": 1,
+        "supported_claims": 1,
+        "invalid_citations": [],
+        "citation_coverage": 0.14285714285714285,
+        "citation_precision": 1.0
+      },
+      "judge": {
+        "correctness": 2,
+        "faithfulness": 2,
+        "reason": "The assistant's answer correctly identifies all key optimizations from the reference answer (multi-GPU, length-based bucketing, and CPU pre-processing) and is fully supported by the provided passages."
+      },
+      "usage": {
+        "calls": 1,
+        "cached_calls": 1,
+        "input_tokens": 1869,
+        "output_tokens": 224,
+        "judge_input_tokens": 1895,
+        "judge_output_tokens": 64
+      },
+      "latency_s": 0.064,
+      "sources": [
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            5,
+            5
+          ],
+          "section": "3.4 Offline Indexing: Computing & Storing Document Embeddings"
+        },
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            9,
+            9
+          ],
+          "section": "4.4 Ablation Studies"
+        },
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            9,
+            9
+          ],
+          "section": "4.5 Indexing Troughput & Footprint"
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            8,
+            8
+          ],
+          "section": "Tradeoff between performance and index sizes"
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            8,
+            8
+          ],
+          "section": "5.1 Efficiency: Retrieval Latency and Index Sizes"
+        }
+      ]
+    },
+    {
+      "id": "colbert-05",
+      "type": "results",
+      "question": "How much cheaper is the model than a standard BERT-base ranker for re-ranking?",
+      "metrics": {
+        "evidence_recall": 0.0,
+        "full_coverage": 0.0,
+        "abstained": 0.0,
+        "citation_coverage": 0.5,
+        "citation_precision": 1.0,
+        "correctness": 1.0,
+        "faithfulness": 1.0
+      },
+      "answer": "ColBERT is orders‑of‑magnitude cheaper than a standard BERT‑base ranker when re‑ranking.  At k = 10, BERT needs roughly 180× more FLOPs than ColBERT; at k = 1,000 the gap widens to about 13,900×, and at k = 2,000 it reaches roughly 23,000× [3].",
+      "plan": "single",
+      "attempts": 1,
+      "citations": {
+        "abstained": false,
+        "claims": 2,
+        "cited_claims": 1,
+        "supported_claims": 1,
+        "invalid_citations": [],
+        "citation_coverage": 0.5,
+        "citation_precision": 1.0
+      },
+      "judge": {
+        "correctness": 2,
+        "faithfulness": 2,
+        "reason": "The assistant correctly details the cost differences in FLOPs and latency compared to a standard BERT ranker, directly supported by the text."
+      },
+      "usage": {
+        "calls": 1,
+        "cached_calls": 1,
+        "input_tokens": 1805,
+        "output_tokens": 211,
+        "judge_input_tokens": 1730,
+        "judge_output_tokens": 51
+      },
+      "latency_s": 0.064,
+      "sources": [
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            5,
+            5
+          ],
+          "section": "3.5 Top-k Re-ranking with ColBERT"
+        },
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            1,
+            2
+          ],
+          "section": "1 INTRODUCTION"
+        },
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            8,
+            8
+          ],
+          "section": "4.2 Qality–Cost Tradeoff: Top-k Re-ranking"
+        },
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            7,
+            7
+          ],
+          "section": "4.2 Qality–Cost Tradeoff: Top-k Re-ranking"
+        },
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            3,
+            3
+          ],
+          "section": "2 RELATED WORK"
+        }
+      ]
+    },
+    {
+      "id": "colbert-07",
+      "type": "results",
+      "question": "How does shrinking the embedding dimension or precision change index size and quality?",
+      "metrics": {
+        "evidence_recall": 1.0,
+        "full_coverage": 1.0,
+        "abstained": 0.0,
+        "citation_coverage": 0.75,
+        "citation_precision": 0.3333333333333333,
+        "correctness": 1.0,
+        "faithfulness": 1.0
+      },
+      "answer": "Shrinking the embedding dimension or the precision (bytes per dimension) reduces the index size almost linearly while only slightly hurting retrieval quality. In Table 4, reducing the dimension from 128 m to 24 m and storing each value as 2‑byte floats cuts the space from 286 GiB to 27 GiB, a 90 % reduction, yet the MRR@10 drops from 34.9 % to 33.9 % (≈ 1 % loss) [5]. Similarly, using 4‑byte floats for 48‑dim vectors gives 54 GiB and 34.4 % MRR, and 128‑dim vectors with 2‑byte floats give 154 GiB and 36.0 % MRR, showing that lower precision and smaller dimensions yield substantial storage savings with minimal performance loss [5]. The paper notes that the embedding dimension has limited impact on query encoding efficiency but controls document space footprint, and that lower‑dimensional or lower‑precision embeddings can be used without major quality degradation [1].",
+      "plan": "single",
+      "attempts": 1,
+      "citations": {
+        "abstained": false,
+        "claims": 4,
+        "cited_claims": 3,
+        "supported_claims": 1,
+        "invalid_citations": [],
+        "citation_coverage": 0.75,
+        "citation_precision": 0.3333333333333333
+      },
+      "judge": {
+        "correctness": 2,
+        "faithfulness": 2,
+        "reason": "The assistant correctly details the index size and quality changes using specific data from Table 4 of the passage, matching the reference answer and fully supported by the text."
+      },
+      "usage": {
+        "calls": 1,
+        "cached_calls": 1,
+        "input_tokens": 1827,
+        "output_tokens": 264,
+        "judge_input_tokens": 1837,
+        "judge_output_tokens": 56
+      },
+      "latency_s": 0.053,
+      "sources": [
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            4,
+            4
+          ],
+          "section": "3.2 Qery & Document Encoders"
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            8,
+            8
+          ],
+          "section": "Tradeoff between performance and index sizes"
+        },
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            5,
+            5
+          ],
+          "section": "3.4 Offline Indexing: Computing & Storing Document Embeddings"
+        },
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            6,
+            7
+          ],
+          "section": "4.1 Methodology"
+        },
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            9,
+            9
+          ],
+          "section": "4.5 Indexing Troughput & Footprint"
+        }
+      ]
+    },
+    {
+      "id": "beir-01",
+      "type": "factual",
+      "question": "How many datasets does the benchmark contain and how many retrieval systems are evaluated?",
+      "metrics": {
+        "evidence_recall": 0.0,
+        "full_coverage": 0.0,
+        "abstained": 0.0,
+        "citation_coverage": 1.0,
+        "citation_precision": 1.0,
+        "correctness": 1.0,
+        "faithfulness": 1.0
+      },
+      "answer": "The BEIR benchmark contains 18 evaluation datasets and evaluates ten different retrieval systems. [3][4]",
+      "plan": "single",
+      "attempts": 1,
+      "citations": {
+        "abstained": false,
+        "claims": 1,
+        "cited_claims": 1,
+        "supported_claims": 1,
+        "invalid_citations": [],
+        "citation_coverage": 1.0,
+        "citation_precision": 1.0
+      },
+      "judge": {
+        "correctness": 2,
+        "faithfulness": 2,
+        "reason": "The assistant correctly stated that the benchmark contains 18 datasets and evaluates ten retrieval systems, which is supported by the passages and matches the reference answer."
+      },
+      "usage": {
+        "calls": 1,
+        "cached_calls": 1,
+        "input_tokens": 1300,
+        "output_tokens": 51,
+        "judge_input_tokens": 1204,
+        "judge_output_tokens": 54
+      },
+      "latency_s": 0.063,
+      "sources": [
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            4,
+            4
+          ],
+          "section": "3 The BEIR Benchmark"
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            1,
+            1
+          ],
+          "section": "1 Introduction"
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            17,
+            18
+          ],
+          "section": "D Zero-shot Evaluation Tasks"
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            9,
+            9
+          ],
+          "section": "7 Conclusions and Future Work"
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            3,
+            3
+          ],
+          "section": "3 The BEIR Benchmark"
+        }
+      ]
+    },
+    {
+      "id": "beir-03",
+      "type": "methodology",
+      "question": "What criteria guided the selection of tasks and datasets?",
+      "metrics": {
+        "evidence_recall": 0.0,
+        "full_coverage": 0.0,
+        "abstained": 0.0,
+        "citation_coverage": 0.3333333333333333,
+        "citation_precision": 1.0,
+        "correctness": 0.5,
+        "faithfulness": 1.0
+      },
+      "answer": "The selection of tasks and datasets was guided by the criteria described in Section 3 of the BEIR benchmark, which aimed to cover a balanced mixture of a wide range of tasks and datasets while avoiding over‑weighting any single task such as question‑answering. The benchmark includes 18 evaluation datasets spanning 9 heterogeneous tasks, all with short queries (single sentence or 2‑3 keywords) and a document corpus \\(T\\) and test queries \\(Q\\) for each dataset. Future datasets can be integrated easily, and the benchmark’s website hosts an actively maintained leaderboard for all datasets and models. [1][4]",
+      "plan": "single",
+      "attempts": 1,
+      "citations": {
+        "abstained": false,
+        "claims": 3,
+        "cited_claims": 1,
+        "supported_claims": 1,
+        "invalid_citations": [],
+        "citation_coverage": 0.3333333333333333,
+        "citation_precision": 1.0
+      },
+      "judge": {
+        "correctness": 1,
+        "faithfulness": 2,
+        "reason": "The assistant mentions the balance and avoidance of overweighting specific tasks as described in the passages, but misses the key facts of diversity (tasks and domains) and task difficulty specified in the reference answer."
+      },
+      "usage": {
+        "calls": 1,
+        "cached_calls": 1,
+        "input_tokens": 1299,
+        "output_tokens": 150,
+        "judge_input_tokens": 1310,
+        "judge_output_tokens": 63
+      },
+      "latency_s": 0.054,
+      "sources": [
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            17,
+            18
+          ],
+          "section": "D Zero-shot Evaluation Tasks"
+        },
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            6,
+            7
+          ],
+          "section": "4.1 TASKS AND DATASETS"
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            17,
+            17
+          ],
+          "section": "B Limitations of the BEIR Benchmark"
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            4,
+            4
+          ],
+          "section": "3 The BEIR Benchmark"
+        },
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            3,
+            3
+          ],
+          "section": "2 RELATED WORK"
+        }
+      ]
+    },
+    {
+      "id": "beir-05",
+      "type": "results",
+      "question": "Which model families generalize best out of distribution and on how many datasets do they beat BM25?",
+      "metrics": {
+        "evidence_recall": 1.0,
+        "full_coverage": 1.0,
+        "abstained": 0.0,
+        "citation_coverage": 1.0,
+        "citation_precision": 1.0,
+        "correctness": 1.0,
+        "faithfulness": 1.0
+      },
+      "answer": "The cross‑attentional re‑ranking model **BM25+CE** generalizes best, outperforming BM25 on 16 out of 18 BEIR datasets [2].  \nThe late‑interaction model **ColBERT** also generalizes well, beating BM25 on 9 out of 18 datasets [2].  \nThe dense retrieval model **TAS‑B** achieves strong zero‑shot performance, surpassing BM25 on 14 out of 18 datasets [2].  \nThe document‑expansion model **docT5query** outperforms BM25 on 11 out of 18 datasets, providing competitive results on the remaining ones [1].",
+      "plan": "single",
+      "attempts": 1,
+      "citations": {
+        "abstained": false,
+        "claims": 4,
+        "cited_claims": 4,
+        "supported_claims": 4,
+        "invalid_citations": [],
+        "citation_coverage": 1.0,
+        "citation_precision": 1.0
+      },
+      "judge": {
+        "correctness": 2,
+        "faithfulness": 2,
+        "reason": "The assistant correctly identifies the model families with the best out-of-distribution generalization and cites the exact number of datasets they beat BM25 on, all supported by the passages."
+      },
+      "usage": {
+        "calls": 1,
+        "cached_calls": 1,
+        "input_tokens": 2050,
+        "output_tokens": 212,
+        "judge_input_tokens": 1929,
+        "judge_output_tokens": 60
+      },
+      "latency_s": 0.078,
+      "sources": [
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            7,
+            7
+          ],
+          "section": "5 Results and Analysis"
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            7,
+            7
+          ],
+          "section": "4. Re-ranking and Late-Interaction models generalize well to out-of-distribution data. The"
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            6,
+            7
+          ],
+          "section": "5 Results and Analysis"
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            8,
+            8
+          ],
+          "section": "5.1 Efficiency: Retrieval Latency and Index Sizes"
+        },
+        {
+          "document": "dpr_karpukhin_2020.pdf",
+          "pages": [
+            6,
+            6
+          ],
+          "section": "5.2 Ablation Study on Model Training"
+        }
+      ]
+    },
+    {
+      "id": "beir-07",
+      "type": "results",
+      "question": "What does the annotation-selection-bias analysis on TREC-COVID reveal?",
+      "metrics": {
+        "evidence_recall": 1.0,
+        "full_coverage": 1.0,
+        "abstained": 0.0,
+        "citation_coverage": 0.3333333333333333,
+        "citation_precision": 1.0,
+        "correctness": 1.0,
+        "faithfulness": 1.0
+      },
+      "answer": "The annotation‑selection‑bias analysis on TREC‑COVID shows that the existing relevance pool is heavily biased toward lexical retrieval systems, leaving many top‑10 hits from dense retrieval models unjudged. After manually adding the missing “holes” (980 query‑document pairs), lexical methods (e.g., BM25, docT5query) improved only marginally, while dense methods (ANCE, ColBERT) gained 6.7 and 5.8 nDCG@10 points respectively, surpassing BM25. This demonstrates that the annotation pool’s lexical bias disadvantages non‑lexical approaches and that a more diverse pooling strategy is needed for fair evaluation. [1][2][3]",
+      "plan": "single",
+      "attempts": 1,
+      "citations": {
+        "abstained": false,
+        "claims": 3,
+        "cited_claims": 1,
+        "supported_claims": 1,
+        "invalid_citations": [],
+        "citation_coverage": 0.3333333333333333,
+        "citation_precision": 1.0
+      },
+      "judge": {
+        "correctness": 2,
+        "faithfulness": 2,
+        "reason": "The assistant correctly states all the key facts about the Hole@10 rates and performance improvements for dense versus lexical models, and all claims are fully supported by the provided passages."
+      },
+      "usage": {
+        "calls": 1,
+        "cached_calls": 0,
+        "input_tokens": 1637,
+        "output_tokens": 164,
+        "judge_input_tokens": 1676,
+        "judge_output_tokens": 59
+      },
+      "latency_s": 0.866,
+      "sources": [
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            9,
+            9
+          ],
+          "section": "6 Impact of Annotation Selection Bias"
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            9,
+            9
+          ],
+          "section": "6 Impact of Annotation Selection Bias"
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            8,
+            9
+          ],
+          "section": "6 Impact of Annotation Selection Bias"
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            16,
+            16
+          ],
+          "section": "Checklist"
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            9,
+            9
+          ],
+          "section": "7 Conclusions and Future Work"
+        }
+      ]
+    },
+    {
+      "id": "lost-01",
+      "type": "factual",
+      "question": "How is the multi-document question answering task built?",
+      "metrics": {
+        "evidence_recall": 1.0,
+        "full_coverage": 1.0,
+        "abstained": 0.0,
+        "citation_coverage": 0.3333333333333333,
+        "citation_precision": 1.0,
+        "correctness": 1.0,
+        "faithfulness": 1.0
+      },
+      "answer": "The multi‑document question answering task is constructed by selecting, for each query, one Wikipedia paragraph that contains the annotated answer and \\(k-1\\) distractor paragraphs that do not contain the answer. The distractors are retrieved with a system (Contriever fine‑tuned on MS‑MARCO) and ordered by decreasing relevance, while the answer paragraph is inserted at a controlled position in the input context. The input therefore consists of the question followed by \\(k\\) documents, exactly one of which holds the answer, and the task requires the model to locate and use that relevant paragraph to answer the question. [1]",
+      "plan": "single",
+      "attempts": 1,
+      "citations": {
+        "abstained": false,
+        "claims": 3,
+        "cited_claims": 1,
+        "supported_claims": 1,
+        "invalid_citations": [],
+        "citation_coverage": 0.3333333333333333,
+        "citation_precision": 1.0
+      },
+      "judge": {
+        "correctness": 2,
+        "faithfulness": 2,
+        "reason": "The assistant's answer accurately captures the key facts about how the task is built as stated in the reference and fully supported by the passages."
+      },
+      "usage": {
+        "calls": 1,
+        "cached_calls": 0,
+        "input_tokens": 1466,
+        "output_tokens": 142,
+        "judge_input_tokens": 1394,
+        "judge_output_tokens": 52
+      },
+      "latency_s": 0.699,
+      "sources": [
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            3,
+            3
+          ],
+          "section": "2.1 Experimental Setup"
+        },
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            3,
+            3
+          ],
+          "section": "2 Multi-Document Question Answering"
+        },
+        {
+          "document": "rag_lewis_2020.pdf",
+          "pages": [
+            18,
+            18
+          ],
+          "section": "D Further Details on Open-Domain QA"
+        },
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            4,
+            4
+          ],
+          "section": "2.1 Experimental Setup"
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            18,
+            18
+          ],
+          "section": "D.2 Open-domain Question Answering (QA)"
+        }
+      ]
+    },
+    {
+      "id": "lost-03",
+      "type": "results",
+      "question": "How did the models perform on the synthetic key-value retrieval task?",
+      "metrics": {
+        "evidence_recall": 1.0,
+        "full_coverage": 1.0,
+        "abstained": 0.0,
+        "citation_coverage": 0.8,
+        "citation_precision": 0.5,
+        "correctness": 1.0,
+        "faithfulness": 1.0
+      },
+      "answer": "The synthetic key‑value retrieval task showed that some models achieved near‑perfect accuracy across all tested context lengths, while others struggled, especially when the target key was located in the middle of the input. Claude‑1.3 and Claude‑1.3‑100K performed almost flawlessly regardless of context size or key position [3]. In contrast, GPT‑3.5‑Turbo, GPT‑3.5‑Turbo‑16K, and MPT‑30B‑Instruct had the lowest performance when the key appeared in the middle of the context, with accuracy dropping sharply for 140 or 300 key‑value pairs [3]. LongChat‑13B‑16K exhibited a different pattern: it performed better when the key was near the start but often generated code instead of the value when the key was in the middle [3]. Overall, performance was highest when the relevant information was at the very start or end of the context and degraded rapidly for middle positions [4].",
+      "plan": "single",
+      "attempts": 2,
+      "citations": {
+        "abstained": false,
+        "claims": 5,
+        "cited_claims": 4,
+        "supported_claims": 2,
+        "invalid_citations": [],
+        "citation_coverage": 0.8,
+        "citation_precision": 0.5
+      },
+      "judge": {
+        "correctness": 2,
+        "faithfulness": 2,
+        "reason": "The assistant's answer states all the key facts accurately matching the reference and is fully supported by the provided passages."
+      },
+      "usage": {
+        "calls": 2,
+        "cached_calls": 1,
+        "input_tokens": 3393,
+        "output_tokens": 410,
+        "judge_input_tokens": 1770,
+        "judge_output_tokens": 47
+      },
+      "latency_s": 0.611,
+      "sources": [
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            6,
+            6
+          ],
+          "section": "3.1 Experimental Setup"
+        },
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            2,
+            2
+          ],
+          "section": "1 Introduction"
+        },
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            6,
+            7
+          ],
+          "section": "3.2 Results and Discussion"
+        },
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            7,
+            7
+          ],
+          "section": "3.2 Results and Discussion"
+        },
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            6,
+            6
+          ],
+          "section": "3 How Well Can Language Models Retrieve From Input Contexts?"
+        }
+      ]
+    },
+    {
+      "id": "lost-05",
+      "type": "methodology",
+      "question": "Why might placing the query after the documents hurt decoder-only models?",
+      "metrics": {
+        "evidence_recall": 1.0,
+        "full_coverage": 1.0,
+        "abstained": 0.0,
+        "citation_coverage": 0.3333333333333333,
+        "citation_precision": 1.0,
+        "correctness": 1.0,
+        "faithfulness": 1.0
+      },
+      "answer": "Placing the query after the documents hurts decoder‑only models because, unlike encoder‑decoder models, they can only attend to tokens that appear before the current decoding step. When the query is positioned at the end of the input, decoder‑only models cannot use the query to contextualize the preceding documents during encoding, so the relevant information remains un‑attended to and the model struggles to retrieve it. This limitation is noted in the experimental setup, where decoder‑only models cannot attend to query tokens when the query appears after the data [2].",
+      "plan": "single",
+      "attempts": 1,
+      "citations": {
+        "abstained": false,
+        "claims": 3,
+        "cited_claims": 1,
+        "supported_claims": 1,
+        "invalid_citations": [],
+        "citation_coverage": 0.3333333333333333,
+        "citation_precision": 1.0
+      },
+      "judge": {
+        "correctness": 2,
+        "faithfulness": 2,
+        "reason": "The assistant correctly explains that decoder-only models cannot attend to query tokens when contextualizing documents because the query appears only at the end, which is fully supported by the reference answer and passages."
+      },
+      "usage": {
+        "calls": 1,
+        "cached_calls": 0,
+        "input_tokens": 1638,
+        "output_tokens": 149,
+        "judge_input_tokens": 1664,
+        "judge_output_tokens": 62
+      },
+      "latency_s": 2.455,
+      "sources": [
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            8,
+            8
+          ],
+          "section": "4.2 Effect of Query-Aware Contextualization"
+        },
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            7,
+            8
+          ],
+          "section": "4.2 Effect of Query-Aware Contextualization"
+        },
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            2,
+            2
+          ],
+          "section": "1 Introduction"
+        },
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            4,
+            4
+          ],
+          "section": "2.1 Experimental Setup"
+        },
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            7,
+            7
+          ],
+          "section": "3.2 Results and Discussion"
+        }
+      ]
+    },
+    {
+      "id": "lost-07",
+      "type": "results",
+      "question": "In the open-domain QA case study, how does reader accuracy relate to retriever recall as more documents are used?",
+      "metrics": {
+        "evidence_recall": 1.0,
+        "full_coverage": 1.0,
+        "abstained": 0.0,
+        "citation_coverage": 0.5,
+        "citation_precision": 1.0,
+        "correctness": 1.0,
+        "faithfulness": 1.0
+      },
+      "answer": "In the open‑domain QA case study, reader accuracy rises only modestly as more documents are retrieved, while retriever recall continues to improve. The authors find that model performance saturates long before retriever recall does, with using 50 documents instead of 20 yielding only about a 1.5 % gain for GPT‑3.5‑Turbo and ~1 % for Claude‑1.3 [1][3].",
+      "plan": "single",
+      "attempts": 1,
+      "citations": {
+        "abstained": false,
+        "claims": 2,
+        "cited_claims": 1,
+        "supported_claims": 1,
+        "invalid_citations": [],
+        "citation_coverage": 0.5,
+        "citation_precision": 1.0
+      },
+      "judge": {
+        "correctness": 2,
+        "faithfulness": 2,
+        "reason": "The assistant correctly states that reader performance saturates far before retriever recall and is fully supported by the text."
+      },
+      "usage": {
+        "calls": 1,
+        "cached_calls": 1,
+        "input_tokens": 1714,
+        "output_tokens": 110,
+        "judge_input_tokens": 1617,
+        "judge_output_tokens": 53
+      },
+      "latency_s": 0.12,
+      "sources": [
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            9,
+            10
+          ],
+          "section": "5 Is More Context Is Always Better? A Case Study With Open-Domain QA"
+        },
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            9,
+            10
+          ],
+          "section": "5 Is More Context Is Always Better? A Case Study With Open-Domain QA"
+        },
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            2,
+            3
+          ],
+          "section": "1 Introduction"
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            20,
+            21
+          ],
+          "section": "G Capped Recall@k Score"
+        },
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            11,
+            11
+          ],
+          "section": "7 Conclusion"
+        }
+      ]
+    },
+    {
+      "id": "selfrag-01",
+      "type": "factual",
+      "question": "What are reflection tokens and what are they used for?",
+      "metrics": {
+        "evidence_recall": 0.0,
+        "full_coverage": 0.0,
+        "abstained": 0.0,
+        "citation_coverage": 0.6666666666666666,
+        "citation_precision": 1.0,
+        "correctness": 1.0,
+        "faithfulness": 1.0
+      },
+      "answer": "Reflection tokens are special tokens that a language model (LM) predicts as part of its next‑token output. They encode the model’s self‑assessment of the generated text, indicating whether the model believes it needs to retrieve external knowledge (Retrieve), whether the retrieved evidence is relevant (ISREL), and whether the output is fully, partially, or not supported by that evidence (ISSUP) [2][4]. These tokens are inserted during training by a critic model and later generated by the LM itself, allowing the model to reflect on each segment and provide citations or evidence for its claims, thereby facilitating easier fact verification and control over factuality [4].",
+      "plan": "single",
+      "attempts": 1,
+      "citations": {
+        "abstained": false,
+        "claims": 3,
+        "cited_claims": 2,
+        "supported_claims": 2,
+        "invalid_citations": [],
+        "citation_coverage": 0.6666666666666666,
+        "citation_precision": 1.0
+      },
+      "judge": {
+        "correctness": 2,
+        "faithfulness": 2,
+        "reason": "The assistant's answer is fully correct according to the reference and well-supported by the provided passages."
+      },
+      "usage": {
+        "calls": 1,
+        "cached_calls": 0,
+        "input_tokens": 1697,
+        "output_tokens": 155,
+        "judge_input_tokens": 1635,
+        "judge_output_tokens": 45
+      },
+      "latency_s": 0.7,
+      "sources": [
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            4,
+            4
+          ],
+          "section": "3.1 PROBLEM FORMALIZATION AND OVERVIEW"
+        },
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            17,
+            17
+          ],
+          "section": "D Full List of Instructions and Demonstrations for GPT-4 21"
+        },
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            5,
+            5
+          ],
+          "section": "3.2.1 TRAINING THE CRITIC MODEL"
+        },
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            2,
+            2
+          ],
+          "section": "1 INTRODUCTION"
+        },
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            21,
+            21
+          ],
+          "section": "D Full List of Instructions and Demonstrations for GPT-4 21"
+        }
+      ]
+    },
+    {
+      "id": "selfrag-03",
+      "type": "methodology",
+      "question": "How is the training data for the critic model collected?",
+      "metrics": {
+        "evidence_recall": 0.0,
+        "full_coverage": 0.0,
+        "abstained": 0.0,
+        "citation_coverage": 0.25,
+        "citation_precision": 1.0,
+        "correctness": 1.0,
+        "faithfulness": 1.0
+      },
+      "answer": "The critic model is trained on data collected by prompting GPT‑4 to produce a reflection token for each input‑output pair. Specifically, the process starts with a set of supervised input‑output examples \\((x, y)\\). For each pair, GPT‑4 is prompted to generate a reflection token \\(r\\) that indicates whether the model’s output is supported, needs retrieval, etc. The resulting triples \\((x, y, r)\\) are added to a dataset \\(D_{\\text{critic}}\\), which is then used to fine‑tune the critic by maximizing the likelihood of predicting \\(r\\) given \\((x, y)\\) [1][2].",
+      "plan": "single",
+      "attempts": 1,
+      "citations": {
+        "abstained": false,
+        "claims": 4,
+        "cited_claims": 1,
+        "supported_claims": 1,
+        "invalid_citations": [],
+        "citation_coverage": 0.25,
+        "citation_precision": 1.0
+      },
+      "judge": {
+        "correctness": 2,
+        "faithfulness": 2,
+        "reason": "The assistant correctly states that GPT-4 is used to produce the supervision/reflection tokens for the critic training data, which is fully supported by the provided passages."
+      },
+      "usage": {
+        "calls": 1,
+        "cached_calls": 0,
+        "input_tokens": 1504,
+        "output_tokens": 163,
+        "judge_input_tokens": 1493,
+        "judge_output_tokens": 56
+      },
+      "latency_s": 0.821,
+      "sources": [
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            5,
+            5
+          ],
+          "section": "3.2.1 TRAINING THE CRITIC MODEL"
+        },
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            17,
+            18
+          ],
+          "section": "D Full List of Instructions and Demonstrations for GPT-4 21"
+        },
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            4,
+            4
+          ],
+          "section": "3.2 SELF-RAG TRAINING"
+        },
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            18,
+            19
+          ],
+          "section": "D Full List of Instructions and Demonstrations for GPT-4 21"
+        },
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            2,
+            2
+          ],
+          "section": "1 INTRODUCTION"
+        }
+      ]
+    },
+    {
+      "id": "selfrag-05",
+      "type": "methodology",
+      "question": "How are candidate continuations scored during decoding?",
+      "metrics": {
+        "evidence_recall": 1.0,
+        "full_coverage": 1.0,
+        "abstained": 0.0,
+        "citation_coverage": 0.25,
+        "citation_precision": 1.0,
+        "correctness": 1.0,
+        "faithfulness": 1.0
+      },
+      "answer": "Candidate continuations are scored by combining the raw generation probability of the segment with a linear‑weighted sum of “critique” scores. For a segment \\(y_t\\) and passage \\(d\\) the score is  \n\n\\[\nf(y_t,d,\\text{Critique}) = p(y_t|x,d,y_{<t}) + S(\\text{Critique}) \\tag{3}\n\\]\n\nwhere the critique score is  \n\n\\[\nS(\\text{Critique}) = \\sum_{G\\in\\{ \\text{ISREL},\\text{ISSUP},\\text{ISUSE}\\}} w_G\\, s_{G,t} \\tag{4}\n\\]\n\nand each \\(s_{G,t}\\) is the normalized probability of the most desirable reflection token for that critique type (e.g., \\(p(\\text{ISREL}= \\text{Relevant})\\)) [1][5]. The weights \\(w_G\\) are hyper‑parameters that can be tuned at inference time. The segment‑level beam search then selects the top‑\\(B\\) continuations based on these scores and returns the best overall sequence.",
+      "plan": "single",
+      "attempts": 1,
+      "citations": {
+        "abstained": false,
+        "claims": 4,
+        "cited_claims": 1,
+        "supported_claims": 1,
+        "invalid_citations": [],
+        "citation_coverage": 0.25,
+        "citation_precision": 1.0
+      },
+      "judge": {
+        "correctness": 2,
+        "faithfulness": 2,
+        "reason": "The assistant's answer correctly and faithfully explains how candidate continuations are scored using generation probability and a linear weighted sum of normalized critique-token probabilities, matching both the reference answer and the provided passages."
+      },
+      "usage": {
+        "calls": 1,
+        "cached_calls": 1,
+        "input_tokens": 1781,
+        "output_tokens": 259,
+        "judge_input_tokens": 1902,
+        "judge_output_tokens": 64
+      },
+      "latency_s": 0.358,
+      "sources": [
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            6,
+            6
+          ],
+          "section": "3.3 SELF-RAG INFERENCE"
+        },
+        {
+          "document": "rag_lewis_2020.pdf",
+          "pages": [
+            4,
+            4
+          ],
+          "section": "2.5 Decoding"
+        },
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            18,
+            19
+          ],
+          "section": "D Full List of Instructions and Demonstrations for GPT-4 21"
+        },
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            2,
+            2
+          ],
+          "section": "1 Introduction"
+        },
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            6,
+            6
+          ],
+          "section": "3.3 SELF-RAG INFERENCE"
+        }
+      ]
+    },
+    {
+      "id": "selfrag-07",
+      "type": "results",
+      "question": "Which ablations were run to find out what matters?",
+      "metrics": {
+        "evidence_recall": 1.0,
+        "full_coverage": 1.0,
+        "abstained": 0.0,
+        "citation_coverage": 0.5,
+        "citation_precision": 1.0,
+        "correctness": 1.0,
+        "faithfulness": 1.0
+      },
+      "answer": "The authors ran ablation studies to determine which components matter. They evaluated training‑time ablations (e.g., “No Retriever” and “No Critic” models that omit retrieval or critique) and inference‑time ablations (e.g., disabling retrieval, using a hard “Retrieve top 1” strategy, removing the ISSUP score during beam search) across three datasets (PopQA, PubHealth, ASQA) [1][4].",
+      "plan": "single",
+      "attempts": 1,
+      "citations": {
+        "abstained": false,
+        "claims": 2,
+        "cited_claims": 1,
+        "supported_claims": 1,
+        "invalid_citations": [],
+        "citation_coverage": 0.5,
+        "citation_precision": 1.0
+      },
+      "judge": {
+        "correctness": 2,
+        "faithfulness": 2,
+        "reason": "The assistant's answer correctly identifies all the training and inference ablations mentioned in the reference answer and is fully supported by the passages."
+      },
+      "usage": {
+        "calls": 1,
+        "cached_calls": 0,
+        "input_tokens": 1500,
+        "output_tokens": 114,
+        "judge_input_tokens": 1449,
+        "judge_output_tokens": 51
+      },
+      "latency_s": 10.93,
+      "sources": [
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            9,
+            9
+          ],
+          "section": "5.2 ANALYSIS"
+        },
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            14,
+            14
+          ],
+          "section": "B Random Distractors in Multi-Document QA"
+        },
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            29,
+            29
+          ],
+          "section": "Instructions"
+        },
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            9,
+            9
+          ],
+          "section": "5.2 ANALYSIS"
+        },
+        {
+          "document": "rag_lewis_2020.pdf",
+          "pages": [
+            7,
+            7
+          ],
+          "section": "4.5 Additional Results"
+        }
+      ]
+    },
+    {
+      "id": "cross-01",
+      "type": "comparison",
+      "question": "How do the dense passage retriever and the late-interaction ranker each achieve efficient retrieval?",
+      "metrics": {
+        "evidence_recall": 0.0,
+        "full_coverage": 0.0,
+        "abstained": 1.0,
+        "correctness": 0.0,
+        "faithfulness": 1.0
+      },
+      "answer": "The provided papers do not contain enough information to answer.",
+      "plan": "single",
+      "attempts": 1,
+      "citations": {
+        "abstained": true,
+        "claims": 0,
+        "cited_claims": 0,
+        "supported_claims": 0,
+        "invalid_citations": [],
+        "citation_coverage": null,
+        "citation_precision": null
+      },
+      "judge": {
+        "correctness": 0,
+        "faithfulness": 2,
+        "reason": "The provided passages do not contain information about the dense passage retriever (DPR) or its FAISS index, making the assistant's statement that the passages lack enough information faithful to the provided text."
+      },
+      "usage": {
+        "calls": 1,
+        "cached_calls": 0,
+        "input_tokens": 1352,
+        "output_tokens": 65,
+        "judge_input_tokens": 1393,
+        "judge_output_tokens": 64
+      },
+      "latency_s": 9.889,
+      "sources": [
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            6,
+            6
+          ],
+          "section": "4 EXPERIMENTAL EVALUATION"
+        },
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            1,
+            1
+          ],
+          "section": "1 INTRODUCTION"
+        },
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            4,
+            4
+          ],
+          "section": "3.1 Architecture"
+        },
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            2,
+            2
+          ],
+          "section": "1 INTRODUCTION"
+        },
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            9,
+            9
+          ],
+          "section": "4.4 Ablation Studies"
+        }
+      ]
+    },
+    {
+      "id": "cross-03",
+      "type": "comparison",
+      "question": "How do the retrieval-augmented generation model and the self-reflective model differ in when they retrieve?",
+      "metrics": {
+        "evidence_recall": 0.0,
+        "full_coverage": 0.0,
+        "abstained": 0.0,
+        "citation_coverage": 0.6666666666666666,
+        "citation_precision": 0.5,
+        "correctness": 1.0,
+        "faithfulness": 1.0
+      },
+      "answer": "The conventional RAG model retrieves a fixed set of passages at the start of generation and then uses them throughout the output, regardless of whether the model needs them at each step. In contrast, SELF‑RAG learns to retrieve on‑demand: it first decides whether additional evidence is needed for the current generation step, emits a retrieval token if so, and then retrieves passages only when the model predicts that they will improve factuality or quality [1][3]. This adaptive retrieval allows SELF‑RAG to avoid unnecessary or irrelevant passages that can hurt versatility, whereas standard RAG retrieves indiscriminately [1].",
+      "plan": "single",
+      "attempts": 1,
+      "citations": {
+        "abstained": false,
+        "claims": 3,
+        "cited_claims": 2,
+        "supported_claims": 1,
+        "invalid_citations": [],
+        "citation_coverage": 0.6666666666666666,
+        "citation_precision": 0.5
+      },
+      "judge": {
+        "correctness": 2,
+        "faithfulness": 2,
+        "reason": "The assistant's answer correctly contrasts standard RAG's fixed/indiscriminate retrieval with SELF-RAG's adaptive, on-demand retrieval using retrieval tokens, and all claims are fully supported by the provided passages."
+      },
+      "usage": {
+        "calls": 1,
+        "cached_calls": 1,
+        "input_tokens": 1753,
+        "output_tokens": 137,
+        "judge_input_tokens": 1684,
+        "judge_output_tokens": 70
+      },
+      "latency_s": 0.088,
+      "sources": [
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            1,
+            1
+          ],
+          "section": "1 INTRODUCTION"
+        },
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            1,
+            1
+          ],
+          "section": "ABSTRACT"
+        },
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            1,
+            2
+          ],
+          "section": "1 INTRODUCTION"
+        },
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            2,
+            2
+          ],
+          "section": "1 INTRODUCTION"
+        },
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            2,
+            3
+          ],
+          "section": "2 RELATED WORK"
+        }
+      ]
+    },
+    {
+      "id": "cross-05",
+      "type": "comparison",
+      "question": "What do the late-interaction ranker paper and the heterogeneous benchmark report about the cost of late interaction?",
+      "metrics": {
+        "evidence_recall": 0.5,
+        "full_coverage": 0.0,
+        "abstained": 0.0,
+        "citation_coverage": 1.0,
+        "citation_precision": 1.0,
+        "correctness": 1.0,
+        "faithfulness": 1.0
+      },
+      "answer": "The late‑interaction paper states that the cost of a ColBERT‑style ranker is dominated by the pre‑computed embeddings that must be gathered and transferred; feeding BERT a single short query sequence makes the ranking step very cheap and it scales well with the number of documents ranked [4].  \nThe heterogeneous benchmark (BEIR) reports that late‑interaction models such as ColBERT incur high inference latency (≈ 350 ms on a single Tesla V100) and large index sizes (≈ 20 GB), whereas dense retrievers are 20–30× faster (< 20 ms) and use far less memory [3].",
+      "plan": "single",
+      "attempts": 1,
+      "citations": {
+        "abstained": false,
+        "claims": 2,
+        "cited_claims": 2,
+        "supported_claims": 2,
+        "invalid_citations": [],
+        "citation_coverage": 1.0,
+        "citation_precision": 1.0
+      },
+      "judge": {
+        "correctness": 2,
+        "faithfulness": 2,
+        "reason": "The assistant correctly captures both the cost advantages/mechanisms discussed in the late-interaction paper and the latency and index size metrics reported in the heterogeneous benchmark (BEIR) as supported by the text."
+      },
+      "usage": {
+        "calls": 1,
+        "cached_calls": 0,
+        "input_tokens": 1856,
+        "output_tokens": 215,
+        "judge_input_tokens": 1847,
+        "judge_output_tokens": 64
+      },
+      "latency_s": 6.974,
+      "sources": [
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            1,
+            2
+          ],
+          "section": "1 INTRODUCTION"
+        },
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            7,
+            7
+          ],
+          "section": "4.2 Qality–Cost Tradeoff: Top-k Re-ranking"
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            8,
+            8
+          ],
+          "section": "5.1 Efficiency: Retrieval Latency and Index Sizes"
+        },
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            5,
+            5
+          ],
+          "section": "3.5 Top-k Re-ranking with ColBERT"
+        },
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            2,
+            2
+          ],
+          "section": "1 INTRODUCTION"
+        }
+      ]
+    },
+    {
+      "id": "cross-07",
+      "type": "comparison",
+      "question": "What failure of naive retrieval augmentation do the self-reflective paper and the long-context paper each identify?",
+      "metrics": {
+        "evidence_recall": 1.0,
+        "full_coverage": 1.0,
+        "abstained": 0.0,
+        "citation_coverage": 1.0,
+        "citation_precision": 1.0,
+        "correctness": 1.0,
+        "faithfulness": 1.0
+      },
+      "answer": "The SELF‑RAG paper points out that naïvely retrieving and feeding a fixed number of passages—regardless of whether retrieval is needed or whether the passages are relevant—reduces the model’s versatility and can lead to unhelpful responses [2].  \nThe long‑context paper shows that language models’ performance drops markedly when the relevant information is located in the middle of a long input context, indicating a failure to robustly use information that is not at the beginning or end of the context [5].",
+      "plan": "single",
+      "attempts": 1,
+      "citations": {
+        "abstained": false,
+        "claims": 2,
+        "cited_claims": 2,
+        "supported_claims": 2,
+        "invalid_citations": [],
+        "citation_coverage": 1.0,
+        "citation_precision": 1.0
+      },
+      "judge": {
+        "correctness": 2,
+        "faithfulness": 2,
+        "reason": "The assistant's answer correctly identifies both failures as described in the passages and reference answer."
+      },
+      "usage": {
+        "calls": 1,
+        "cached_calls": 0,
+        "input_tokens": 1664,
+        "output_tokens": 173,
+        "judge_input_tokens": 1663,
+        "judge_output_tokens": 42
+      },
+      "latency_s": 7.856,
+      "sources": [
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            9,
+            9
+          ],
+          "section": "5.2 ANALYSIS"
+        },
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            1,
+            1
+          ],
+          "section": "ABSTRACT"
+        },
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            9,
+            9
+          ],
+          "section": "5.1 MAIN RESULTS"
+        },
+        {
+          "document": "self_rag_asai_2023.pdf",
+          "pages": [
+            9,
+            9
+          ],
+          "section": "5.2 ANALYSIS"
+        },
+        {
+          "document": "lost_in_middle_2023.pdf",
+          "pages": [
+            1,
+            1
+          ],
+          "section": "Abstract"
+        }
+      ]
+    },
+    {
+      "id": "cross-09",
+      "type": "comparison",
+      "question": "Which evaluation metrics do the DPR, ColBERT and BEIR papers use to measure retrieval quality?",
+      "metrics": {
+        "evidence_recall": 0.3333333333333333,
+        "full_coverage": 0.0,
+        "abstained": 0.0,
+        "citation_coverage": 1.0,
+        "citation_precision": 1.0,
+        "correctness": 0.5,
+        "faithfulness": 1.0
+      },
+      "answer": "The ColBERT paper reports retrieval quality using the MRR@10 metric on its validation and evaluation sets [3]. The BEIR benchmark evaluates all its retrieval tasks with the Normalised Cumulative Discount Gain at rank 10, nDCG@10, to provide a single comparable metric across datasets [5].",
+      "plan": "single",
+      "attempts": 2,
+      "citations": {
+        "abstained": false,
+        "claims": 2,
+        "cited_claims": 2,
+        "supported_claims": 2,
+        "invalid_citations": [],
+        "citation_coverage": 1.0,
+        "citation_precision": 1.0
+      },
+      "judge": {
+        "correctness": 1,
+        "faithfulness": 2,
+        "reason": "The assistant's answer correctly identifies metrics for ColBERT and BEIR based on the text, but misses the retrieval metric for DPR, which is not mentioned in the provided passages."
+      },
+      "usage": {
+        "calls": 2,
+        "cached_calls": 1,
+        "input_tokens": 2253,
+        "output_tokens": 241,
+        "judge_input_tokens": 1127,
+        "judge_output_tokens": 60
+      },
+      "latency_s": 3.715,
+      "sources": [
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            17,
+            18
+          ],
+          "section": "D Zero-shot Evaluation Tasks"
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            17,
+            17
+          ],
+          "section": "A Complementing Information"
+        },
+        {
+          "document": "colbert_khattab_2020.pdf",
+          "pages": [
+            7,
+            7
+          ],
+          "section": "4.2 Qality–Cost Tradeoff: Top-k Re-ranking"
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            19,
+            19
+          ],
+          "section": "D.8 Citation Prediction"
+        },
+        {
+          "document": "beir_thakur_2021.pdf",
+          "pages": [
+            5,
+            5
+          ],
+          "section": "3.3 Evaluation Metric"
+        }
+      ]
+    }
+  ],
+  "name": "agent_plain",
+  "split": "dev",
+  "use_planner": false,
+  "generator_model": "openai/gpt-oss-20b",
+  "judge_model": "gemini-3.5-flash-lite",
+  "environment": {
+    "timestamp": "2026-12-30T19:49:13+00:00",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.10.11"
+  }
+}

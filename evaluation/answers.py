@@ -38,10 +38,10 @@ Passages the assistant was allowed to use:
 
 Assistant's answer: {answer}
 
-Score two things:
-- correctness: 2 = states the same key facts as the reference, 1 = partly correct or incomplete, 0 = wrong or no answer
-- faithfulness: 2 = every claim is supported by the passages, 1 = some claims are unsupported, 0 = mostly unsupported or invented
-Return {{"correctness": 0, "faithfulness": 0, "reason": "<one sentence>"}} with your scores."""
+Score two things, judging each against only the stated source:
+- correctness (compare with the reference answer ONLY): 2 = states the same key facts as the reference, 1 = partly correct or incomplete, 0 = wrong or no answer
+- faithfulness (compare with the passages ONLY, not the reference answer): 2 = every claim is supported by the passages, 1 = some claims are unsupported by the passages, 0 = mostly unsupported or invented. Extra accurate detail beyond the reference does not lower faithfulness if the passages support it, and naming the paper a passage comes from is not unfaithful. If the passages lack the answer and the assistant says so, faithfulness is 2.
+Return {{"correctness": 0, "faithfulness": 0, "reason": "<one sentence naming the missing facts or the unsupported claims>"}} with your scores."""
 
 METRICS = ["evidence_recall", "full_coverage", "abstained", "citation_coverage", "citation_precision",
            "correctness", "faithfulness"]

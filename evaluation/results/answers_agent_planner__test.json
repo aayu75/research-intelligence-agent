@@ -34,14 +34,14 @@
     },
     "correctness": {
       "mean": 0.8703703703703703,
-      "ci_lo": 0.7592592592592593,
+      "ci_lo": 0.7407407407407407,
       "ci_hi": 0.9629629629629629,
       "n": 27
     },
     "faithfulness": {
-      "mean": 0.8703703703703703,
-      "ci_lo": 0.7777777777777778,
-      "ci_hi": 0.9444444444444444,
+      "mean": 0.9074074074074074,
+      "ci_lo": 0.8333333333333334,
+      "ci_hi": 0.9814814814814815,
       "n": 27
     }
   },
@@ -49,7 +49,7 @@
     "comparison": {
       "n": 4,
       "evidence_recall": 0.20833333333333331,
-      "correctness": 0.75
+      "correctness": 0.875
     },
     "factual": {
       "n": 4,
@@ -69,19 +69,19 @@
     "results": {
       "n": 9,
       "evidence_recall": 0.4444444444444444,
-      "correctness": 0.7777777777777778
+      "correctness": 0.7222222222222222
     }
   },
   "usage": {
     "mean_llm_calls": 2.1481481481481484,
     "mean_input_tokens": 2666.6666666666665,
     "mean_output_tokens": 343.55555555555554,
-    "mean_judge_tokens": 1936.2962962962963
+    "mean_judge_tokens": 2016.3333333333333
   },
   "latency_s": {
-    "mean": 0.449074074074074,
-    "p50": 0.134,
-    "p95": 0.549
+    "mean": 0.19722222222222227,
+    "p50": 0.141,
+    "p95": 0.539
   },
   "per_question": [
     {
@@ -112,17 +112,17 @@
       "judge": {
         "correctness": 2,
         "faithfulness": 2,
-        "reason": "The assistant correctly identifies the three types of negative passages used to train the encoder and specifies which combination worked best, supported directly by the provided text."
+        "reason": "The assistant correctly identified the three kinds of negative passages and the best-performing combination, and all claims are fully supported by the provided text."
       },
       "usage": {
         "calls": 2,
         "cached_calls": 2,
         "input_tokens": 2863,
         "output_tokens": 280,
-        "judge_input_tokens": 2264,
-        "judge_output_tokens": 53
+        "judge_input_tokens": 2348,
+        "judge_output_tokens": 52
       },
-      "latency_s": 0.473,
+      "latency_s": 0.262,
       "sources": [
         {
           "document": "dpr_karpukhin_2020.pdf",
@@ -218,17 +218,17 @@
       "judge": {
         "correctness": 2,
         "faithfulness": 2,
-        "reason": "The assistant accurately provides the processing speeds for both the dense retriever (995.0 questions per second) and BM25 (23.7 questions per second per CPU thread) based on the text."
+        "reason": "The assistant correctly states that DPR processes 995.0 questions per second and BM25 processes 23.7 questions per second per CPU thread, which is fully supported by the passages."
       },
       "usage": {
         "calls": 2,
         "cached_calls": 2,
         "input_tokens": 2470,
         "output_tokens": 255,
-        "judge_input_tokens": 1917,
-        "judge_output_tokens": 67
+        "judge_input_tokens": 2001,
+        "judge_output_tokens": 65
       },
-      "latency_s": 0.087,
+      "latency_s": 0.141,
       "sources": [
         {
           "document": "dpr_karpukhin_2020.pdf",
@@ -291,7 +291,7 @@
         "citation_coverage": 0.25,
         "citation_precision": 1.0,
         "correctness": 1.0,
-        "faithfulness": 0.5
+        "faithfulness": 1.0
       },
       "answer": "The papers compared several similarity functions and training losses:\n\n* **Dense Retrieval (DPR)** – The authors tested dot‑product, cosine, and Euclidean L2 distance as decomposable similarity functions. They found that L2 and dot‑product performed comparably and both outperformed cosine. They also compared negative‑log‑likelihood (used with the InfoNCE loss) to triplet loss, reporting that triplet loss did not significantly affect results. [7]\n\n* **ColBERT** – The passage does not report a comparison of similarity functions or training losses; it focuses on re‑ranking performance and component analysis. [6]",
       "plan": "comparison",
@@ -307,18 +307,18 @@
       },
       "judge": {
         "correctness": 2,
-        "faithfulness": 1,
-        "reason": "The correctness is 2 as it captures all key facts from the reference answer, but faithfulness is 1 because it attributes the findings to DPR while the provided passages do not explicitly name DPR in that context."
+        "faithfulness": 2,
+        "reason": "The assistant's answer accurately captures the similarity functions and training losses compared and states whether the choice mattered, matching both the reference answer and the provided passages."
       },
       "usage": {
         "calls": 2,
         "cached_calls": 2,
         "input_tokens": 2382,
         "output_tokens": 455,
-        "judge_input_tokens": 1922,
-        "judge_output_tokens": 65
+        "judge_input_tokens": 2006,
+        "judge_output_tokens": 55
       },
-      "latency_s": 0.208,
+      "latency_s": 0.506,
       "sources": [
         {
           "document": "beir_thakur_2021.pdf",
@@ -414,17 +414,17 @@
       "judge": {
         "correctness": 2,
         "faithfulness": 2,
-        "reason": "The assistant's answer accurately captures the paper's conclusion regarding the replacement of sparse retrieval with dense retrieval, matching the reference answer and being fully supported by the provided passages."
+        "reason": "The assistant's answer correctly matches the reference answer and is fully supported by the provided passages."
       },
       "usage": {
         "calls": 2,
         "cached_calls": 2,
         "input_tokens": 1949,
         "output_tokens": 98,
-        "judge_input_tokens": 1372,
-        "judge_output_tokens": 59
+        "judge_input_tokens": 1456,
+        "judge_output_tokens": 43
       },
-      "latency_s": 0.036,
+      "latency_s": 0.05,
       "sources": [
         {
           "document": "dpr_karpukhin_2020.pdf",
@@ -496,17 +496,17 @@
       "judge": {
         "correctness": 2,
         "faithfulness": 2,
-        "reason": "The assistant correctly identified the generator model as BART-large and stated it has 400 million parameters, which is fully supported by the text."
+        "reason": "The assistant correctly identifies the generator model as BART-large with 400 million parameters, and all claims are fully supported by the provided passages."
       },
       "usage": {
         "calls": 3,
         "cached_calls": 3,
         "input_tokens": 2876,
         "output_tokens": 232,
-        "judge_input_tokens": 1081,
+        "judge_input_tokens": 1165,
         "judge_output_tokens": 54
       },
-      "latency_s": 0.086,
+      "latency_s": 0.056,
       "sources": [
         {
           "document": "rag_lewis_2020.pdf",
@@ -578,17 +578,17 @@
       "judge": {
         "correctness": 2,
         "faithfulness": 2,
-        "reason": "The assistant's answer accurately captures that the model sets a new state of the art without needing an extractive reader or re-ranker, and all statements are fully supported by the provided passages."
+        "reason": "The assistant's answer correctly conveys that the model sets a new state-of-the-art on open-domain QA without a re-ranker or extractive reader, and every statement is supported by the provided passages."
       },
       "usage": {
         "calls": 2,
         "cached_calls": 2,
         "input_tokens": 2668,
         "output_tokens": 414,
-        "judge_input_tokens": 2027,
-        "judge_output_tokens": 63
+        "judge_input_tokens": 2111,
+        "judge_output_tokens": 69
       },
-      "latency_s": 0.216,
+      "latency_s": 0.175,
       "sources": [
         {
           "document": "dpr_karpukhin_2020.pdf",
@@ -684,17 +684,17 @@
       "judge": {
         "correctness": 2,
         "faithfulness": 2,
-        "reason": "The assistant's answer correctly states that the model's knowledge can be updated by swapping the document index and provides the exact accuracy figures for both matching and mismatched indices found in the text."
+        "reason": "The assistant correctly states that the model's knowledge can be updated by swapping the index and accurately provides the correctness percentages for both matching and mismatched indices based on the passages."
       },
       "usage": {
         "calls": 2,
         "cached_calls": 2,
         "input_tokens": 2504,
         "output_tokens": 472,
-        "judge_input_tokens": 1897,
-        "judge_output_tokens": 62
+        "judge_input_tokens": 1981,
+        "judge_output_tokens": 58
       },
-      "latency_s": 0.039,
+      "latency_s": 0.048,
       "sources": [
         {
           "document": "lost_in_middle_2023.pdf",
@@ -748,7 +748,7 @@
         "abstained": 0.0,
         "citation_coverage": 0.3333333333333333,
         "citation_precision": 1.0,
-        "correctness": 0.5,
+        "correctness": 0.0,
         "faithfulness": 1.0
       },
       "answer": "The papers report that increasing the number of retrieved documents at test time does not proportionally improve reader performance. In the study with multiple language models, performance saturates long before the recall of the retriever does; using more than 20 retrieved documents only marginally improves reader accuracy (≈1–1.5 % for GPT‑3.5‑Turbo and Claude‑1.3) while significantly increasing input length, latency, and cost [4]. Thus, beyond a small set of top‑ranked documents, additional retrieved documents provide little benefit to the downstream reader.",
@@ -764,19 +764,19 @@
         "citation_precision": 1.0
       },
       "judge": {
-        "correctness": 1,
+        "correctness": 0,
         "faithfulness": 2,
-        "reason": "The assistant's answer correctly describes the findings from passage 4 about reader performance saturating, but it does not address the specific contrast between RAG-Sequence and RAG-Token mentioned in the reference answer."
+        "reason": "The assistant failed to mention the specific performance trends for RAG-Sequence and RAG-Token as stated in the reference answer, instead answering based on a different paper's findings about LLM reader saturation."
       },
       "usage": {
         "calls": 2,
         "cached_calls": 2,
         "input_tokens": 3230,
         "output_tokens": 345,
-        "judge_input_tokens": 2407,
-        "judge_output_tokens": 67
+        "judge_input_tokens": 2491,
+        "judge_output_tokens": 66
       },
-      "latency_s": 0.438,
+      "latency_s": 0.177,
       "sources": [
         {
           "document": "beir_thakur_2021.pdf",
@@ -872,17 +872,17 @@
       "judge": {
         "correctness": 2,
         "faithfulness": 2,
-        "reason": "The assistant correctly identified the negative log likelihood / pairwise cross-entropy type loss and the Adam optimizer based on the text."
+        "reason": "The assistant correctly identifies the loss function and the Adam optimizer along with other training details from the provided passages."
       },
       "usage": {
         "calls": 2,
         "cached_calls": 2,
         "input_tokens": 1869,
         "output_tokens": 238,
-        "judge_input_tokens": 1465,
-        "judge_output_tokens": 48
+        "judge_input_tokens": 1549,
+        "judge_output_tokens": 45
       },
-      "latency_s": 0.085,
+      "latency_s": 0.058,
       "sources": [
         {
           "document": "dpr_karpukhin_2020.pdf",
@@ -954,17 +954,17 @@
       "judge": {
         "correctness": 2,
         "faithfulness": 2,
-        "reason": "The assistant correctly identifies both datasets (MS MARCO Ranking and TREC-CAR) and the evaluation metric (MRR@10) as stated in the reference answer and supported by the passages."
+        "reason": "The assistant correctly identifies the datasets and evaluation metric used in the main experiments as supported by the passages."
       },
       "usage": {
         "calls": 2,
         "cached_calls": 2,
         "input_tokens": 2667,
         "output_tokens": 291,
-        "judge_input_tokens": 1917,
-        "judge_output_tokens": 64
+        "judge_input_tokens": 2001,
+        "judge_output_tokens": 44
       },
-      "latency_s": 0.549,
+      "latency_s": 0.5,
       "sources": [
         {
           "document": "beir_thakur_2021.pdf",
@@ -1060,17 +1060,17 @@
       "judge": {
         "correctness": 2,
         "faithfulness": 1,
-        "reason": "The assistant provides a thorough explanation that captures the reasoning well, but mentions specific performance details and MaxSim mechanics that go slightly beyond the exact wording of the reference answer, though they are supported by passage [5]."
+        "reason": "The assistant's answer is correct regarding the comparison to a single embedding, but it includes technical details like the MaxSim operator and offline pre-computation which, while true for ColBERT, are not mentioned in the provided passages [1] and [5] (except for a brief mention of precomputing d"
       },
       "usage": {
         "calls": 2,
         "cached_calls": 2,
         "input_tokens": 2921,
         "output_tokens": 407,
-        "judge_input_tokens": 2308,
-        "judge_output_tokens": 66
+        "judge_input_tokens": 2392,
+        "judge_output_tokens": 102
       },
-      "latency_s": 7.618,
+      "latency_s": 0.285,
       "sources": [
         {
           "document": "colbert_khattab_2020.pdf",
@@ -1166,17 +1166,17 @@
       "judge": {
         "correctness": 2,
         "faithfulness": 2,
-        "reason": "The assistant's answer accurately captures the reasons from passage [1] for choosing nDCG@10 (handling binary and graded relevance, rank-aware, comparable across datasets, avoiding limitations of precision, recall, MRR, and MAP) and is fully supported by the text."
+        "reason": "The assistant's answer accurately captures all the key reasons from the text and is fully supported by the provided passage."
       },
       "usage": {
         "calls": 3,
         "cached_calls": 3,
         "input_tokens": 3007,
         "output_tokens": 251,
-        "judge_input_tokens": 1318,
-        "judge_output_tokens": 82
+        "judge_input_tokens": 1402,
+        "judge_output_tokens": 47
       },
-      "latency_s": 0.068,
+      "latency_s": 0.062,
       "sources": [
         {
           "document": "beir_thakur_2021.pdf",
@@ -1248,17 +1248,17 @@
       "judge": {
         "correctness": 2,
         "faithfulness": 2,
-        "reason": "The assistant correctly states that BM25 trails neural models in-domain (citing specific MRR scores from the tables) and acts as a robust baseline in zero-shot settings while being outperformed by certain neural models on many datasets, which aligns well with the reference answer and is fully suppor"
+        "reason": "The assistant accurately compares BM25 with neural models in-domain and zero-shot, aligning with the reference answer while fully supporting its claims with the provided passages."
       },
       "usage": {
         "calls": 2,
         "cached_calls": 2,
         "input_tokens": 3129,
         "output_tokens": 536,
-        "judge_input_tokens": 2806,
-        "judge_output_tokens": 85
+        "judge_input_tokens": 2890,
+        "judge_output_tokens": 57
       },
-      "latency_s": 0.181,
+      "latency_s": 0.261,
       "sources": [
         {
           "document": "colbert_khattab_2020.pdf",
@@ -1337,7 +1337,7 @@
         "citation_coverage": 0.6,
         "citation_precision": 0.6666666666666666,
         "correctness": 1.0,
-        "faithfulness": 1.0
+        "faithfulness": 0.5
       },
       "answer": "Latency and index size trade‑off against accuracy can be seen in the BEIR benchmark results. Dense retrievers such as DPR, TAS‑B, GenQ, ANCE, SPARTA, and ColBERT achieve very low latency (≈10–20 ms on GPU and 20–30 ms on CPU) while requiring large index sizes (3–12 GB) [1]. In contrast, sparse models like BM25 and BM25+CE have higher latency (≈20–60 ms) but much smaller indices (≈0.4 GB) [1]. The table shows that the best generalization performance (e.g., ColBERT) comes at the cost of high latency (>350 ms) and large memory usage, whereas dense models are 20–30× faster (<20 ms) with moderate memory footprints [1]. Thus, higher accuracy often requires larger indices and longer retrieval times, while lighter, sparse models trade accuracy for speed and memory efficiency.",
       "plan": "comparison",
@@ -1353,18 +1353,18 @@
       },
       "judge": {
         "correctness": 2,
-        "faithfulness": 2,
-        "reason": "The assistant correctly identifies the trade-offs between latency, index size, and accuracy as supported by the text and matches the reference answer's key points."
+        "faithfulness": 1,
+        "reason": "The assistant misattributed the CPU latency numbers and model speeds from the passage table, claiming sparse models have higher latency than dense ones and that dense models have GPU latencies of 10-20ms while sparse models are slower, which contradicts Table 1 in the text."
       },
       "usage": {
         "calls": 2,
         "cached_calls": 2,
         "input_tokens": 3100,
         "output_tokens": 437,
-        "judge_input_tokens": 2584,
-        "judge_output_tokens": 55
+        "judge_input_tokens": 2668,
+        "judge_output_tokens": 80
       },
-      "latency_s": 0.35,
+      "latency_s": 0.793,
       "sources": [
         {
           "document": "beir_thakur_2021.pdf",
@@ -1460,17 +1460,17 @@
       "judge": {
         "correctness": 2,
         "faithfulness": 2,
-        "reason": "The assistant's answer accurately captures the limitations mentioned in the reference answer and fully relies on the provided text passages."
+        "reason": "The assistant's answer correctly captures the limitations mentioned in the reference answer and is fully supported by the provided passages."
       },
       "usage": {
         "calls": 2,
         "cached_calls": 2,
         "input_tokens": 1833,
         "output_tokens": 264,
-        "judge_input_tokens": 1377,
+        "judge_input_tokens": 1461,
         "judge_output_tokens": 47
       },
-      "latency_s": 0.058,
+      "latency_s": 0.066,
       "sources": [
         {
           "document": "beir_thakur_2021.pdf",
@@ -1542,17 +1542,17 @@
       "judge": {
         "correctness": 2,
         "faithfulness": 2,
-        "reason": "The assistant's answer accurately captures the U-shaped curve and the position-dependent accuracy described in the reference and supported by passage [4]."
+        "reason": "The assistant's answer correctly identifies the U-shaped curve and the impact of the position of relevant information on accuracy, fully supported by the provided text."
       },
       "usage": {
         "calls": 3,
         "cached_calls": 3,
         "input_tokens": 4942,
         "output_tokens": 530,
-        "judge_input_tokens": 2070,
-        "judge_output_tokens": 53
+        "judge_input_tokens": 2154,
+        "judge_output_tokens": 55
       },
-      "latency_s": 0.22,
+      "latency_s": 0.179,
       "sources": [
         {
           "document": "beir_thakur_2021.pdf",
@@ -1648,17 +1648,17 @@
       "judge": {
         "correctness": 1,
         "faithfulness": 1,
-        "reason": "The assistant correctly identifies that encoder-decoder models handle long contexts differently (being robust within their training length), but incorrectly claims that decoder-only models do not show a U-shaped performance curve, whereas the text actually discusses encoder-decoder models exhibiting"
+        "reason": "The assistant's answer correctly notes positional robustness within the training window, but incorrectly asserts that decoder-only models do not show a U-shaped performance curve and misattributes specific behaviors beyond training length based on the passages."
       },
       "usage": {
         "calls": 2,
         "cached_calls": 2,
         "input_tokens": 2290,
         "output_tokens": 284,
-        "judge_input_tokens": 1887,
-        "judge_output_tokens": 83
+        "judge_input_tokens": 1971,
+        "judge_output_tokens": 68
       },
-      "latency_s": 0.086,
+      "latency_s": 0.107,
       "sources": [
         {
           "document": "self_rag_asai_2023.pdf",
@@ -1736,17 +1736,17 @@
       "judge": {
         "correctness": 0,
         "faithfulness": 2,
-        "reason": "The provided passages do not contain information about instruction fine-tuning or position bias in MPT-30B, so the assistant correctly identified that the text was insufficient."
+        "reason": "The provided passages do not contain information about instruction fine-tuning and its effect on position bias, so the assistant correctly stated that there is not enough information."
       },
       "usage": {
         "calls": 2,
         "cached_calls": 2,
         "input_tokens": 2515,
         "output_tokens": 269,
-        "judge_input_tokens": 1998,
-        "judge_output_tokens": 58
+        "judge_input_tokens": 2082,
+        "judge_output_tokens": 55
       },
-      "latency_s": 0.157,
+      "latency_s": 0.539,
       "sources": [
         {
           "document": "beir_thakur_2021.pdf",
@@ -1842,17 +1842,17 @@
       "judge": {
         "correctness": 2,
         "faithfulness": 2,
-        "reason": "The assistant correctly identifies all three factors investigated by the authors, matching the reference answer and fully supported by passage [1]."
+        "reason": "The assistant correctly identifies model architecture, query-aware contextualization, and instruction fine-tuning as the investigated factors, matching both the reference answer and the source passage."
       },
       "usage": {
         "calls": 2,
         "cached_calls": 2,
         "input_tokens": 2086,
         "output_tokens": 399,
-        "judge_input_tokens": 1633,
-        "judge_output_tokens": 48
+        "judge_input_tokens": 1717,
+        "judge_output_tokens": 57
       },
-      "latency_s": 0.155,
+      "latency_s": 0.101,
       "sources": [
         {
           "document": "lost_in_middle_2023.pdf",
@@ -1932,17 +1932,17 @@
       "judge": {
         "correctness": 2,
         "faithfulness": 2,
-        "reason": "The assistant accurately explains how the model decides when to retrieve using a retrieval token and details the role of critique tokens at inference based on the provided passages."
+        "reason": ""
       },
       "usage": {
         "calls": 3,
         "cached_calls": 3,
         "input_tokens": 5228,
         "output_tokens": 588,
-        "judge_input_tokens": 2201,
-        "judge_output_tokens": 54
+        "judge_input_tokens": 2285,
+        "judge_output_tokens": 23
       },
-      "latency_s": 0.099,
+      "latency_s": 0.267,
       "sources": [
         {
           "document": "rag_lewis_2020.pdf",
@@ -2022,17 +2022,17 @@
       "judge": {
         "correctness": 2,
         "faithfulness": 2,
-        "reason": "The assistant's answer accurately captures all key training details from the text, including the objective, data augmentation, vocabulary expansion, and loss masking, with full support from the provided passages."
+        "reason": "The assistant's answer correctly captures all the key details from the reference and is completely faithful to the provided passages."
       },
       "usage": {
         "calls": 2,
         "cached_calls": 2,
         "input_tokens": 2036,
         "output_tokens": 276,
-        "judge_input_tokens": 1655,
-        "judge_output_tokens": 61
+        "judge_input_tokens": 1739,
+        "judge_output_tokens": 47
       },
-      "latency_s": 0.134,
+      "latency_s": 0.032,
       "sources": [
         {
           "document": "self_rag_asai_2023.pdf",
@@ -2104,17 +2104,17 @@
       "judge": {
         "correctness": 1,
         "faithfulness": 1,
-        "reason": "The assistant correctly notes the comparison regarding citation precision and recall relative to ChatGPT and baselines, but incorrectly attributes general task outperformance claims to passage [3] which does not contain the specific ASQA citation details."
+        "reason": "The assistant misstates that SELF-RAG outperforms ChatGPT in citation precision and recall on all tasks (it only does so in precision, while ChatGPT has higher recall), and attributes unsupported general claims about citation accuracy across all tasks to source [3]."
       },
       "usage": {
         "calls": 2,
         "cached_calls": 2,
         "input_tokens": 1981,
         "output_tokens": 377,
-        "judge_input_tokens": 1380,
-        "judge_output_tokens": 66
+        "judge_input_tokens": 1464,
+        "judge_output_tokens": 73
       },
-      "latency_s": 0.059,
+      "latency_s": 0.056,
       "sources": [
         {
           "document": "self_rag_asai_2023.pdf",
@@ -2186,17 +2186,17 @@
       "judge": {
         "correctness": 2,
         "faithfulness": 2,
-        "reason": "The assistant's answer correctly identifies that the method can still produce outputs not fully supported by citations, matching the reference answer and supported by the text."
+        "reason": "The assistant correctly states that the method can still produce outputs not fully supported by citations."
       },
       "usage": {
         "calls": 2,
         "cached_calls": 2,
         "input_tokens": 2096,
         "output_tokens": 231,
-        "judge_input_tokens": 1541,
-        "judge_output_tokens": 54
+        "judge_input_tokens": 1625,
+        "judge_output_tokens": 41
       },
-      "latency_s": 0.059,
+      "latency_s": 0.149,
       "sources": [
         {
           "document": "self_rag_asai_2023.pdf",
@@ -2251,7 +2251,7 @@
         "citation_coverage": 1.0,
         "citation_precision": 0.0,
         "correctness": 1.0,
-        "faithfulness": 0.5
+        "faithfulness": 1.0
       },
       "answer": "BM25 is used in the following ways:\n\n* **Negative‑sampling source** – In the DPR paper, BM25 is used to provide one additional negative passage per question during training (Section 5.2) [3][7].\n\n* **Baseline** – In the ColBERT paper, BM25 serves as the baseline retrieval system against which ColBERT’s performance is compared (Table 2, Section 4.3) [6].\n\n* **Baseline / Ablation** – In the RAG paper, BM25 is used as a word‑overlap baseline for retrieval and is also ablated by replacing RAG’s learned dense retriever with a fixed BM25 system to evaluate the impact of differentiable retrieval (Table 6, Section 4.5) [4].",
       "plan": "comparison",
@@ -2267,18 +2267,18 @@
       },
       "judge": {
         "correctness": 2,
-        "faithfulness": 1,
-        "reason": "The assistant correctly identifies how BM25 is used across the papers (DPR, BEIR/ColBERT/RAG), but slightly misattributes the baseline section by citing ColBERT's baseline description from passage 6 instead of BEIR's explicit zero-shot baseline conclusion from passage 1, making the faithfulness scor"
+        "faithfulness": 2,
+        "reason": "The assistant correctly identifies how BM25 is used across the papers (DPR for negative sampling, BEIR/ColBERT/RAG as baselines and ablations) as supported by the text."
       },
       "usage": {
         "calls": 2,
         "cached_calls": 2,
         "input_tokens": 2631,
         "output_tokens": 491,
-        "judge_input_tokens": 2174,
-        "judge_output_tokens": 93
+        "judge_input_tokens": 2258,
+        "judge_output_tokens": 65
       },
-      "latency_s": 0.189,
+      "latency_s": 0.187,
       "sources": [
         {
           "document": "beir_thakur_2021.pdf",
@@ -2374,17 +2374,17 @@
       "judge": {
         "correctness": 2,
         "faithfulness": 2,
-        "reason": "The assistant accurately contrasts the strong in-domain performance of dense retrievers with their poor zero-shot generalization on the BEIR benchmark, perfectly matching the reference answer using facts from the provided passages."
+        "reason": "The assistant's answer correctly contrasts the strong in-domain performance of dense retrievers with their poor zero-shot generalization on the BEIR benchmark, aligning with both the reference and the provided passages."
       },
       "usage": {
         "calls": 2,
         "cached_calls": 2,
         "input_tokens": 2141,
         "output_tokens": 328,
-        "judge_input_tokens": 1755,
-        "judge_output_tokens": 63
+        "judge_input_tokens": 1839,
+        "judge_output_tokens": 64
       },
-      "latency_s": 0.093,
+      "latency_s": 0.095,
       "sources": [
         {
           "document": "dpr_karpukhin_2020.pdf",
@@ -2446,8 +2446,8 @@
         "abstained": 0.0,
         "citation_coverage": 0.5,
         "citation_precision": 1.0,
-        "correctness": 0.0,
-        "faithfulness": 0.5
+        "correctness": 0.5,
+        "faithfulness": 1.0
       },
       "answer": "The RAG paper reports that its experiments use 15 retrieved documents for RAG‑Token models and 50 for RAG‑Sequence models, but it does not analyze the effect of varying the number of retrieved documents on performance. In contrast, the long‑context study shows that increasing the number of retrieved documents beyond 20 yields only marginal gains (≈1–1.5 % for GPT‑3.5‑Turbo and ≈1 % for Claude‑1.3) while substantially increasing input length, latency, and cost, indicating that readers struggle to exploit extra context [2].",
       "plan": "comparison",
@@ -2462,19 +2462,19 @@
         "citation_precision": 1.0
       },
       "judge": {
-        "correctness": 0,
-        "faithfulness": 1,
-        "reason": "The assistant failed to capture the RAG paper's finding regarding retriever-augmented performance limits, instead focusing incorrectly on the number of documents used in reporting."
+        "correctness": 1,
+        "faithfulness": 2,
+        "reason": "The assistant correctly describes the long-context paper's findings on retrieving more documents, but misses the RAG paper's specific finding regarding performance peaking at a certain number of retrieved documents."
       },
       "usage": {
         "calls": 2,
         "cached_calls": 2,
         "input_tokens": 2147,
         "output_tokens": 274,
-        "judge_input_tokens": 1688,
-        "judge_output_tokens": 55
+        "judge_input_tokens": 1772,
+        "judge_output_tokens": 62
       },
-      "latency_s": 0.123,
+      "latency_s": 0.088,
       "sources": [
         {
           "document": "rag_lewis_2020.pdf",
@@ -2554,17 +2554,17 @@
       "judge": {
         "correctness": 2,
         "faithfulness": 1,
-        "reason": "The correctness is 2 as it accurately describes both training methods, but faithfulness is 1 because the specific training details for DPR (in-batch negatives and BM25 hard negatives) and part of the DPR explanation rely on external knowledge not explicitly stated in the provided passages."
+        "reason": "The assistant's answer for DPR mentions learning to embed questions and passages using supervised pairs of questions and answers, but the passages do not mention in-batch negatives or BM25 hard negatives as specified in the reference answer, and the mention of how DPR specifically trains (beyond wha"
       },
       "usage": {
         "calls": 2,
         "cached_calls": 2,
         "input_tokens": 2439,
         "output_tokens": 254,
-        "judge_input_tokens": 1932,
-        "judge_output_tokens": 79
+        "judge_input_tokens": 2016,
+        "judge_output_tokens": 103
       },
-      "latency_s": 0.259,
+      "latency_s": 0.085,
       "sources": [
         {
           "document": "dpr_karpukhin_2020.pdf",
@@ -2623,7 +2623,7 @@
   "generator_model": "openai/gpt-oss-20b",
   "judge_model": "gemini-3.5-flash-lite",
   "environment": {
-    "timestamp": "2026-12-30T17:21:24+00:00",
+    "timestamp": "2026-12-30T17:34:14+00:00",
     "platform": "Windows-10-10.0.26300-SP0",
     "python": "3.10.11"
   }
