@@ -90,7 +90,10 @@ def create_app(*, services_factory=None, llm_factory=None, upload_dir: str | Pat
         if app.state.services is not None and llm is not None:
             app.state.agent = ResearchAgent(
                 app.state.services.retriever, llm,
-                AgentConfig(use_planner=os.environ.get("USE_PLANNER", "0").lower() in ("1", "true", "yes")),
+                AgentConfig(
+                    use_planner=os.environ.get("USE_PLANNER", "0").lower() in ("1", "true", "yes"),
+                    auto_compare=os.environ.get("AUTO_COMPARE", "1").lower() in ("1", "true", "yes"),
+                ),
             )
         try:
             yield

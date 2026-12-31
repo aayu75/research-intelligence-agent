@@ -8,6 +8,7 @@ from qdrant_client import QdrantClient
 from app.agents import AgentConfig, ResearchAgent
 from app.agents.context import (
     cap_library_listing,
+    detect_mentioned_documents,
     estimate_tokens,
     fit_passages,
     format_history,
@@ -119,6 +120,50 @@ def test_cap_library_listing_limits_documents_and_notes_the_rest():
 def test_clean_rewrite_strips_labels_and_quotes_and_falls_back():
     assert clean_rewrite('Standalone question: "How does DPR train?"', "orig") == "How does DPR train?"
     assert clean_rewrite("   \n\n", "orig") == "orig"
+
+
+def test_detect_mentioned_documents_uses_aliases_and_names_without_confusing_self_rag():
+    library = [
+        {"document_name": "dpr_karpukhin_2020.pdf", "document_title": "Dense Passage Retrieval"},
+        {"document_name": "colbert_khattab_2020.pdf", "document_title": "ColBERT"},
+        {"document_name": "rag_lewis_2020.pdf", "document_title": "Retrieval-Augmented Generation"},
+        {"document_name": "self_rag_asai_2023.pdf", "document_title": "Self-RAG"},
+        {"document_name": "custom_paper.pdf", "document_title": "My Custom Study"},
+    ]
+    assert detect_mentioned_documents("How do DPR and ColBERT stay efficient?", library) == [
+        "dpr_karpukhin_2020.pdf", "colbert_khattab_2020.pdf"]
+    assert detect_mentioned_documents("How is Self-RAG trained?", library) == ["self_rag_asai_2023.pdf"]
+    assert detect_mentioned_documents("What does My Custom Study conclude?", library) == ["custom_paper.pdf"]
+    assert detect_mentioned_documents("What does the paper say?", library) == []
+
+
+# ---- multi-paper auto comparison routing -----------------------------------
+
+def test_auto_compare_routes_named_two_paper_question_to_both_documents(tmp_path):
+    from tests.test_layouts import make_arxiv_like_pdf
+
+    store = QdrantStore(QdrantClient(":memory:"), "main", DIM)
+    pipeline = IngestionPipeline(store, FakeDense(), FakeSparse())
+    pipeline.ingest_pdf(make_sample_pdf(tmp_path / "dpr_karpukhin_2020.pdf"))
+    pipeline.ingest_pdf(make_arxiv_like_pdf(tmp_path / "colbert_khattab_2020.pdf"))
+    retriever = HybridRetriever(store, FakeDense(), FakeSparse(), None)
+
+    llm = FakeLLM(GOOD)
+    agent = ResearchAgent(retriever, llm, AgentConfig(use_planner=False, auto_compare=True))
+    result = agent.ask("How do DPR and ColBERT stay efficient?")
+    assert result.plan["kind"] == "comparison"
+    assert {s["document"] for s in result.plan["sub_queries"]} == {
+        "dpr_karpukhin_2020.pdf", "colbert_khattab_2020.pdf"}
+    assert {p.document for p in result.passages} == {
+        "dpr_karpukhin_2020.pdf", "colbert_khattab_2020.pdf"}
+    assert len({p.document for p in result.passages[:2]}) == 2  # round-robin: one per paper first
+
+
+def test_auto_compare_leaves_single_paper_questions_alone(retriever):
+    agent = ResearchAgent(retriever, FakeLLM(GOOD),
+                          AgentConfig(use_planner=False, auto_compare=True))
+    result = agent.ask("What does the paper say about rankings?")
+    assert result.plan["kind"] == "single" and result.plan["sub_queries"][0]["document"] is None
 
 
 # ---- multi-turn agent ------------------------------------------------------

@@ -7,6 +7,7 @@ model tokenizer counts.
 
 from __future__ import annotations
 
+import re
 from math import ceil
 
 
@@ -123,6 +124,41 @@ def fit_passages(passages: list[dict], token_budget: int) -> tuple[list[dict], d
         "passage_tokens": used,
     }
     return kept, info
+
+
+# Curated aliases for the six demo papers; other documents are matched by file name/title.
+_PAPER_PATTERNS = {
+    "dpr": re.compile(r"\bdpr\b|dense passage retriev(?:er|al)", re.IGNORECASE),
+    "colbert": re.compile(r"\bcolbert\b", re.IGNORECASE),
+    "rag": re.compile(r"(?<!self-)\brag\b|retrieval[- ]augmented generation", re.IGNORECASE),
+    "beir": re.compile(r"\bbeir\b", re.IGNORECASE),
+    "lost_in_middle": re.compile(r"lost[- ]in[- ]the[- ]middle", re.IGNORECASE),
+    "self_rag": re.compile(r"\bself[- ]?rag\b", re.IGNORECASE),
+}
+_DEMO_KEYS = {
+    "dpr": "dpr", "colbert": "colbert", "rag": "rag", "beir": "beir",
+    "lost_in_middle": "lost_in_middle", "self_rag": "self_rag",
+}
+
+
+def detect_mentioned_documents(question: str, library: list[dict]) -> list[str]:
+    """Library documents explicitly mentioned in a question (file name/title or known paper alias)."""
+    text = question or ""
+    lowered = text.lower()
+    mentioned: list[str] = []
+    for doc in library:
+        name = doc.get("document_name") or ""
+        title = doc.get("document_title") or ""
+        matched = (name and name.lower() in lowered) or (title and title.lower() in lowered)
+        if not matched:
+            lowered_name = name.lower()
+            for prefix, pattern in _PAPER_PATTERNS.items():
+                if _DEMO_KEYS[prefix] in lowered_name and pattern.search(text):
+                    matched = True
+                    break
+        if matched:
+            mentioned.append(name)
+    return mentioned
 
 
 def cap_library_listing(library: list[dict], max_docs: int) -> tuple[str, set[str]]:

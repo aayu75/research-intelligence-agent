@@ -32,6 +32,7 @@ from app.retrieval.retriever import HybridRetriever
 from .citations import check_answer
 from .context import (
     cap_library_listing,
+    detect_mentioned_documents,
     fit_passages,
     format_history,
     trim_history,
@@ -94,6 +95,9 @@ class AgentConfig:
     max_retries: int = 1
     plan_max_tokens: int = 300
     answer_max_tokens: int = 450
+    # deterministic comparison routing when the planner is off: if >=2 known papers are named,
+    # run one filtered search per paper. Off by default to keep evaluation configs unchanged.
+    auto_compare: bool = False
     # context management
     use_rewrite: bool = True  # rewrite follow-ups using history (only when history is given)
     rewrite_max_tokens: int = 300
@@ -422,6 +426,20 @@ class ResearchAgent:
         question = state.get("standalone_question") or state["question"]
 
         if not self.config.use_planner:
+            if self.config.auto_compare:
+                mentioned = detect_mentioned_documents(question, self._library())
+                if len(mentioned) >= 2:
+                    plan = {
+                        "kind": "comparison",
+                        "sub_queries": [
+                            {"query": question, "document": name}
+                            for name in mentioned[:4]
+                        ],
+                    }
+                    return {
+                        "plan": plan,
+                        "timings": self._timed(state, "plan", started),
+                    }
             plan = {
                 "kind": "single",
                 "sub_queries": [{
