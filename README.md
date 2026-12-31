@@ -7,6 +7,9 @@ including multi-paper comparison questions.
 
 The indexed corpus is 6 ML/NLP papers (DPR, ColBERT, RAG, BEIR, Lost in the Middle, Self-RAG).
 
+**Live demo:** https://research-intelligence-agent-vcss.onrender.com — free Render tier, so the
+first visit after inactivity may take ~30–60 s to wake up.
+
 ## How it works
 
 ```
