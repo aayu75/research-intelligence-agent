@@ -77,17 +77,27 @@ Endpoints: `GET /api/health`, `GET /api/documents`, `POST /api/ask`
 Environment: `ALLOW_UPLOADS=0` disables uploads/deletes for a read-only demo, `MAX_UPLOAD_MB=20`,
 `USE_PLANNER=1` enables the planner (off by default in the API since plain retrieval scored better).
 
-Docker image (seeds the demo corpus and caches embedding models at build time; listens on 7860):
+Docker image (prebuilt 6-paper index in `deploy/qdrant_seed/` + embedding models cached at
+build time; listens on `$PORT`, default 7860):
 
 ```powershell
 docker build -t research-agent .
 docker run -p 7860:7860 -e GROQ_API_KEY=... research-agent
 ```
 
-Hugging Face Spaces: create a Docker SDK Space and push this repo using
-`deploy/hf_space_README.md` as the Space's `README.md`; add `GROQ_API_KEY` (and optionally
-`GOOGLE_API_KEY`) as Space secrets. The image seeds the 6 papers on boot; uploads persist only
-for the life of the container unless persistent storage is enabled.
+### Render (free web service)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/aayu75/research-intelligence-agent)
+
+`render.yaml` defines a free Docker web service using the repo's `Dockerfile` and health check
+`/api/health`. Click the button (or Render dashboard → New → Blueprint → connect this GitHub
+repo) and set `GROQ_API_KEY` (required) and optionally `GOOGLE_API_KEY` when prompted.
+Notes for the free tier: the service sleeps after inactivity (cold start reloads the baked-in
+models/index), uploads and deletions are ephemeral (reset on redeploy/restart), and 512 MB RAM
+is tight and everything runs single-worker.
+
+Hugging Face Spaces: `deploy/hf_space_README.md` is ready, but as of now HF requires a PRO
+subscription to host Docker Spaces on free CPU; Render is the free path.
 
 ## Evaluation
 

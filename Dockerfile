@@ -17,12 +17,13 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY app ./app
 COPY scripts ./scripts
 
-# Bake the embedding models and (best effort) the 6-paper demo index into the image.
-RUN mkdir -p /app/data/raw /app/data/models /app/data/qdrant /app/data/uploads \
-    && python -c "from app.core.services import build_services; s=build_services(with_reranker=False); s.store.client.close(); print('models cached')" \
-    && (python scripts/seed_corpus.py || true)
+# Prebuilt index of the 6 demo papers (keeps image build fast and deterministic).
+COPY deploy/qdrant_seed ./data/qdrant
+
+RUN mkdir -p /app/data/raw /app/data/models /app/data/uploads \
+    && python -c "from app.core.services import build_services; s=build_services(with_reranker=False); s.store.client.close(); print('models cached')"
 
 EXPOSE 7860
 
-# Retry seeding at startup (no-op when already indexed; tolerates offline starts).
-CMD ["sh", "-c", "python scripts/seed_corpus.py; exec uvicorn app.api:app --host 0.0.0.0 --port ${PORT:-7860}"]
+# Seed only if no prebuilt index was baked in (e.g. custom builds without deploy/qdrant_seed).
+CMD ["sh", "-c", "if [ ! -f /app/data/qdrant/meta.json ]; then python scripts/seed_corpus.py; fi; exec uvicorn app.api:app --host 0.0.0.0 --port ${PORT:-7860}"]
