@@ -4,6 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Research Intelligence Agent</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
   <style>
     :root {
       --bg: #f4f6fb; --panel: #ffffff; --ink: #18202f; --muted: #64708a;
@@ -186,6 +189,22 @@
       }
     }
 
+    function typesetMath(node) {
+      // Answers contain LaTeX like \(M\) or \text{...}; KaTeX renders it inside the plain-text node.
+      if (!window.renderMathInElement) return;
+      try {
+        window.renderMathInElement(node, {
+          throwOnError: false,
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "$", right: "$", display: false },
+            { left: "\\(", right: "\\)", display: false },
+          ],
+        });
+      } catch (err) { /* keep the raw text if math rendering fails */ }
+    }
+
     async function loadHealth() {
       try {
         const data = await fetchJsonWithWake("/api/health");
@@ -276,6 +295,7 @@
         }
         box.appendChild(sources);
       }
+      typesetMath(box);
       $("messages").appendChild(box);
       $("messages").scrollTop = $("messages").scrollHeight;
     }

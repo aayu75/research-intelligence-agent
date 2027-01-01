@@ -83,10 +83,18 @@ def load_resources() -> dict:
     }
 
 
+def normalize_math(text: str) -> str:
+    """Convert LaTeX \\(...\\) / \\[...\\] delimiters to $...$ / $$...$$ for Streamlit markdown."""
+    import re
+
+    text = re.sub(r"\\\[(.+?)\\\]", lambda m: f"$$\n{m.group(1).strip()}\n$$", text, flags=re.DOTALL)
+    return re.sub(r"\\\((.+?)\\\)", lambda m: f"${m.group(1).strip()}$", text, flags=re.DOTALL)
+
+
 def render_assistant_content(record: dict) -> None:
     if record.get("standalone_question") and record["standalone_question"] != record.get("question"):
         st.caption(f"Rewritten for search: {record['standalone_question']}")
-    st.markdown(record["answer"])
+    st.markdown(normalize_math(record["answer"]))
 
     citations = record.get("citations") or {}
     if citations:
