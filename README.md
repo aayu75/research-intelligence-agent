@@ -99,8 +99,29 @@ Notes for the free tier: the service sleeps after inactivity (cold start reloads
 models/index), uploads and deletions are ephemeral (reset on redeploy/restart), and 512 MB RAM
 is tight and everything runs single-worker.
 
+### Streamlit Community Cloud
+
+`streamlit_app.py` is a native Streamlit frontend over the same pipeline (chat with history,
+citations/sources, PDF upload/delete). It copies the prebuilt index from `deploy/qdrant_seed/`
+to a writable temp directory and downloads the embedding models on first boot.
+
+```powershell
+streamlit run streamlit_app.py        # local
+```
+
+Deploy free from the public GitHub repo:
+1. Go to **share.streamlit.io** → **Create app** → **Deploy from GitHub**.
+2. Repository `aayu75/research-intelligence-agent`, branch `main`, main file `streamlit_app.py`.
+3. **Advanced settings → Secrets**:
+   ```toml
+   GROQ_API_KEY = "gsk_..."
+   GOOGLE_API_KEY = "..."   # optional
+   ```
+4. Deploy. First boot takes ~1–2 minutes (pip install + ONNX model download); uploads and
+   deletes are ephemeral in the container.
+
 Hugging Face Spaces: `deploy/hf_space_README.md` is ready, but as of now HF requires a PRO
-subscription to host Docker Spaces on free CPU; Render is the free path.
+subscription to host Docker Spaces on free CPU; Render and Streamlit Cloud are the free paths.
 
 ## Evaluation
 
