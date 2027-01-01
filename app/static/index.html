@@ -148,26 +148,41 @@
           : `Request failed (HTTP ${res.status}).`);
         const error = new Error(msg);
         error.status = res.status;
+        error.hasDetail = detail != null;
         throw error;
       }
       if (data === null) {
         const error = new Error("The server returned an unexpected response. Please retry in a few seconds.");
         error.status = res.status;
+        error.hasDetail = false;
         throw error;
       }
       return data;
     }
 
-    async function fetchJsonWithWake(url, options = {}) {
-      try {
-        return await fetchJson(url, options);
-      } catch (err) {
-        // Render's free tier can return 502/503/504 while waking or restarting: wait and retry once.
-        if ([502, 503, 504].includes(err.status)) {
+    async function fetchJsonWithWake(url, options = {}, maxWaitMs = 90000) {
+      // Render's free tier sleeps after ~15 min. Requests during wake-up get a 502/504 HTML page
+      // (no JSON detail) or fail at the network layer; retry for up to ~90 s.
+      const started = Date.now();
+      let attempt = 0;
+      let previousStatus = $("chatStatus").textContent;
+      while (true) {
+        try {
+          const data = await fetchJson(url, options);
+          $("chatStatus").textContent = previousStatus;
+          return data;
+        } catch (err) {
+          const transient = err.status === undefined
+            || ([502, 503, 504].includes(err.status) && !err.hasDetail);
+          if (!transient || Date.now() - started > maxWaitMs) {
+            $("chatStatus").textContent = previousStatus;
+            throw err;
+          }
+          attempt += 1;
+          const elapsed = Math.round((Date.now() - started) / 1000);
+          $("chatStatus").textContent = `Starting server… retrying (${elapsed}s)`;
           await new Promise((resolve) => setTimeout(resolve, 8000));
-          return fetchJson(url, options);
         }
-        throw err;
       }
     }
 
