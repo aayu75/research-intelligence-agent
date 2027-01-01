@@ -130,10 +130,50 @@
       return node;
     }
 
+    async function fetchJson(url, options = {}) {
+      let res;
+      try {
+        res = await fetch(url, options);
+      } catch (err) {
+        throw new Error("Cannot reach the server. Check your connection and try again.");
+      }
+      const text = await res.text();
+      let data = null;
+      try { data = text ? JSON.parse(text) : null; } catch (err) { data = null; }
+      if (!res.ok) {
+        let detail = data && data.detail;
+        if (detail && typeof detail === "object") detail = JSON.stringify(detail);
+        const msg = detail || (res.status >= 500
+          ? `Server returned HTTP ${res.status} — the free instance may be waking up. Please retry in a few seconds.`
+          : `Request failed (HTTP ${res.status}).`);
+        const error = new Error(msg);
+        error.status = res.status;
+        throw error;
+      }
+      if (data === null) {
+        const error = new Error("The server returned an unexpected response. Please retry in a few seconds.");
+        error.status = res.status;
+        throw error;
+      }
+      return data;
+    }
+
+    async function fetchJsonWithWake(url, options = {}) {
+      try {
+        return await fetchJson(url, options);
+      } catch (err) {
+        // Render's free tier can return 502/503/504 while waking or restarting: wait and retry once.
+        if ([502, 503, 504].includes(err.status)) {
+          await new Promise((resolve) => setTimeout(resolve, 8000));
+          return fetchJson(url, options);
+        }
+        throw err;
+      }
+    }
+
     async function loadHealth() {
       try {
-        const res = await fetch("/api/health");
-        const data = await res.json();
+        const data = await fetchJsonWithWake("/api/health");
         state.uploads = !!data.uploads;
         $("uploadCard").style.display = state.uploads ? "" : "none";
         $("chatStatus").textContent = data.ready
@@ -146,9 +186,7 @@
 
     async function loadDocuments() {
       try {
-        const res = await fetch("/api/documents");
-        if (!res.ok) return;
-        const data = await res.json();
+        const data = await fetchJsonWithWake("/api/documents");
         const list = $("docList");
         list.innerHTML = "";
         $("docCount").textContent = `${data.documents.length} papers`;
@@ -164,7 +202,11 @@
             del.type = "button";
             del.onclick = async () => {
               if (!confirm(`Delete ${doc.document_name} from the index?`)) return;
-              await fetch(`/api/documents/${encodeURIComponent(doc.document_id)}`, { method: "DELETE" });
+              try {
+                await fetchJson(`/api/documents/${encodeURIComponent(doc.document_id)}`, { method: "DELETE" });
+              } catch (err) {
+                alert(err.message);
+              }
               loadDocuments();
             };
             li.appendChild(del);
@@ -237,20 +279,15 @@
       addUser(text.trim());
       $("questionInput").value = "";
       try {
-        const res = await fetch("/api/ask", {
+        const data = await fetchJsonWithWake("/api/ask", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ question: text.trim(), history: state.history.slice(-8) }),
         });
-        const data = await res.json();
-        if (!res.ok) {
-          addError(data.detail || `Request failed (${res.status})`);
-        } else {
-          addBot(data);
-          state.history.push({ question: text.trim(), answer: data.answer });
-        }
+        addBot(data);
+        state.history.push({ question: text.trim(), answer: data.answer });
       } catch (err) {
-        addError("Network error — is the server running?");
+        addError(err.message || "Request failed — please try again.");
       } finally {
         state.busy = false;
         $("askBtn").disabled = false;
@@ -280,14 +317,12 @@
       const form = new FormData();
       form.append("file", file);
       try {
-        const res = await fetch("/api/upload", { method: "POST", body: form });
-        const data = await res.json();
-        $("uploadStatus").textContent = res.ok
-          ? `${data.document_name}: ${data.status} (${data.chunks} chunks)`
-          : (data.detail || "Upload failed");
-        if (res.ok) { $("fileInput").value = ""; loadDocuments(); }
+        const data = await fetchJsonWithWake("/api/upload", { method: "POST", body: form });
+        $("uploadStatus").textContent = `${data.document_name}: ${data.status} (${data.chunks} chunks)`;
+        $("fileInput").value = "";
+        loadDocuments();
       } catch (err) {
-        $("uploadStatus").textContent = "Network error";
+        $("uploadStatus").textContent = err.message || "Upload failed";
       } finally {
         $("uploadBtn").disabled = false;
       }
